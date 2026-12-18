@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (field.value.trim()) lines.push(field.name + ': ' + field.value.trim());
       });
       var subject = f.getAttribute('data-subject') || 'رسالة من موقع سَفرة';
-      window.location.href = 'mailto:a.khames@icloud.com?subject=' +
+      window.location.href = 'mailto:hello@safrabookings.com?subject=' +
         encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     });
   });
