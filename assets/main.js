@@ -119,3 +119,85 @@ document.addEventListener('DOMContentLoaded', function () {
   input.addEventListener('input', apply);
   apply();
 });
+
+// --- v4: reveal animations, counters, sticky mobile CTA, nav polish ---
+document.documentElement.classList.add('js');
+document.addEventListener('DOMContentLoaded', function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mark contact nav link as CTA + highlight current page.
+  var here = (location.pathname.split('/').pop() || 'index.html');
+  document.querySelectorAll('nav.main a').forEach(function (a) {
+    var href = a.getAttribute('href');
+    if (href === 'contact.html') a.classList.add('nav-cta');
+    if (href === here) a.setAttribute('aria-current', 'page');
+  });
+
+  // Auto reveal: cards, bands, headings blocks.
+  var targets = document.querySelectorAll(
+    '.card, .cta-band, .trust-card, .searchbox, details, .note, .widget-placeholder, section .wrap > h2, section .wrap > .kicker');
+  targets.forEach(function (el, i) {
+    el.classList.add('reveal');
+    if (el.classList.contains('card')) el.classList.add('d' + (i % 3));
+  });
+  if (reduced || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  // Animated counters (real site facts only, set via data-count).
+  var counters = document.querySelectorAll('.count[data-count]');
+  function runCounter(el) {
+    var end = parseInt(el.getAttribute('data-count'), 10) || 0;
+    if (reduced) { el.textContent = end; return; }
+    var start = null;
+    function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1300, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window && !reduced) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { runCounter(en.target); cio.unobserve(en.target); }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(runCounter);
+  }
+
+  // Sticky mobile CTA bar (search + email). Email only — no phone/WhatsApp.
+  if (!document.querySelector('.mobile-cta')) {
+    var bar = document.createElement('div');
+    bar.className = 'mobile-cta';
+    var searchHref = document.getElementById('search') ? '#search' : 'index.html#search';
+    bar.innerHTML =
+      '<a class="btn" href="' + searchHref + '">🔍 ابحث الآن</a>' +
+      '<a class="btn alt" href="mailto:a.khames@icloud.com?subject=' +
+      encodeURIComponent('استفسار عن رحلة من موقع سَفرة') + '">✉️ راسلنا</a>';
+    document.body.appendChild(bar);
+  }
+
+  // Destination quick-pick chips in hero search: fill destination + focus dates.
+  document.querySelectorAll('[data-dest-pick]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var dest = document.getElementById('search-dest');
+      if (dest) {
+        dest.value = chip.getAttribute('data-dest-pick');
+        dest.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        var date = document.getElementById('search-date');
+        setTimeout(function () { (date || dest).focus({ preventScroll: true }); }, reduced ? 0 : 550);
+      }
+    });
+  });
+});
