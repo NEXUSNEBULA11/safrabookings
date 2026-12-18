@@ -121,7 +121,7 @@ Premium conversion redesign: animated hero scene (CSS/SVG sun, mountains, floati
   3-question quiz, remembered language/currency. localStorage only.
 
 ### Photo credits (local copies in assets/img/, no hotlinking)
-- hero.jpg — traveller above clouds at sunrise. Source: https://lespiral.cat
+- hero.jpg — couple running laughing through turquoise shallows (Pexels, free license). Source: https://www.pexels.com/photo/man-and-woman-running-on-seashore-2549078/
 - georgia.jpg — Tbilisi, photo by Kent Tupas via Unsplash. Source: https://lifney.com/top-10-hidden-gems-to-visit-in-europe/
 - azerbaijan.jpg — Flame Towers, photo by Lloyd Alozie via Unsplash. Source: https://fact-magazine.com/easy-eid-getaways/
 - maldives.jpg — overwater villa couple at sunset. Source: https://dmcquote.com/packages/eid-holiday-packages
@@ -131,3 +131,9 @@ Premium conversion redesign: animated hero scene (CSS/SVG sun, mountains, floati
 - airport.jpg — airport window traveller, photo by Yousef Alfuhigi via Unsplash. Source: https://www.zr.ru/content/news/944929-podorozhalo-ne-vse-v-kakie-str/
 - planning.jpg — couple planning trip, via Unsplash. Source: https://www.trafalgar.com/real-word/ai-in-travel/
 - reunion.jpg — family airport reunion. Source: https://velaairways.com
+
+## Booking pages + flight price data (2026-12-19)
+- `airlines.html` / `en/airlines.html` — Flights: carrier cards (flydubai FZ, Air Arabia G9, Emirates EK, Etihad EY), Aviasales live search (affiliate marker still to add), cached one-way fares from `assets/data/prices.json` with airline chips, direct-only toggle, sort. EK shows a no-cached-fare state until data sees a valid fare.
+- `hotels.html` / `en/hotels.html` — destination hotel cards, indicative nightly ranges, budget/type filters, Booking.com public search; Agoda buttons remain `data-affiliate="agoda"` placeholders until approval.
+- `activities.html` / `en/activities.html` — Klook-wired destination cards (existing tpo.lu links), category filters, Klook search; Viator/GetYourGuide placeholders preserved.
+- `scripts/update_prices.py` + `.github/workflows/update-prices.yml` — daily (03:17 UTC) + manual refresh of `assets/data/prices.json` via Travelpayouts Data API. Requires repo secret `TRAVELPAYOUTS_TOKEN`. Uses limit=100, groups cheapest per airline/actual airports, drops fares under AED 200 (stale-cache guard). Cached "from" prices only; final price at partner.

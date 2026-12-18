@@ -350,4 +350,34 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/signup.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/signup.html"/>
   </url>
+  <url><loc>https://safrabookings.com/airlines.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/airlines.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/airlines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/airlines.html"/>
+  </url>
+  <url><loc>https://safrabookings.com/en/airlines.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/airlines.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/airlines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/airlines.html"/>
+  </url>
+  <url><loc>https://safrabookings.com/hotels.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/hotels.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/hotels.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/hotels.html"/>
+  </url>
+  <url><loc>https://safrabookings.com/en/hotels.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/hotels.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/hotels.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/hotels.html"/>
+  </url>
+  <url><loc>https://safrabookings.com/activities.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/activities.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/activities.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/activities.html"/>
+  </url>
+  <url><loc>https://safrabookings.com/en/activities.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/activities.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/activities.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/activities.html"/>
+  </url>
 </urlset>
