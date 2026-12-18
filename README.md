@@ -53,7 +53,7 @@ and rel="sponsored noopener". To activate a program:
 3. The index search tabs currently open provider public search with NO
    affiliate parameters; replace with Travelpayouts search widgets/links
    once programs approve.
-4. No phone number is published; contact is a.khames@icloud.com only.
+4. No phone number is published; contact is hello@safrabookings.com only.
    Forms are mailto-based and store nothing.
 
 ## Currency converter
