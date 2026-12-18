@@ -2,13 +2,13 @@
 // deep links are never redirected.
 (function () {
   try {
-    if (localStorage.getItem('safra-lang')) return;
+    var savedLanguage = localStorage.getItem('safra-lang');
     var path = location.pathname;
-    var isHome = path === '/' || /\/index\.html$/.test(path);
-    var inEn = path.indexOf('/en/') !== -1;
+    var isHome = path === '/';
+
     var nav = (navigator.language || '').toLowerCase();
-    if (isHome && !inEn && nav.indexOf('en') === 0) { location.replace('en/index.html'); return; }
-    if (isHome && inEn && nav.indexOf('ar') === 0) { location.replace('../index.html'); return; }
+    if (isHome && (savedLanguage === 'en' || (!savedLanguage && nav.indexOf('en') === 0))) { location.replace('en/index.html' + location.search + location.hash); return; }
+
   } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.lang-toggle').forEach(function (a) {
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
  document.querySelectorAll('a[data-affiliate][href="#"]').forEach(function (a) {
  a.addEventListener('click', function (e) {
  e.preventDefault();
- alert(document.documentElement.lang==='en' ? 'This booking link is still being activated. Soon you will be able to book right here — meanwhile, reach us via the contact page.' : 'رابط الحجز ده لسه بيتم تفعيله. قريبًا هتقدر تحجز من هنا مباشرة — وفي الوقت الحالي تقدر تتواصل معانا من صفحة اتصل بنا.');
+ alert(document.documentElement.lang==='en' ? 'This booking link is currently unavailable. You can reach us via the contact page.' : 'رابط الحجز غير متاح حاليًا. يمكنك التواصل معنا عبر صفحة «اتصل بنا».');
  });
  });
 });
@@ -51,15 +51,30 @@ document.addEventListener('DOMContentLoaded', function () {
  var labelsEn = { flights: 'Search flights', hotels: 'Search hotels', activities: 'Search activities' };
  tabs.forEach(function (t) {
  t.addEventListener('click', function () {
- tabs.forEach(function (x) { x.classList.remove('active'); });
+ tabs.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
  t.classList.add('active');
+ t.setAttribute('aria-pressed','true');
  mode = t.getAttribute('data-tab');
+ form.dataset.mode = mode;
+ var en = document.documentElement.lang === 'en';
+ var hotel = mode === 'hotels';
+ ['search-date','search-return'].forEach(function(id,i) {
+   var field = document.getElementById(id);
+   field.disabled = mode === 'activities';
+   field.closest('label').hidden = field.disabled;
+   field.closest('label').firstChild.nodeValue = (en ?
+     (hotel ? ['Check-in','Check-out'] : ['Depart','Return']) :
+     (hotel ? ['الوصول','المغادرة'] : ['الذهاب','العودة']))[i] + ' ';
+ });
  if (btn) { btn.dataset.touched='1'; btn.textContent = document.documentElement.lang==='en' ? labelsEn[mode] : labels[mode]; }
  var from = document.getElementById('search-from');
  if (from) from.closest('label').style.display = mode === 'flights' ? '' : 'none';
  });
  });
  if (form) {
+ var departure = document.getElementById('search-date');
+ var back = document.getElementById('search-return');
+ departure.addEventListener('input', function () { back.min = departure.value; });
  form.addEventListener('submit', function (e) {
  e.preventDefault();
  var dest = document.getElementById('search-dest').value.trim();
@@ -156,26 +171,7 @@ document.addEventListener('DOMContentLoaded', function () {
  if (href === here) a.setAttribute('aria-current', 'page');
  });
 
- // Auto reveal: cards, bands, headings blocks.
- var targets = document.querySelectorAll(
- '.card, .cta-band, .trust-card, .searchbox, details, .note, .widget-placeholder, section .wrap > h2, section .wrap > .kicker');
- targets.forEach(function (el, i) {
- el.classList.add('reveal');
- if (el.classList.contains('card')) el.classList.add('d' + (i % 3));
- });
- if (reduced || !('IntersectionObserver' in window)) {
- targets.forEach(function (el) { el.classList.add('in'); });
- } else {
- var io = new IntersectionObserver(function (entries) {
- entries.forEach(function (en) {
- if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
- });
- }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
- targets.forEach(function (el) { io.observe(el); });
- }
-
- // Animated counters (real site facts only, set via data-count).
- var counters = document.querySelectorAll('.count[data-count]');
+ var counters = document.querySelectorAll("[data-count]");
  function runCounter(el) {
  var end = parseInt(el.getAttribute('data-count'), 10) || 0;
  if (reduced) { el.textContent = end; return; }
@@ -250,7 +246,7 @@ var SAFRA_TITLES = {"azerbaijan.html": {"ar": "السفر إلى أذربيجا�
  var __page = location.pathname.split('/').pop() || 'index.html';
  var __counterparts = ['404.html', 'about.html', 'affiliate-disclosure.html', 'azerbaijan.html', 'bali.html', 'blog-eid-trips-from-dubai.html', 'blog-georgia-visa.html', 'blog-maldives-budget.html', 'blog.html', 'contact.html', 'deals.html', 'destinations.html', 'dubai.html', 'egypt.html', 'faq.html', 'georgia.html', 'greece.html', 'index.html', 'italy.html', 'malaysia.html', 'maldives.html', 'morocco.html', 'oman.html', 'packages.html', 'privacy.html', 'qatar.html', 'saudi.html', 'singapore.html', 'spain.html', 'terms.html', 'thailand.html', 'turkey.html', 'uk.html', 'visa-guide.html'];
  if (location.pathname.indexOf('/en/') !== -1) lang = 'en';
- else if (__counterparts.indexOf(__page) !== -1) lang = 'ar';
+ else if (__counterparts.indexOf(__page) !== -1 || ['airlines.html','hotels.html','activities.html'].includes(__page)) lang = 'ar';
  function apply(l) {
  lang = l;
  try { localStorage.setItem('safra-lang', l); } catch (e) {}
@@ -368,18 +364,26 @@ document.addEventListener('DOMContentLoaded',function(){
     if(!input)return;
     var box=document.createElement('div');box.className='ac-box';box.setAttribute('role','listbox');box.hidden=true;
     input.parentNode.style.position='relative';input.parentNode.appendChild(box);
+    box.id=input.id+'-options';
+    input.setAttribute('role','combobox');
+    input.setAttribute('aria-controls',box.id);
+    input.setAttribute('aria-autocomplete','list');
+    input.addEventListener('blur',close);
+    box.addEventListener('mousedown',function(e){e.preventDefault();});
     input.setAttribute('autocomplete','off');input.setAttribute('aria-expanded','false');
     var items=[],active=-1;
-    function close(){box.hidden=true;input.setAttribute('aria-expanded','false');active=-1;}
+    function close(){input.removeAttribute('aria-activedescendant');box.hidden=true;input.setAttribute('aria-expanded','false');active=-1;}
     function render(){
       var q=input.value.trim().toLowerCase(); if(q.length<1){close();return;}
       items=SAFRA_DEST.filter(function(d){return d.en.toLowerCase().indexOf(q)!==-1||d.ar.indexOf(q)!==-1;}).slice(0,7);
       if(!items.length){close();return;}
-      box.innerHTML=items.map(function(d,i){return '<button type="button" role="option" data-i="'+i+'" class="'+(i===active?'active':'')+'">'+(lang==='en'?d.en:d.ar)+' <small>'+(lang==='en'?d.ar:d.en)+'</small></button>';}).join('');
+      if(active>=0)input.setAttribute('aria-activedescendant',box.id+active);
+      else input.removeAttribute('aria-activedescendant');
+      box.innerHTML=items.map(function(d,i){return '<button type="button" role="option" tabindex="-1" id="'+box.id+i+'" aria-selected="'+(active===i)+'" data-i="'+i+'" class="'+(i===active?'active':'')+'">'+(lang==='en'?d.en:d.ar)+' <small>'+(lang==='en'?d.ar:d.en)+'</small></button>';}).join('');
       box.hidden=false;input.setAttribute('aria-expanded','true');
       box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){pick(items[Number(b.getAttribute('data-i'))]);});});
     }
-    function pick(d){input.value=lang==='en'?d.en:d.ar;close();input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();}
+    function pick(d){input.value=lang==='en'?d.en:d.ar;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();close();}
     input.addEventListener('input',function(){active=-1;render();});
     input.addEventListener('keydown',function(e){
       if(box.hidden)return;
@@ -571,7 +575,7 @@ document.addEventListener('DOMContentLoaded',function(){
       if(SAFRA_KLOOK[chosen[0].slug])klook.href=SAFRA_KLOOK[chosen[0].slug];
       var result=document.getElementById('tailor-result');
       result.hidden=false;
-      result.scrollIntoView({behavior:'smooth'});
+      result.scrollIntoView({behavior:'auto'});
       document.getElementById('tailor-copy').onclick=function(){
         if(navigator.clipboard)navigator.clipboard.writeText(summary);
         this.textContent=lang==='en'?'Copied':'تم النسخ';
@@ -605,6 +609,55 @@ document.addEventListener('DOMContentLoaded',function(){
     ).join('\n');
     window.location.href='mailto:hello@safrabookings.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     document.getElementById('signup-success').hidden=false;
-    document.getElementById('signup-success').scrollIntoView({behavior:'smooth'});
+    document.getElementById('signup-success').scrollIntoView({behavior:'auto'});
+  });
+});
+
+// Keep the static links usable before enhancement and without JavaScript.
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('nav.main');
+  if (!nav) return;
+  const en = document.documentElement.lang === 'en';
+  const burger = document.querySelector('.burger');
+  const language = nav.querySelector('.lang-toggle');
+  const logo = document.querySelector('header .logo');
+  const icon = path => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+  logo.innerHTML = icon('M1 16h22M4 19h16M8 22h8M5 13a7 7 0 0 1 14 0M12 1v2M3 5l2 2M21 5l-2 2M1 11h1M22 11h1') + (en ? 'SAFRA' : 'سَفرة');
+  language.innerHTML = icon('M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18q8-9 0-18') + (en ? 'العربية' : 'EN');
+  language.href += location.search + location.hash;
+  language.lang = en ? 'ar' : 'en';
+  nav.after(language);
+  nav.id = 'site-menu';
+  burger.setAttribute('aria-controls',nav.id);
+  burger.innerHTML = icon('M3 6h18M3 12h18M3 18h18');
+  const more = document.createElement('details');
+  more.className = 'more';
+  more.innerHTML = '<summary>'+(en ? 'More' : 'المزيد') + icon('M6 9l6 6 6-6')+'</summary><div></div>';
+  ['deals','visa-guide','blog','faq','about','contact','signup'].forEach(page => {
+    const link = nav.querySelector('a[href$="'+page+'.html"]');
+    if (link) more.lastChild.append(link);
+  });
+  nav.append(more,nav.querySelector('[href="tailor.html"]'));
+  function closeMenu(restore) {
+    if (more.open && restore) more.firstChild.focus();
+    else if (restore && nav.classList.contains('open')) burger.focus();
+    if (!more.open || !restore) {
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+    more.open = false;
+  }
+  document.addEventListener('keydown', e => { if (e.key==='Escape') closeMenu(true); });
+  ['click','focusin'].forEach(type => document.addEventListener(type, e => {
+    if (!nav.contains(e.target) && !burger.contains(e.target)) closeMenu(false);
+    else if (!more.contains(e.target)) more.open=false;
+  }));
+  const paths = {
+    flights:'M3 13l8-3V4a1.5 1.5 0 0 1 3 0v6l8 3v2l-8-1v5l3 2v1l-4.5-1L8 22v-1l3-2v-5l-8 1z',
+    hotels:'M2 20V5M2 16h20v4M10 16V9h9q3 0 3 3v4M8 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+    activities:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-3 5-5 3 3-5z'
+  };
+  document.querySelectorAll('.tab[data-tab]').forEach(tab => {
+    tab.insertAdjacentHTML('afterbegin',icon(paths[tab.dataset.tab]));
   });
 });
