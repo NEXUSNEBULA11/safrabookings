@@ -1,0 +1,4899 @@
+{
+ "updated": "2026-12-19",
+ "count": 276,
+ "core": [
+  {
+   "slug": "dubai",
+   "en": "Dubai",
+   "ar": "دبي",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 900,
+   "hi": 2200
+  },
+  {
+   "slug": "abu-dhabi",
+   "en": "Abu Dhabi",
+   "ar": "أبوظبي",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 800,
+   "hi": 2000
+  },
+  {
+   "slug": "saudi",
+   "en": "Saudi Arabia",
+   "ar": "السعودية",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 1800,
+   "hi": 4000
+  },
+  {
+   "slug": "qatar",
+   "en": "Qatar",
+   "ar": "قطر",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "oman",
+   "en": "Oman",
+   "ar": "عُمان",
+   "peak": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "kuwait",
+   "en": "Kuwait",
+   "ar": "الكويت",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 1200,
+   "hi": 3000
+  },
+  {
+   "slug": "bahrain",
+   "en": "Bahrain",
+   "ar": "البحرين",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 1200,
+   "hi": 3000
+  },
+  {
+   "slug": "jordan",
+   "en": "Jordan",
+   "ar": "الأردن",
+   "peak": [
+    3,
+    4,
+    5,
+    9,
+    10,
+    11
+   ],
+   "lo": 2000,
+   "hi": 4000
+  },
+  {
+   "slug": "lebanon",
+   "en": "Lebanon",
+   "ar": "لبنان",
+   "peak": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 2000,
+   "hi": 4000
+  },
+  {
+   "slug": "turkey",
+   "en": "Turkey",
+   "ar": "تركيا",
+   "peak": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 2500,
+   "hi": 4500
+  },
+  {
+   "slug": "egypt",
+   "en": "Egypt",
+   "ar": "مصر",
+   "peak": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lo": 2000,
+   "hi": 4000
+  },
+  {
+   "slug": "georgia",
+   "en": "Georgia",
+   "ar": "جورجيا",
+   "peak": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lo": 2800,
+   "hi": 4500
+  },
+  {
+   "slug": "azerbaijan",
+   "en": "Azerbaijan",
+   "ar": "أذربيجان",
+   "peak": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 2200,
+   "hi": 3800
+  },
+  {
+   "slug": "thailand",
+   "en": "Thailand",
+   "ar": "تايلاند",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "lo": 3000,
+   "hi": 5500
+  },
+  {
+   "slug": "malaysia",
+   "en": "Malaysia",
+   "ar": "ماليزيا",
+   "peak": [
+    12,
+    1,
+    2,
+    6,
+    7,
+    8
+   ],
+   "lo": 2800,
+   "hi": 5000
+  },
+  {
+   "slug": "singapore",
+   "en": "Singapore",
+   "ar": "سنغافورة",
+   "peak": [
+    2,
+    3,
+    4,
+    7,
+    8
+   ],
+   "lo": 3500,
+   "hi": 6500
+  },
+  {
+   "slug": "bali",
+   "en": "Bali",
+   "ar": "بالي",
+   "peak": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lo": 3500,
+   "hi": 6000
+  },
+  {
+   "slug": "vietnam",
+   "en": "Vietnam",
+   "ar": "فيتنام",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lo": 2800,
+   "hi": 5000
+  },
+  {
+   "slug": "philippines",
+   "en": "Philippines",
+   "ar": "الفلبين",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lo": 3000,
+   "hi": 5500
+  },
+  {
+   "slug": "india",
+   "en": "India",
+   "ar": "الهند",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 2000,
+   "hi": 4500
+  },
+  {
+   "slug": "sri-lanka",
+   "en": "Sri Lanka",
+   "ar": "سريلانكا",
+   "peak": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 2500,
+   "hi": 5000
+  },
+  {
+   "slug": "japan",
+   "en": "Japan",
+   "ar": "اليابان",
+   "peak": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "lo": 6000,
+   "hi": 11000
+  },
+  {
+   "slug": "south-korea",
+   "en": "South Korea",
+   "ar": "كوريا الجنوبية",
+   "peak": [
+    4,
+    5,
+    9,
+    10
+   ],
+   "lo": 4500,
+   "hi": 8000
+  },
+  {
+   "slug": "spain",
+   "en": "Spain",
+   "ar": "إسبانيا",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 4500,
+   "hi": 8000
+  },
+  {
+   "slug": "italy",
+   "en": "Italy",
+   "ar": "إيطاليا",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "greece",
+   "en": "Greece",
+   "ar": "اليونان",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 4000,
+   "hi": 7500
+  },
+  {
+   "slug": "uk",
+   "en": "United Kingdom",
+   "ar": "بريطانيا",
+   "peak": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "lo": 5500,
+   "hi": 10000
+  },
+  {
+   "slug": "france",
+   "en": "France",
+   "ar": "فرنسا",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 5500,
+   "hi": 10000
+  },
+  {
+   "slug": "germany",
+   "en": "Germany",
+   "ar": "ألمانيا",
+   "peak": [
+    5,
+    6,
+    9,
+    10,
+    12
+   ],
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "netherlands",
+   "en": "Netherlands",
+   "ar": "هولندا",
+   "peak": [
+    4,
+    5,
+    6,
+    9
+   ],
+   "lo": 5000,
+   "hi": 9000
+  },
+  {
+   "slug": "switzerland",
+   "en": "Switzerland",
+   "ar": "سويسرا",
+   "peak": [
+    6,
+    7,
+    8,
+    9,
+    12,
+    1,
+    2
+   ],
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "austria",
+   "en": "Austria",
+   "ar": "النمسا",
+   "peak": [
+    5,
+    6,
+    9,
+    12
+   ],
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "portugal",
+   "en": "Portugal",
+   "ar": "البرتغال",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 4000,
+   "hi": 7500
+  },
+  {
+   "slug": "morocco",
+   "en": "Morocco",
+   "ar": "المغرب",
+   "peak": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "lo": 3500,
+   "hi": 6500
+  },
+  {
+   "slug": "kenya",
+   "en": "Kenya",
+   "ar": "كينيا",
+   "peak": [
+    7,
+    8,
+    9,
+    10,
+    1,
+    2
+   ],
+   "lo": 6000,
+   "hi": 12000
+  },
+  {
+   "slug": "south-africa",
+   "en": "South Africa",
+   "ar": "جنوب أفريقيا",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "lo": 5500,
+   "hi": 11000
+  },
+  {
+   "slug": "tunisia",
+   "en": "Tunisia",
+   "ar": "تونس",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 3000,
+   "hi": 5500
+  },
+  {
+   "slug": "zanzibar",
+   "en": "Zanzibar",
+   "ar": "زنجبار",
+   "peak": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    1,
+    2
+   ],
+   "lo": 4500,
+   "hi": 9000
+  },
+  {
+   "slug": "maldives",
+   "en": "Maldives",
+   "ar": "المالديف",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "lo": 6000,
+   "hi": 12500
+  },
+  {
+   "slug": "mauritius",
+   "en": "Mauritius",
+   "ar": "موريشيوس",
+   "peak": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lo": 5500,
+   "hi": 11000
+  },
+  {
+   "slug": "seychelles",
+   "en": "Seychelles",
+   "ar": "سيشل",
+   "peak": [
+    4,
+    5,
+    10,
+    11
+   ],
+   "lo": 6500,
+   "hi": 13000
+  },
+  {
+   "slug": "cyprus",
+   "en": "Cyprus",
+   "ar": "قبرص",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "malta",
+   "en": "Malta",
+   "ar": "مالطا",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "lo": 3500,
+   "hi": 6500
+  }
+ ],
+ "cities": [
+  {
+   "slug": "riyadh",
+   "en": "Riyadh",
+   "ar": "الرياض",
+   "country_en": "Saudi Arabia",
+   "country_ar": "السعودية",
+   "code": "RUH",
+   "region": "me",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 1.5,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "jeddah",
+   "en": "Jeddah",
+   "ar": "جدة",
+   "country_en": "Saudi Arabia",
+   "country_ar": "السعودية",
+   "code": "JED",
+   "region": "me",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 2.5,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "alula",
+   "en": "AlUla",
+   "ar": "العلا",
+   "country_en": "Saudi Arabia",
+   "country_ar": "السعودية",
+   "code": "ULH",
+   "region": "me",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 2.5,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "doha",
+   "en": "Doha",
+   "ar": "الدوحة",
+   "country_en": "Qatar",
+   "country_ar": "قطر",
+   "code": "DOH",
+   "region": "me",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 1.0,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "muscat",
+   "en": "Muscat",
+   "ar": "مسقط",
+   "country_en": "Oman",
+   "country_ar": "عُمان",
+   "code": "MCT",
+   "region": "me",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 1.0,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "salalah",
+   "en": "Salalah",
+   "ar": "صلالة",
+   "country_en": "Oman",
+   "country_ar": "عُمان",
+   "code": "SLL",
+   "region": "me",
+   "peak": [
+    7,
+    8,
+    9
+   ],
+   "flight": 2.0,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "manama",
+   "en": "Manama",
+   "ar": "المنامة",
+   "country_en": "Bahrain",
+   "country_ar": "البحرين",
+   "code": "BAH",
+   "region": "me",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 1.0,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "kuwait-city",
+   "en": "Kuwait City",
+   "ar": "مدينة الكويت",
+   "country_en": "Kuwait",
+   "country_ar": "الكويت",
+   "code": "KWI",
+   "region": "me",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 1.5,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "amman",
+   "en": "Amman",
+   "ar": "عمّان",
+   "country_en": "Jordan",
+   "country_ar": "الأردن",
+   "code": "AMM",
+   "region": "me",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 3.5,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "beirut",
+   "en": "Beirut",
+   "ar": "بيروت",
+   "country_en": "Lebanon",
+   "country_ar": "لبنان",
+   "code": "BEY",
+   "region": "me",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 4.0,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "baghdad",
+   "en": "Baghdad",
+   "ar": "بغداد",
+   "country_en": "Iraq",
+   "country_ar": "العراق",
+   "code": "BGW",
+   "region": "me",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 2.5,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "erbil",
+   "en": "Erbil",
+   "ar": "أربيل",
+   "country_en": "Iraq",
+   "country_ar": "العراق",
+   "code": "EBL",
+   "region": "me",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 3.0,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "tehran",
+   "en": "Tehran",
+   "ar": "طهران",
+   "country_en": "Iran",
+   "country_ar": "إيران",
+   "code": "IKA",
+   "region": "me",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 2.5,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "isfahan",
+   "en": "Isfahan",
+   "ar": "أصفهان",
+   "country_en": "Iran",
+   "country_ar": "إيران",
+   "code": "IFN",
+   "region": "me",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 2.5,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "shiraz",
+   "en": "Shiraz",
+   "ar": "شيراز",
+   "country_en": "Iran",
+   "country_ar": "إيران",
+   "code": "SYZ",
+   "region": "me",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 2.0,
+   "lo": 1500,
+   "hi": 3500
+  },
+  {
+   "slug": "tbilisi",
+   "en": "Tbilisi",
+   "ar": "تبليسي",
+   "country_en": "Georgia",
+   "country_ar": "جورجيا",
+   "code": "TBS",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 3.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "batumi",
+   "en": "Batumi",
+   "ar": "باتومي",
+   "country_en": "Georgia",
+   "country_ar": "جورجيا",
+   "code": "BUS",
+   "region": "asia",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 4.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "yerevan",
+   "en": "Yerevan",
+   "ar": "يريفان",
+   "country_en": "Armenia",
+   "country_ar": "أرمينيا",
+   "code": "EVN",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 3.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "baku",
+   "en": "Baku",
+   "ar": "باكو",
+   "country_en": "Azerbaijan",
+   "country_ar": "أذربيجان",
+   "code": "GYD",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 3.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "almaty",
+   "en": "Almaty",
+   "ar": "ألماتي",
+   "country_en": "Kazakhstan",
+   "country_ar": "كازاخستان",
+   "code": "ALA",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 5.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "astana",
+   "en": "Astana",
+   "ar": "أستانا",
+   "country_en": "Kazakhstan",
+   "country_ar": "كازاخستان",
+   "code": "NQZ",
+   "region": "asia",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 5.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "tashkent",
+   "en": "Tashkent",
+   "ar": "طشقند",
+   "country_en": "Uzbekistan",
+   "country_ar": "أوزبكستان",
+   "code": "TAS",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 4.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "samarkand",
+   "en": "Samarkand",
+   "ar": "سمرقند",
+   "country_en": "Uzbekistan",
+   "country_ar": "أوزبكستان",
+   "code": "SKD",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 4.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "bishkek",
+   "en": "Bishkek",
+   "ar": "بيشكيك",
+   "country_en": "Kyrgyzstan",
+   "country_ar": "قيرغيزستان",
+   "code": "FRU",
+   "region": "asia",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 5.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "dushanbe",
+   "en": "Dushanbe",
+   "ar": "دوشنبه",
+   "country_en": "Tajikistan",
+   "country_ar": "طاجيكستان",
+   "code": "DYU",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 4.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "karachi",
+   "en": "Karachi",
+   "ar": "كراتشي",
+   "country_en": "Pakistan",
+   "country_ar": "باكستان",
+   "code": "KHI",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 2.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "lahore",
+   "en": "Lahore",
+   "ar": "لاهور",
+   "country_en": "Pakistan",
+   "country_ar": "باكستان",
+   "code": "LHE",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 3.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "islamabad",
+   "en": "Islamabad",
+   "ar": "إسلام آباد",
+   "country_en": "Pakistan",
+   "country_ar": "باكستان",
+   "code": "ISB",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 3.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "dhaka",
+   "en": "Dhaka",
+   "ar": "دكا",
+   "country_en": "Bangladesh",
+   "country_ar": "بنغلاديش",
+   "code": "DAC",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 5.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "kathmandu",
+   "en": "Kathmandu",
+   "ar": "كاتماندو",
+   "country_en": "Nepal",
+   "country_ar": "نيبال",
+   "code": "KTM",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 4.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "colombo",
+   "en": "Colombo",
+   "ar": "كولومبو",
+   "country_en": "Sri Lanka",
+   "country_ar": "سريلانكا",
+   "code": "CMB",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 4.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "mumbai",
+   "en": "Mumbai",
+   "ar": "مومباي",
+   "country_en": "India",
+   "country_ar": "الهند",
+   "code": "BOM",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 3.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "delhi",
+   "en": "Delhi",
+   "ar": "دلهي",
+   "country_en": "India",
+   "country_ar": "الهند",
+   "code": "DEL",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 3.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "goa",
+   "en": "Goa",
+   "ar": "غوا",
+   "country_en": "India",
+   "country_ar": "الهند",
+   "code": "GOI",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 3.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "jaipur",
+   "en": "Jaipur",
+   "ar": "جايبور",
+   "country_en": "India",
+   "country_ar": "الهند",
+   "code": "JAI",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 3.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "bengaluru",
+   "en": "Bengaluru",
+   "ar": "بنغالورو",
+   "country_en": "India",
+   "country_ar": "الهند",
+   "code": "BLR",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 4.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "chennai",
+   "en": "Chennai",
+   "ar": "تشيناي",
+   "country_en": "India",
+   "country_ar": "الهند",
+   "code": "MAA",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 4.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "hyderabad",
+   "en": "Hyderabad",
+   "ar": "حيدر آباد",
+   "country_en": "India",
+   "country_ar": "الهند",
+   "code": "HYD",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 3.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "kochi",
+   "en": "Kochi",
+   "ar": "كوتشي",
+   "country_en": "India",
+   "country_ar": "الهند",
+   "code": "COK",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 4.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "bangkok",
+   "en": "Bangkok",
+   "ar": "بانكوك",
+   "country_en": "Thailand",
+   "country_ar": "تايلاند",
+   "code": "BKK",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 6.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "phuket",
+   "en": "Phuket",
+   "ar": "بوكيت",
+   "country_en": "Thailand",
+   "country_ar": "تايلاند",
+   "code": "HKT",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 6.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "chiang-mai",
+   "en": "Chiang Mai",
+   "ar": "شيانغ ماي",
+   "country_en": "Thailand",
+   "country_ar": "تايلاند",
+   "code": "CNX",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 6.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "kuala-lumpur",
+   "en": "Kuala Lumpur",
+   "ar": "كوالالمبور",
+   "country_en": "Malaysia",
+   "country_ar": "ماليزيا",
+   "code": "KUL",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 7.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "penang",
+   "en": "Penang",
+   "ar": "بينانغ",
+   "country_en": "Malaysia",
+   "country_ar": "ماليزيا",
+   "code": "PEN",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 7.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "langkawi",
+   "en": "Langkawi",
+   "ar": "لانكاوي",
+   "country_en": "Malaysia",
+   "country_ar": "ماليزيا",
+   "code": "LGK",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 7.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "jakarta",
+   "en": "Jakarta",
+   "ar": "جاكرتا",
+   "country_en": "Indonesia",
+   "country_ar": "إندونيسيا",
+   "code": "CGK",
+   "region": "asia",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 8.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "yogyakarta",
+   "en": "Yogyakarta",
+   "ar": "يوغياكارتا",
+   "country_en": "Indonesia",
+   "country_ar": "إندونيسيا",
+   "code": "YIA",
+   "region": "asia",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 9.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "ho-chi-minh",
+   "en": "Ho Chi Minh City",
+   "ar": "مدينة هو تشي منه",
+   "country_en": "Vietnam",
+   "country_ar": "فيتنام",
+   "code": "SGN",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 7.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "hanoi",
+   "en": "Hanoi",
+   "ar": "هانوي",
+   "country_en": "Vietnam",
+   "country_ar": "فيتنام",
+   "code": "HAN",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "da-nang",
+   "en": "Da Nang",
+   "ar": "دا نانغ",
+   "country_en": "Vietnam",
+   "country_ar": "فيتنام",
+   "code": "DAD",
+   "region": "asia",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 7.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "manila",
+   "en": "Manila",
+   "ar": "مانيلا",
+   "country_en": "Philippines",
+   "country_ar": "الفلبين",
+   "code": "MNL",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 9.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "cebu",
+   "en": "Cebu",
+   "ar": "سيبو",
+   "country_en": "Philippines",
+   "country_ar": "الفلبين",
+   "code": "CEB",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 9.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "hong-kong",
+   "en": "Hong Kong",
+   "ar": "هونغ كونغ",
+   "country_en": "Hong Kong",
+   "country_ar": "هونغ كونغ",
+   "code": "HKG",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 8.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "taipei",
+   "en": "Taipei",
+   "ar": "تايبيه",
+   "country_en": "Taiwan",
+   "country_ar": "تايوان",
+   "code": "TPE",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 9.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "beijing",
+   "en": "Beijing",
+   "ar": "بكين",
+   "country_en": "China",
+   "country_ar": "الصين",
+   "code": "PEK",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 8.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "shanghai",
+   "en": "Shanghai",
+   "ar": "شنغهاي",
+   "country_en": "China",
+   "country_ar": "الصين",
+   "code": "PVG",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 9.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "guangzhou",
+   "en": "Guangzhou",
+   "ar": "قوانغتشو",
+   "country_en": "China",
+   "country_ar": "الصين",
+   "code": "CAN",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 8.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "shenzhen",
+   "en": "Shenzhen",
+   "ar": "شنتشن",
+   "country_en": "China",
+   "country_ar": "الصين",
+   "code": "SZX",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 8.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "chengdu",
+   "en": "Chengdu",
+   "ar": "تشنغدو",
+   "country_en": "China",
+   "country_ar": "الصين",
+   "code": "TFU",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "seoul",
+   "en": "Seoul",
+   "ar": "سول",
+   "country_en": "South Korea",
+   "country_ar": "كوريا الجنوبية",
+   "code": "ICN",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 9.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "busan",
+   "en": "Busan",
+   "ar": "بوسان",
+   "country_en": "South Korea",
+   "country_ar": "كوريا الجنوبية",
+   "code": "PUS",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 10.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "tokyo",
+   "en": "Tokyo",
+   "ar": "طوكيو",
+   "country_en": "Japan",
+   "country_ar": "اليابان",
+   "code": "TYO",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 10.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "osaka",
+   "en": "Osaka",
+   "ar": "أوساكا",
+   "country_en": "Japan",
+   "country_ar": "اليابان",
+   "code": "OSA",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 10.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "kyoto",
+   "en": "Kyoto",
+   "ar": "كيوتو",
+   "country_en": "Japan",
+   "country_ar": "اليابان",
+   "code": "UKB",
+   "region": "asia",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 10.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "sapporo",
+   "en": "Sapporo",
+   "ar": "سابورو",
+   "country_en": "Japan",
+   "country_ar": "اليابان",
+   "code": "CTS",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 11.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "okinawa",
+   "en": "Okinawa",
+   "ar": "أوكيناوا",
+   "country_en": "Japan",
+   "country_ar": "اليابان",
+   "code": "OKA",
+   "region": "asia",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 10.5,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "ulaanbaatar",
+   "en": "Ulaanbaatar",
+   "ar": "أولان باتور",
+   "country_en": "Mongolia",
+   "country_ar": "منغوليا",
+   "code": "UBN",
+   "region": "asia",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 8.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "phnom-penh",
+   "en": "Phnom Penh",
+   "ar": "بنوم بنه",
+   "country_en": "Cambodia",
+   "country_ar": "كمبوديا",
+   "code": "PNH",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 7.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "siem-reap",
+   "en": "Siem Reap",
+   "ar": "سيم ريب",
+   "country_en": "Cambodia",
+   "country_ar": "كمبوديا",
+   "code": "SAI",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 7.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "yangon",
+   "en": "Yangon",
+   "ar": "يانغون",
+   "country_en": "Myanmar",
+   "country_ar": "ميانمار",
+   "code": "RGN",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 6.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "vientiane",
+   "en": "Vientiane",
+   "ar": "فيينتيان",
+   "country_en": "Laos",
+   "country_ar": "لاوس",
+   "code": "VTE",
+   "region": "asia",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 7.0,
+   "lo": 3000,
+   "hi": 6000
+  },
+  {
+   "slug": "male",
+   "en": "Malé",
+   "ar": "ماليه",
+   "country_en": "Maldives",
+   "country_ar": "المالديف",
+   "code": "MLE",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 4.5,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "london",
+   "en": "London",
+   "ar": "لندن",
+   "country_en": "United Kingdom",
+   "country_ar": "بريطانيا",
+   "code": "LON",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "edinburgh",
+   "en": "Edinburgh",
+   "ar": "إدنبرة",
+   "country_en": "United Kingdom",
+   "country_ar": "بريطانيا",
+   "code": "EDI",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 8.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "dublin",
+   "en": "Dublin",
+   "ar": "دبلن",
+   "country_en": "Ireland",
+   "country_ar": "أيرلندا",
+   "code": "DUB",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 8.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "paris",
+   "en": "Paris",
+   "ar": "باريس",
+   "country_en": "France",
+   "country_ar": "فرنسا",
+   "code": "PAR",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "nice",
+   "en": "Nice",
+   "ar": "نيس",
+   "country_en": "France",
+   "country_ar": "فرنسا",
+   "code": "NCE",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "lyon",
+   "en": "Lyon",
+   "ar": "ليون",
+   "country_en": "France",
+   "country_ar": "فرنسا",
+   "code": "LYS",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "amsterdam",
+   "en": "Amsterdam",
+   "ar": "أمستردام",
+   "country_en": "Netherlands",
+   "country_ar": "هولندا",
+   "code": "AMS",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "brussels",
+   "en": "Brussels",
+   "ar": "بروكسل",
+   "country_en": "Belgium",
+   "country_ar": "بلجيكا",
+   "code": "BRU",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "berlin",
+   "en": "Berlin",
+   "ar": "برلين",
+   "country_en": "Germany",
+   "country_ar": "ألمانيا",
+   "code": "BER",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "munich",
+   "en": "Munich",
+   "ar": "ميونخ",
+   "country_en": "Germany",
+   "country_ar": "ألمانيا",
+   "code": "MUC",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "hamburg",
+   "en": "Hamburg",
+   "ar": "هامبورغ",
+   "country_en": "Germany",
+   "country_ar": "ألمانيا",
+   "code": "HAM",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "frankfurt",
+   "en": "Frankfurt",
+   "ar": "فرانكفورت",
+   "country_en": "Germany",
+   "country_ar": "ألمانيا",
+   "code": "FRA",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "vienna",
+   "en": "Vienna",
+   "ar": "فيينا",
+   "country_en": "Austria",
+   "country_ar": "النمسا",
+   "code": "VIE",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "salzburg",
+   "en": "Salzburg",
+   "ar": "سالزبورغ",
+   "country_en": "Austria",
+   "country_ar": "النمسا",
+   "code": "SZG",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "zurich",
+   "en": "Zurich",
+   "ar": "زيورخ",
+   "country_en": "Switzerland",
+   "country_ar": "سويسرا",
+   "code": "ZRH",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 7.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "geneva",
+   "en": "Geneva",
+   "ar": "جنيف",
+   "country_en": "Switzerland",
+   "country_ar": "سويسرا",
+   "code": "GVA",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 7.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "milan",
+   "en": "Milan",
+   "ar": "ميلانو",
+   "country_en": "Italy",
+   "country_ar": "إيطاليا",
+   "code": "MIL",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "rome",
+   "en": "Rome",
+   "ar": "روما",
+   "country_en": "Italy",
+   "country_ar": "إيطاليا",
+   "code": "ROM",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "venice",
+   "en": "Venice",
+   "ar": "البندقية",
+   "country_en": "Italy",
+   "country_ar": "إيطاليا",
+   "code": "VCE",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "florence",
+   "en": "Florence",
+   "ar": "فلورنسا",
+   "country_en": "Italy",
+   "country_ar": "إيطاليا",
+   "code": "FLR",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "naples",
+   "en": "Naples",
+   "ar": "نابولي",
+   "country_en": "Italy",
+   "country_ar": "إيطاليا",
+   "code": "NAP",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "barcelona",
+   "en": "Barcelona",
+   "ar": "برشلونة",
+   "country_en": "Spain",
+   "country_ar": "إسبانيا",
+   "code": "BCN",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "madrid",
+   "en": "Madrid",
+   "ar": "مدريد",
+   "country_en": "Spain",
+   "country_ar": "إسبانيا",
+   "code": "MAD",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "valencia",
+   "en": "Valencia",
+   "ar": "فالنسيا",
+   "country_en": "Spain",
+   "country_ar": "إسبانيا",
+   "code": "VLC",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "seville",
+   "en": "Seville",
+   "ar": "إشبيلية",
+   "country_en": "Spain",
+   "country_ar": "إسبانيا",
+   "code": "SVQ",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 8.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "lisbon",
+   "en": "Lisbon",
+   "ar": "لشبونة",
+   "country_en": "Portugal",
+   "country_ar": "البرتغال",
+   "code": "LIS",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 8.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "porto",
+   "en": "Porto",
+   "ar": "بورتو",
+   "country_en": "Portugal",
+   "country_ar": "البرتغال",
+   "code": "OPO",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 8.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "athens",
+   "en": "Athens",
+   "ar": "أثينا",
+   "country_en": "Greece",
+   "country_ar": "اليونان",
+   "code": "ATH",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 5.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "santorini",
+   "en": "Santorini",
+   "ar": "سانتوريني",
+   "country_en": "Greece",
+   "country_ar": "اليونان",
+   "code": "JTR",
+   "region": "islands",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "mykonos",
+   "en": "Mykonos",
+   "ar": "ميكونوس",
+   "country_en": "Greece",
+   "country_ar": "اليونان",
+   "code": "JMK",
+   "region": "islands",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 6.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "istanbul",
+   "en": "Istanbul",
+   "ar": "إسطنبول",
+   "country_en": "Turkey",
+   "country_ar": "تركيا",
+   "code": "IST",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 5.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "antalya",
+   "en": "Antalya",
+   "ar": "أنطاليا",
+   "country_en": "Turkey",
+   "country_ar": "تركيا",
+   "code": "AYT",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 5.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "cappadocia",
+   "en": "Cappadocia",
+   "ar": "كابادوكيا",
+   "country_en": "Turkey",
+   "country_ar": "تركيا",
+   "code": "NAV",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 5.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "prague",
+   "en": "Prague",
+   "ar": "براغ",
+   "country_en": "Czechia",
+   "country_ar": "التشيك",
+   "code": "PRG",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "budapest",
+   "en": "Budapest",
+   "ar": "بودابست",
+   "country_en": "Hungary",
+   "country_ar": "المجر",
+   "code": "BUD",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "warsaw",
+   "en": "Warsaw",
+   "ar": "وارسو",
+   "country_en": "Poland",
+   "country_ar": "بولندا",
+   "code": "WAW",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "krakow",
+   "en": "Krakow",
+   "ar": "كراكوف",
+   "country_en": "Poland",
+   "country_ar": "بولندا",
+   "code": "KRK",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "stockholm",
+   "en": "Stockholm",
+   "ar": "ستوكهولم",
+   "country_en": "Sweden",
+   "country_ar": "السويد",
+   "code": "STO",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "copenhagen",
+   "en": "Copenhagen",
+   "ar": "كوبنهاغن",
+   "country_en": "Denmark",
+   "country_ar": "الدنمارك",
+   "code": "CPH",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 7.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "oslo",
+   "en": "Oslo",
+   "ar": "أوسلو",
+   "country_en": "Norway",
+   "country_ar": "النرويج",
+   "code": "OSL",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 7.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "helsinki",
+   "en": "Helsinki",
+   "ar": "هلسنكي",
+   "country_en": "Finland",
+   "country_ar": "فنلندا",
+   "code": "HEL",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "reykjavik",
+   "en": "Reykjavik",
+   "ar": "ريكيافيك",
+   "country_en": "Iceland",
+   "country_ar": "آيسلندا",
+   "code": "KEF",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 9.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "tallinn",
+   "en": "Tallinn",
+   "ar": "تالين",
+   "country_en": "Estonia",
+   "country_ar": "إستونيا",
+   "code": "TLL",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "riga",
+   "en": "Riga",
+   "ar": "ريغا",
+   "country_en": "Latvia",
+   "country_ar": "لاتفيا",
+   "code": "RIX",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "vilnius",
+   "en": "Vilnius",
+   "ar": "فيلنيوس",
+   "country_en": "Lithuania",
+   "country_ar": "ليتوانيا",
+   "code": "VNO",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "bucharest",
+   "en": "Bucharest",
+   "ar": "بوخارست",
+   "country_en": "Romania",
+   "country_ar": "رومانيا",
+   "code": "OTP",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 5.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "sofia",
+   "en": "Sofia",
+   "ar": "صوفيا",
+   "country_en": "Bulgaria",
+   "country_ar": "بلغاريا",
+   "code": "SOF",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 5.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "belgrade",
+   "en": "Belgrade",
+   "ar": "بلغراد",
+   "country_en": "Serbia",
+   "country_ar": "صربيا",
+   "code": "BEG",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "zagreb",
+   "en": "Zagreb",
+   "ar": "زغرب",
+   "country_en": "Croatia",
+   "country_ar": "كرواتيا",
+   "code": "ZAG",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "dubrovnik",
+   "en": "Dubrovnik",
+   "ar": "دوبروفنيك",
+   "country_en": "Croatia",
+   "country_ar": "كرواتيا",
+   "code": "DBV",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "ljubljana",
+   "en": "Ljubljana",
+   "ar": "ليوبليانا",
+   "country_en": "Slovenia",
+   "country_ar": "سلوفينيا",
+   "code": "LJU",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "bratislava",
+   "en": "Bratislava",
+   "ar": "براتيسلافا",
+   "country_en": "Slovakia",
+   "country_ar": "سلوفاكيا",
+   "code": "BTS",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "nicosia",
+   "en": "Nicosia",
+   "ar": "نيقوسيا",
+   "country_en": "Cyprus",
+   "country_ar": "قبرص",
+   "code": "LCA",
+   "region": "europe",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 4.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "moscow",
+   "en": "Moscow",
+   "ar": "موسكو",
+   "country_en": "Russia",
+   "country_ar": "روسيا",
+   "code": "MOW",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 5.5,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "st-petersburg",
+   "en": "St Petersburg",
+   "ar": "سانت بطرسبرغ",
+   "country_en": "Russia",
+   "country_ar": "روسيا",
+   "code": "LED",
+   "region": "europe",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 6.0,
+   "lo": 4500,
+   "hi": 8500
+  },
+  {
+   "slug": "cairo",
+   "en": "Cairo",
+   "ar": "القاهرة",
+   "country_en": "Egypt",
+   "country_ar": "مصر",
+   "code": "CAI",
+   "region": "africa",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 4.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "alexandria",
+   "en": "Alexandria",
+   "ar": "الإسكندرية",
+   "country_en": "Egypt",
+   "country_ar": "مصر",
+   "code": "HBE",
+   "region": "africa",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 4.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "luxor",
+   "en": "Luxor",
+   "ar": "الأقصر",
+   "country_en": "Egypt",
+   "country_ar": "مصر",
+   "code": "LXR",
+   "region": "africa",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 4.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "hurghada",
+   "en": "Hurghada",
+   "ar": "الغردقة",
+   "country_en": "Egypt",
+   "country_ar": "مصر",
+   "code": "HRG",
+   "region": "africa",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 4.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "sharm-el-sheikh",
+   "en": "Sharm El Sheikh",
+   "ar": "شرم الشيخ",
+   "country_en": "Egypt",
+   "country_ar": "مصر",
+   "code": "SSH",
+   "region": "africa",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 3.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "marrakech",
+   "en": "Marrakech",
+   "ar": "مراكش",
+   "country_en": "Morocco",
+   "country_ar": "المغرب",
+   "code": "RAK",
+   "region": "africa",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 8.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "casablanca",
+   "en": "Casablanca",
+   "ar": "الدار البيضاء",
+   "country_en": "Morocco",
+   "country_ar": "المغرب",
+   "code": "CMN",
+   "region": "africa",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 8.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "agadir",
+   "en": "Agadir",
+   "ar": "أكادير",
+   "country_en": "Morocco",
+   "country_ar": "المغرب",
+   "code": "AGA",
+   "region": "africa",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 8.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "fes",
+   "en": "Fes",
+   "ar": "فاس",
+   "country_en": "Morocco",
+   "country_ar": "المغرب",
+   "code": "FEZ",
+   "region": "africa",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 8.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "tunis",
+   "en": "Tunis",
+   "ar": "تونس",
+   "country_en": "Tunisia",
+   "country_ar": "تونس",
+   "code": "TUN",
+   "region": "africa",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "algiers",
+   "en": "Algiers",
+   "ar": "الجزائر",
+   "country_en": "Algeria",
+   "country_ar": "الجزائر",
+   "code": "ALG",
+   "region": "africa",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "addis-ababa",
+   "en": "Addis Ababa",
+   "ar": "أديس أبابا",
+   "country_en": "Ethiopia",
+   "country_ar": "إثيوبيا",
+   "code": "ADD",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 4.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "nairobi",
+   "en": "Nairobi",
+   "ar": "نيروبي",
+   "country_en": "Kenya",
+   "country_ar": "كينيا",
+   "code": "NBO",
+   "region": "africa",
+   "peak": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "flight": 5.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "mombasa",
+   "en": "Mombasa",
+   "ar": "مومباسا",
+   "country_en": "Kenya",
+   "country_ar": "كينيا",
+   "code": "MBA",
+   "region": "africa",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 6.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "dar-es-salaam",
+   "en": "Dar es Salaam",
+   "ar": "دار السلام",
+   "country_en": "Tanzania",
+   "country_ar": "تنزانيا",
+   "code": "DAR",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 6.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "arusha",
+   "en": "Arusha",
+   "ar": "أروشا",
+   "country_en": "Tanzania",
+   "country_ar": "تنزانيا",
+   "code": "JRO",
+   "region": "africa",
+   "peak": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "kampala",
+   "en": "Kampala",
+   "ar": "كامبالا",
+   "country_en": "Uganda",
+   "country_ar": "أوغندا",
+   "code": "EBB",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 6.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "kigali",
+   "en": "Kigali",
+   "ar": "كيغالي",
+   "country_en": "Rwanda",
+   "country_ar": "رواندا",
+   "code": "KGL",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 6.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "johannesburg",
+   "en": "Johannesburg",
+   "ar": "جوهانسبرغ",
+   "country_en": "South Africa",
+   "country_ar": "جنوب أفريقيا",
+   "code": "JNB",
+   "region": "africa",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 8.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "cape-town",
+   "en": "Cape Town",
+   "ar": "كيب تاون",
+   "country_en": "South Africa",
+   "country_ar": "جنوب أفريقيا",
+   "code": "CPT",
+   "region": "africa",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 11.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "durban",
+   "en": "Durban",
+   "ar": "ديربان",
+   "country_en": "South Africa",
+   "country_ar": "جنوب أفريقيا",
+   "code": "DUR",
+   "region": "africa",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 9.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "victoria-falls",
+   "en": "Victoria Falls",
+   "ar": "شلالات فيكتوريا",
+   "country_en": "Zimbabwe",
+   "country_ar": "زيمبابوي",
+   "code": "VFA",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 8.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "lusaka",
+   "en": "Lusaka",
+   "ar": "لوساكا",
+   "country_en": "Zambia",
+   "country_ar": "زامبيا",
+   "code": "LUN",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 7.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "harare",
+   "en": "Harare",
+   "ar": "هراري",
+   "country_en": "Zimbabwe",
+   "country_ar": "زيمبابوي",
+   "code": "HRE",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 8.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "maputo",
+   "en": "Maputo",
+   "ar": "مابوتو",
+   "country_en": "Mozambique",
+   "country_ar": "موزمبيق",
+   "code": "MPM",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 8.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "luanda",
+   "en": "Luanda",
+   "ar": "لواندا",
+   "country_en": "Angola",
+   "country_ar": "أنغولا",
+   "code": "LAD",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 8.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "lagos",
+   "en": "Lagos",
+   "ar": "لاغوس",
+   "country_en": "Nigeria",
+   "country_ar": "نيجيريا",
+   "code": "LOS",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 8.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "accra",
+   "en": "Accra",
+   "ar": "أكرا",
+   "country_en": "Ghana",
+   "country_ar": "غانا",
+   "code": "ACC",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 8.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "abidjan",
+   "en": "Abidjan",
+   "ar": "أبيدجان",
+   "country_en": "Côte d’Ivoire",
+   "country_ar": "ساحل العاج",
+   "code": "ABJ",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 9.0,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "dakar",
+   "en": "Dakar",
+   "ar": "داكار",
+   "country_en": "Senegal",
+   "country_ar": "السنغال",
+   "code": "DSS",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 9.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "antananarivo",
+   "en": "Antananarivo",
+   "ar": "أنتاناناريفو",
+   "country_en": "Madagascar",
+   "country_ar": "مدغشقر",
+   "code": "TNR",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 7.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "windhoek",
+   "en": "Windhoek",
+   "ar": "ويندهوك",
+   "country_en": "Namibia",
+   "country_ar": "ناميبيا",
+   "code": "WDH",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 9.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "gaborone",
+   "en": "Gaborone",
+   "ar": "غابورون",
+   "country_en": "Botswana",
+   "country_ar": "بوتسوانا",
+   "code": "GBE",
+   "region": "africa",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 8.5,
+   "lo": 3500,
+   "hi": 7000
+  },
+  {
+   "slug": "koh-samui",
+   "en": "Koh Samui",
+   "ar": "كوه ساموي",
+   "country_en": "Thailand",
+   "country_ar": "تايلاند",
+   "code": "USM",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 6.5,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "boracay",
+   "en": "Boracay",
+   "ar": "بوراكاي",
+   "country_en": "Philippines",
+   "country_ar": "الفلبين",
+   "code": "MPH",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 9.5,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "palawan",
+   "en": "Palawan",
+   "ar": "بالاوان",
+   "country_en": "Philippines",
+   "country_ar": "الفلبين",
+   "code": "PPS",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 9.5,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "nadi",
+   "en": "Nadi (Fiji)",
+   "ar": "نادي (فيجي)",
+   "country_en": "Fiji",
+   "country_ar": "فيجي",
+   "code": "NAN",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 16.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "papeete",
+   "en": "Tahiti",
+   "ar": "تاهيتي",
+   "country_en": "French Polynesia",
+   "country_ar": "بولينيزيا الفرنسية",
+   "code": "PPT",
+   "region": "islands",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 19.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "honolulu",
+   "en": "Honolulu (Hawaii)",
+   "ar": "هونولولو (هاواي)",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "HNL",
+   "region": "islands",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 17.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "nassau",
+   "en": "Nassau (Bahamas)",
+   "ar": "ناساو (الباهاما)",
+   "country_en": "Bahamas",
+   "country_ar": "الباهاما",
+   "code": "NAS",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 15.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "bridgetown",
+   "en": "Barbados",
+   "ar": "بربادوس",
+   "country_en": "Barbados",
+   "country_ar": "بربادوس",
+   "code": "BGI",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 15.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "montego-bay",
+   "en": "Montego Bay",
+   "ar": "مونتيغو باي",
+   "country_en": "Jamaica",
+   "country_ar": "جامايكا",
+   "code": "MBJ",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 15.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "aruba",
+   "en": "Aruba",
+   "ar": "أروبا",
+   "country_en": "Aruba",
+   "country_ar": "أروبا",
+   "code": "AUA",
+   "region": "islands",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 16.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "punta-cana",
+   "en": "Punta Cana",
+   "ar": "بونتا كانا",
+   "country_en": "Dominican Republic",
+   "country_ar": "الدومينيكان",
+   "code": "PUJ",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 15.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "san-juan",
+   "en": "San Juan",
+   "ar": "سان خوان",
+   "country_en": "Puerto Rico",
+   "country_ar": "بورتوريكو",
+   "code": "SJU",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 15.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "havana",
+   "en": "Havana",
+   "ar": "هافانا",
+   "country_en": "Cuba",
+   "country_ar": "كوبا",
+   "code": "HAV",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 15.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "tenerife",
+   "en": "Tenerife",
+   "ar": "تينيريفي",
+   "country_en": "Spain",
+   "country_ar": "إسبانيا",
+   "code": "TFS",
+   "region": "islands",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 9.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "funchal",
+   "en": "Madeira",
+   "ar": "ماديرا",
+   "country_en": "Portugal",
+   "country_ar": "البرتغال",
+   "code": "FNC",
+   "region": "islands",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 9.5,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "ibiza",
+   "en": "Ibiza",
+   "ar": "إيبيزا",
+   "country_en": "Spain",
+   "country_ar": "إسبانيا",
+   "code": "IBZ",
+   "region": "islands",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 8.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "mallorca",
+   "en": "Mallorca",
+   "ar": "مايوركا",
+   "country_en": "Spain",
+   "country_ar": "إسبانيا",
+   "code": "PMI",
+   "region": "islands",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 8.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "crete",
+   "en": "Crete",
+   "ar": "كريت",
+   "country_en": "Greece",
+   "country_ar": "اليونان",
+   "code": "HER",
+   "region": "islands",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "rhodes",
+   "en": "Rhodes",
+   "ar": "رودس",
+   "country_en": "Greece",
+   "country_ar": "اليونان",
+   "code": "RHO",
+   "region": "islands",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 5.5,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "sardinia",
+   "en": "Sardinia",
+   "ar": "سردينيا",
+   "country_en": "Italy",
+   "country_ar": "إيطاليا",
+   "code": "CAG",
+   "region": "islands",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 7.0,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "sicily",
+   "en": "Sicily",
+   "ar": "صقلية",
+   "country_en": "Italy",
+   "country_ar": "إيطاليا",
+   "code": "PMO",
+   "region": "islands",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 6.5,
+   "lo": 5000,
+   "hi": 10000
+  },
+  {
+   "slug": "new-york",
+   "en": "New York",
+   "ar": "نيويورك",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "NYC",
+   "region": "americas",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 13.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "los-angeles",
+   "en": "Los Angeles",
+   "ar": "لوس أنجلوس",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "LAX",
+   "region": "americas",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 16.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "san-francisco",
+   "en": "San Francisco",
+   "ar": "سان فرانسيسكو",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "SFO",
+   "region": "americas",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 16.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "las-vegas",
+   "en": "Las Vegas",
+   "ar": "لاس فيغاس",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "LAS",
+   "region": "americas",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 16.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "miami",
+   "en": "Miami",
+   "ar": "ميامي",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "MIA",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 14.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "orlando",
+   "en": "Orlando",
+   "ar": "أورلاندو",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "MCO",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 14.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "chicago",
+   "en": "Chicago",
+   "ar": "شيكاغو",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "CHI",
+   "region": "americas",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 13.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "boston",
+   "en": "Boston",
+   "ar": "بوسطن",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "BOS",
+   "region": "americas",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 12.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "washington-dc",
+   "en": "Washington DC",
+   "ar": "واشنطن",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "WAS",
+   "region": "americas",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 13.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "seattle",
+   "en": "Seattle",
+   "ar": "سياتل",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "SEA",
+   "region": "americas",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 14.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "denver",
+   "en": "Denver",
+   "ar": "دنفر",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "DEN",
+   "region": "americas",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 15.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "houston",
+   "en": "Houston",
+   "ar": "هيوستن",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "HOU",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "flight": 15.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "dallas",
+   "en": "Dallas",
+   "ar": "دالاس",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "DFW",
+   "region": "americas",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 15.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "atlanta",
+   "en": "Atlanta",
+   "ar": "أتلانتا",
+   "country_en": "United States",
+   "country_ar": "الولايات المتحدة",
+   "code": "ATL",
+   "region": "americas",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 14.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "toronto",
+   "en": "Toronto",
+   "ar": "تورونتو",
+   "country_en": "Canada",
+   "country_ar": "كندا",
+   "code": "YTO",
+   "region": "americas",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 13.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "vancouver",
+   "en": "Vancouver",
+   "ar": "فانكوفر",
+   "country_en": "Canada",
+   "country_ar": "كندا",
+   "code": "YVR",
+   "region": "americas",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 14.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "montreal",
+   "en": "Montreal",
+   "ar": "مونتريال",
+   "country_en": "Canada",
+   "country_ar": "كندا",
+   "code": "YMQ",
+   "region": "americas",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 12.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "calgary",
+   "en": "Calgary",
+   "ar": "كالغاري",
+   "country_en": "Canada",
+   "country_ar": "كندا",
+   "code": "YYC",
+   "region": "americas",
+   "peak": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "flight": 14.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "mexico-city",
+   "en": "Mexico City",
+   "ar": "مكسيكو سيتي",
+   "country_en": "Mexico",
+   "country_ar": "المكسيك",
+   "code": "MEX",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 16.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "cancun",
+   "en": "Cancun",
+   "ar": "كانكون",
+   "country_en": "Mexico",
+   "country_ar": "المكسيك",
+   "code": "CUN",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 15.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "guadalajara",
+   "en": "Guadalajara",
+   "ar": "غوادالاخارا",
+   "country_en": "Mexico",
+   "country_ar": "المكسيك",
+   "code": "GDL",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 16.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "panama-city",
+   "en": "Panama City",
+   "ar": "مدينة بنما",
+   "country_en": "Panama",
+   "country_ar": "بنما",
+   "code": "PTY",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 16.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "san-jose-cr",
+   "en": "San José",
+   "ar": "سان خوسيه",
+   "country_en": "Costa Rica",
+   "country_ar": "كوستاريكا",
+   "code": "SJO",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 16.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "guatemala-city",
+   "en": "Guatemala City",
+   "ar": "مدينة غواتيمالا",
+   "country_en": "Guatemala",
+   "country_ar": "غواتيمالا",
+   "code": "GUA",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 16.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "bogota",
+   "en": "Bogotá",
+   "ar": "بوغوتا",
+   "country_en": "Colombia",
+   "country_ar": "كولومبيا",
+   "code": "BOG",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 16.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "medellin",
+   "en": "Medellín",
+   "ar": "ميديلين",
+   "country_en": "Colombia",
+   "country_ar": "كولومبيا",
+   "code": "MDE",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 16.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "cartagena",
+   "en": "Cartagena",
+   "ar": "قرطاجنة",
+   "country_en": "Colombia",
+   "country_ar": "كولومبيا",
+   "code": "CTG",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 16.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "lima",
+   "en": "Lima",
+   "ar": "ليما",
+   "country_en": "Peru",
+   "country_ar": "بيرو",
+   "code": "LIM",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 18.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "cusco",
+   "en": "Cusco",
+   "ar": "كوسكو",
+   "country_en": "Peru",
+   "country_ar": "بيرو",
+   "code": "CUZ",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 19.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "santiago",
+   "en": "Santiago",
+   "ar": "سانتياغو",
+   "country_en": "Chile",
+   "country_ar": "تشيلي",
+   "code": "SCL",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 19.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "buenos-aires",
+   "en": "Buenos Aires",
+   "ar": "بوينس آيرس",
+   "country_en": "Argentina",
+   "country_ar": "الأرجنتين",
+   "code": "BUE",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 19.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "rio-de-janeiro",
+   "en": "Rio de Janeiro",
+   "ar": "ريو دي جانيرو",
+   "country_en": "Brazil",
+   "country_ar": "البرازيل",
+   "code": "RIO",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 17.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "sao-paulo",
+   "en": "São Paulo",
+   "ar": "ساو باولو",
+   "country_en": "Brazil",
+   "country_ar": "البرازيل",
+   "code": "SAO",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 17.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "salvador",
+   "en": "Salvador",
+   "ar": "سلفادور",
+   "country_en": "Brazil",
+   "country_ar": "البرازيل",
+   "code": "SSA",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 17.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "montevideo",
+   "en": "Montevideo",
+   "ar": "مونتيفيديو",
+   "country_en": "Uruguay",
+   "country_ar": "أوروغواي",
+   "code": "MVD",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 19.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "asuncion",
+   "en": "Asunción",
+   "ar": "أسونسيون",
+   "country_en": "Paraguay",
+   "country_ar": "باراغواي",
+   "code": "ASU",
+   "region": "americas",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 18.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "quito",
+   "en": "Quito",
+   "ar": "كيتو",
+   "country_en": "Ecuador",
+   "country_ar": "الإكوادور",
+   "code": "UIO",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 17.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "la-paz",
+   "en": "La Paz",
+   "ar": "لا باز",
+   "country_en": "Bolivia",
+   "country_ar": "بوليفيا",
+   "code": "LPB",
+   "region": "americas",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 18.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "sydney",
+   "en": "Sydney",
+   "ar": "سيدني",
+   "country_en": "Australia",
+   "country_ar": "أستراليا",
+   "code": "SYD",
+   "region": "oceania",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 14.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "melbourne",
+   "en": "Melbourne",
+   "ar": "ملبورن",
+   "country_en": "Australia",
+   "country_ar": "أستراليا",
+   "code": "MEL",
+   "region": "oceania",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 14.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "brisbane",
+   "en": "Brisbane",
+   "ar": "بريزبن",
+   "country_en": "Australia",
+   "country_ar": "أستراليا",
+   "code": "BNE",
+   "region": "oceania",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 14.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "perth",
+   "en": "Perth",
+   "ar": "بيرث",
+   "country_en": "Australia",
+   "country_ar": "أستراليا",
+   "code": "PER",
+   "region": "oceania",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 11.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "adelaide",
+   "en": "Adelaide",
+   "ar": "أديلايد",
+   "country_en": "Australia",
+   "country_ar": "أستراليا",
+   "code": "ADL",
+   "region": "oceania",
+   "peak": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "flight": 13.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "gold-coast",
+   "en": "Gold Coast",
+   "ar": "غولد كوست",
+   "country_en": "Australia",
+   "country_ar": "أستراليا",
+   "code": "OOL",
+   "region": "oceania",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 14.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "cairns",
+   "en": "Cairns",
+   "ar": "كيرنز",
+   "country_en": "Australia",
+   "country_ar": "أستراليا",
+   "code": "CNS",
+   "region": "oceania",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 13.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "auckland",
+   "en": "Auckland",
+   "ar": "أوكلاند",
+   "country_en": "New Zealand",
+   "country_ar": "نيوزيلندا",
+   "code": "AKL",
+   "region": "oceania",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 17.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "wellington",
+   "en": "Wellington",
+   "ar": "ويلينغتون",
+   "country_en": "New Zealand",
+   "country_ar": "نيوزيلندا",
+   "code": "WLG",
+   "region": "oceania",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 17.5,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "christchurch",
+   "en": "Christchurch",
+   "ar": "كرايستشيرش",
+   "country_en": "New Zealand",
+   "country_ar": "نيوزيلندا",
+   "code": "CHC",
+   "region": "oceania",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 18.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "queenstown",
+   "en": "Queenstown",
+   "ar": "كوينزتاون",
+   "country_en": "New Zealand",
+   "country_ar": "نيوزيلندا",
+   "code": "ZQN",
+   "region": "oceania",
+   "peak": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "flight": 18.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "port-moresby",
+   "en": "Port Moresby",
+   "ar": "بورت مورسبي",
+   "country_en": "Papua New Guinea",
+   "country_ar": "بابوا غينيا الجديدة",
+   "code": "POM",
+   "region": "oceania",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 13.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "noumea",
+   "en": "Nouméa",
+   "ar": "نوميا",
+   "country_en": "New Caledonia",
+   "country_ar": "كاليدونيا الجديدة",
+   "code": "NOU",
+   "region": "oceania",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 16.0,
+   "lo": 7000,
+   "hi": 13000
+  },
+  {
+   "slug": "apia",
+   "en": "Apia",
+   "ar": "أبيا",
+   "country_en": "Samoa",
+   "country_ar": "ساموا",
+   "code": "APW",
+   "region": "oceania",
+   "peak": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "flight": 18.0,
+   "lo": 7000,
+   "hi": 13000
+  }
+ ]
+}
