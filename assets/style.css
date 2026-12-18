@@ -247,3 +247,117 @@ footer p{font-size:14.5px;color:#a7a7ab;max-width:360px;margin-top:14px}
 input[type=range]{accent-color:var(--signal);padding:0;border:0}
 .nav-cta{background:var(--ink);color:#fff!important;font-weight:800!important;padding:9px 18px!important;border-radius:4px}
 .nav-cta:hover{background:var(--signal)}
+
+/* Hero fix: photo fills first viewport, promise readable over it.
+   Scrim exists for contrast only — darkest where the text sits, clear where the
+   couple and turquoise sea are. */
+.hero{min-height:calc(100svh - 64px);align-items:flex-end;padding:clamp(28px,6vw,72px) 0 clamp(36px,7vw,84px)}
+.hero-photo{object-position:35% 50%;filter:saturate(1.14) contrast(1.06)}
+.hero::after{background:linear-gradient(to top,rgba(2,24,34,.86) 0%,rgba(2,24,34,.55) 42%,rgba(2,24,34,.08) 72%,rgba(2,24,34,0) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1{text-shadow:0 2px 24px rgba(0,20,30,.45)}
+.hero .lead{color:#eaf6f8;text-shadow:0 1px 14px rgba(0,20,30,.55)}
+.hero-note{color:#cfe6ec}
+.hero .btn.ghost{border-color:rgba(255,255,255,.75);background:rgba(2,24,34,.28)}
+.section-photo,.art img{filter:saturate(1.1) contrast(1.05)}
+@media(max-width:900px){
+  .hero{min-height:calc(100svh - 64px);padding-bottom:88px}
+  .hero h1{font-size:clamp(40px,12vw,56px)}
+  .hero .lead{font-size:17.5px;margin-top:16px}
+  .hero .cta-row{margin-top:22px}
+  .hero .cta-row .btn{flex:1 1 auto}
+  .hero-note{margin-top:18px}
+}
+
+/* Booking pages (airlines/hotels/activities): OTA instrument, SAFRA rules. */
+.booking-layout{display:grid;grid-template-columns:260px 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.filters{border:1px solid var(--line);padding:24px;display:grid;gap:18px;position:sticky;top:88px;background:var(--paper)}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:inherit;font-size:14px;font-weight:800;background:var(--paper);color:var(--grey);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.fare-list{display:grid;gap:0;border-top:2px solid var(--ink)}
+.fare-card{display:grid;grid-template-columns:1fr auto;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:center}
+.fare-card h3{font-size:clamp(20px,2.6vw,28px)}
+.fare-arrow{color:var(--signal)}
+[dir="rtl"] .fare-arrow{display:inline-block;transform:scaleX(-1)}
+.fare-price{display:grid;gap:8px;justify-items:end;text-align:end}
+.fare-price b{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.5px;line-height:1}
+.fare-empty{border:1px dashed var(--line);padding:36px;text-align:center;display:grid;gap:16px;justify-items:center}
+.carrier .go .btn{min-height:44px}
+@media(max-width:900px){.booking-layout{grid-template-columns:1fr}.filters{position:static}
+.fare-card{grid-template-columns:1fr}.fare-price{justify-items:start;text-align:start}}
+
+/* Booking refinement: OTA rendering patterns, original SAFRA design.
+   One CTA color (raspberry). Price is the largest element on every card. */
+.booking-tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:24px;overflow-x:auto}
+.booking-tab{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:16px;color:var(--faint);padding:12px 18px;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:50px;white-space:nowrap}
+.booking-tab svg{width:22px;height:22px;flex:none}
+.booking-tab:hover{color:var(--ink)}
+.booking-tab.active{color:var(--ink);border-bottom-color:var(--signal)}
+.booking-tab.active svg{color:var(--signal)}
+.searchbox .btn[type="submit"],.btn.cta{background:var(--signal);border-color:var(--signal);color:#fff}
+.searchbox .btn[type="submit"]:hover,.btn.cta:hover{background:var(--ink);border-color:var(--ink)}
+.swap-btn{align-self:end;justify-self:center;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--signal);cursor:pointer;display:grid;place-items:center;padding:0}
+.swap-btn svg{width:22px;height:22px}
+.swap-btn:hover{border-color:var(--signal)}
+#flight-search{grid-template-columns:1fr auto 1fr 1fr .7fr auto}
+.code-badge{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.08em;border:1.5px solid var(--ink);border-radius:4px;padding:1px 7px;vertical-align:middle}
+.fare-airline{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fare-airline strong{font-size:19px;font-weight:900}
+.route-spine{display:flex;align-items:center;gap:16px;max-width:560px}
+.spine-end{display:grid;gap:0}
+.spine-end b{font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.5px;line-height:1.05}
+.spine-end span{font-size:13px;color:var(--grey)}
+.spine-end.end{text-align:right}
+.spine-line{flex:1;display:grid;gap:5px;justify-items:center;min-width:90px}
+.spine-label{font-size:12.5px;font-weight:800;color:var(--signal);white-space:nowrap}
+.spine-track{position:relative;width:100%;height:2px;background:var(--line)}
+.spine-track i{position:absolute;top:50%;right:-1px;width:8px;height:8px;border-top:2px solid var(--faint);border-right:2px solid var(--faint);transform:translateY(-50%) rotate(45deg)}
+.fare-meta{margin-top:14px;font-size:13.5px;color:var(--grey)}
+.fare-card{grid-template-columns:1fr 230px;background:var(--paper)}
+.fare-price{border-inline-start:1px solid var(--line);padding-inline-start:22px;justify-items:stretch;text-align:start}
+.price-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.fare-price b,.rail-price{font-size:clamp(30px,3.6vw,42px);font-weight:900;letter-spacing:-.5px;line-height:1.05}
+.rail .btn{width:100%}
+.filter-group{border-top:1px solid var(--line);padding:14px 0 4px}
+.filter-group summary{font-size:15px}
+.filter-list{display:grid;gap:4px;margin-top:12px}
+.filter-option{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:inherit;font-size:15px;font-weight:700;background:none;border:0;padding:10px 8px;cursor:pointer;min-height:46px;text-align:start;color:var(--grey)}
+.filter-option:hover{color:var(--ink);background:var(--off)}
+.filter-option.active{color:var(--ink);box-shadow:inset 3px 0 0 var(--signal)}
+[dir="rtl"] .filter-option.active{box-shadow:inset -3px 0 0 var(--signal)}
+.filter-count{font-size:12.5px;font-weight:800;background:var(--off);border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--grey)}
+.filter-option.active .filter-count{background:var(--signal);border-color:var(--signal);color:#fff}
+.mobile-filterbar{display:none}
+.listing-list{display:grid;gap:0;border-top:2px solid var(--ink);margin-top:8px}
+.hotel-card,.act-card{display:grid;grid-template-columns:300px 1fr 230px;gap:26px;padding:26px 0;border-bottom:1px solid var(--line);align-items:stretch;background:var(--paper)}
+.listing-photo{overflow:hidden;min-height:210px}
+.listing-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1) contrast(1.05)}
+.listing-main h3{font-size:clamp(21px,2.6vw,28px)}
+.listing-main p{color:var(--grey);font-size:15.5px;margin-top:8px}
+.listing-area{font-weight:700;color:var(--ink)!important}
+.honest-pill{display:inline-block;margin-top:14px;background:#e6f4ec;color:#137547;border:1px solid #bfe3cf;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 13px}
+.listing-rates{margin-top:14px;font-size:15px;color:var(--grey);line-height:1.9}
+.listing-rates b{color:var(--ink)}
+.listing-rail{display:grid;gap:8px;align-content:center;border-inline-start:1px solid var(--line);padding-inline-start:22px}
+.rail-price-text{font-size:clamp(26px,3vw,34px)}
+.listing-list.compact .hotel-card{grid-template-columns:170px 1fr 210px;padding:16px 0;gap:18px}
+.listing-list.compact .listing-photo{min-height:120px}
+.listing-list.compact .listing-rates,.listing-list.compact .listing-main .small{display:none}
+@media(max-width:900px){
+  #flight-search{grid-template-columns:1fr}
+  .swap-btn{justify-self:start;transform:rotate(90deg)}
+  .mobile-filterbar{display:flex;gap:10px;align-items:center;position:sticky;top:64px;z-index:35;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid var(--line);padding:10px 12px;margin-bottom:14px}
+  .mobile-filterbar>button{font-family:inherit;font-weight:800;font-size:14.5px;background:var(--ink);color:#fff;border:0;border-radius:4px;padding:11px 18px;min-height:46px;cursor:pointer}
+  .mobile-filterbar .check-item{padding:8px 12px;min-height:46px}
+  .mobile-filterbar select{width:auto;flex:1;min-height:46px;padding:9px 10px}
+  .booking-layout .filters{display:none}
+  .booking-layout .filters.open{display:grid}
+  .fare-card{grid-template-columns:1fr;gap:16px}
+  .fare-price{border-inline-start:0;border-top:1px solid var(--line);padding:16px 0 0}
+  .hotel-card,.act-card,.listing-list.compact .hotel-card{grid-template-columns:1fr;gap:16px}
+  .listing-photo{min-height:200px;max-height:240px}
+  .listing-rail{border-inline-start:0;border-top:1px solid var(--line);padding:16px 0 0}
+  .route-spine{gap:10px}
+}
