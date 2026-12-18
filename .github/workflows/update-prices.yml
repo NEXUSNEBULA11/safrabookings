@@ -1,0 +1,36 @@
+name: Update SAFRA flight prices
+
+# Daily refresh of assets/data/prices.json from the Travelpayouts Data API.
+# Requires repository secret TRAVELPAYOUTS_TOKEN
+# (Settings -> Secrets and variables -> Actions). Never commit the token.
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily 03:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch cached fares
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: python3 scripts/update_prices.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/data/prices.json; then
+            echo "No price changes."
+            exit 0
+          fi
+          git config user.name "SAFRA price bot"
+          git config user.email "hello@safrabookings.com"
+          git add assets/data/prices.json
+          git commit -m "Update cached flight prices"
+          git push
