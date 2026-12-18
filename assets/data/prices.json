@@ -20,7 +20,7 @@
       "date": "2027-03-03",
       "direct": false,
       "transfers": 1,
-      "link": "https://www.aviasales.com/search/DXB0303CAI1"
+      "link": "https://www.aviasales.com/search/DXB0303CAI1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -38,7 +38,7 @@
       "date": "2027-03-04",
       "direct": false,
       "transfers": 1,
-      "link": "https://www.aviasales.com/search/DXB0403GYD1"
+      "link": "https://www.aviasales.com/search/DXB0403GYD1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "SHJ",
@@ -56,7 +56,7 @@
       "date": "2027-02-19",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/SHJ1902SAW1"
+      "link": "https://www.aviasales.com/search/SHJ1902SAW1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "AUH",
@@ -74,7 +74,7 @@
       "date": "2027-01-13",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/AUH1301CAI1"
+      "link": "https://www.aviasales.com/search/AUH1301CAI1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "SHJ",
@@ -92,7 +92,7 @@
       "date": "2027-01-30",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/SHJ3001CAI1"
+      "link": "https://www.aviasales.com/search/SHJ3001CAI1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -110,7 +110,7 @@
       "date": "2027-08-03",
       "direct": false,
       "transfers": 1,
-      "link": "https://www.aviasales.com/search/DXB0308BKK1"
+      "link": "https://www.aviasales.com/search/DXB0308BKK1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -128,7 +128,7 @@
       "date": "2027-02-24",
       "direct": false,
       "transfers": 1,
-      "link": "https://www.aviasales.com/search/DXB2402TBS1"
+      "link": "https://www.aviasales.com/search/DXB2402TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "SHJ",
@@ -146,7 +146,7 @@
       "date": "2027-02-25",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/SHJ2502GYD1"
+      "link": "https://www.aviasales.com/search/SHJ2502GYD1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -164,7 +164,7 @@
       "date": "2026-12-24",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/DXB2412SPX1"
+      "link": "https://www.aviasales.com/search/DXB2412SPX1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "SHJ",
@@ -182,7 +182,7 @@
       "date": "2027-01-26",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/SHJ2601TBS1"
+      "link": "https://www.aviasales.com/search/SHJ2601TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -200,7 +200,7 @@
       "date": "2027-03-20",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/DXB2003GYD1"
+      "link": "https://www.aviasales.com/search/DXB2003GYD1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "SHJ",
@@ -218,7 +218,7 @@
       "date": "2027-08-03",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/SHJ0308BKK1"
+      "link": "https://www.aviasales.com/search/SHJ0308BKK1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "AUH",
@@ -236,7 +236,7 @@
       "date": "2027-01-06",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/AUH0601BKK1"
+      "link": "https://www.aviasales.com/search/AUH0601BKK1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     }
   ]
 }
