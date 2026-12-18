@@ -13,6 +13,7 @@ Notes learned from live testing:
 - A sanity floor drops stale/erroneous cache records (e.g. a 173 AED
   Emirates DXB-CAI record that contradicted every other fare).
 """
+import gzip
 import json
 import os
 import sys
@@ -30,6 +31,7 @@ ROUTES = [
 ]
 MIN_PRICE_AED = 200  # sanity floor against stale cache records
 API = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
+MARKER = "743296.Zze62fdd80fa6043d88efd8c6-743296"  # public Aviasales affiliate marker
 
 CITY = {
     "DXB": ("Dubai", "دبي"), "SHJ": ("Sharjah", "الشارقة"),
@@ -60,7 +62,10 @@ def fetch(token, origin, destination, direct):
         headers={"x-access-token": token, "Accept-Encoding": "gzip"},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+        raw = resp.read()
+        if resp.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
+            raw = gzip.decompress(raw)
+        payload = json.loads(raw.decode("utf-8"))
     if not payload.get("success"):
         print(f"warn: {origin}-{destination} direct={direct}: {payload}", file=sys.stderr)
         return []
@@ -106,7 +111,7 @@ def main():
                     "airline_name_ar": AIRLINE.get(airline, (airline, airline))[1],
                     "price_aed": int(round(price)), "date": dep,
                     "direct": transfers == 0, "transfers": transfers,
-                    "link": f"https://www.aviasales.com/search/{o_air}{ddmm}{d_air}1",
+                    "link": f"https://www.aviasales.com/search/{o_air}{ddmm}{d_air}1?marker={MARKER}",
                 }
     flights = sorted(best.values(), key=lambda f: f["price_aed"])
     if not flights:
