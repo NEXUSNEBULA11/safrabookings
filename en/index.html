@@ -34,7 +34,7 @@
 <body>
 <a class="skip-link" href="#main" data-i18n="k1">Skip to content</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="index.html">SAFRA<span>.</span><small>SAFRA BOOKINGS</small></a>
+<a class="logo" href="index.html" aria-label="safra home"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word">safra<small>سَفرة · BOOKINGS</small></span></a>
 <button class="burger" aria-label="Menu" aria-expanded="false">MENU</button>
 <nav class="main" aria-label="Main navigation">
 <a href="index.html" data-i18n="k2">Home</a>
@@ -46,43 +46,54 @@
 <a href="tailor.html">Tailor my trip</a>
 <a href="deals.html" data-i18n="k5">Deals</a>
 <a href="visa-guide.html" data-i18n="k6">Visa guide</a>
-<a href="blog.html" data-i18n="k7">Blog</a>
+<a href="../blog.html" data-i18n="k7">Blog</a>
 <a href="faq.html" data-i18n="k8">FAQ</a>
 <a href="about.html" data-i18n="k9">About SAFRA</a>
 <a href="contact.html" data-i18n="k10">Contact us</a>
 <a href="signup.html" class="nav-cta">Sign up</a>
-<a class="lang-toggle" href="../index.html" hreflang="ar" aria-label="Arabic version"><span>AR</span><span class="lt-sep">|</span><span class="active">EN</span></a>
+<span class="header-cluster"><span class="hc-cur" dir="ltr">AED</span><a href="contact.html">Support</a></span><a class="lang-toggle" href="../index.html" hreflang="ar" aria-label="Arabic version"><span>AR</span><span class="lt-sep">|</span><span class="active">EN</span></a>
 </nav>
 </div></header>
 <main id="main">
 <!-- 1. HERO — job: state the promise, start the search. -->
-<div class="hero"><img class="hero-photo" src="../assets/img/hero.jpg" alt="A couple running through turquoise water at a tropical beach" width="1200" height="627" decoding="async"><div class="wrap">
-<span class="eyebrow">The SAFRA travel guide</span>
-<h1>Where to <em>next?</em></h1>
-<p class="lead">Explore 43 destinations by season, visa and budget.</p>
-</div></div>
-<section id="search" aria-label="Travel search"><div class="wrap search-wrap">
-<div class="card searchbox">
-<div class="tabs" role="group" aria-label="Search type">
-<button class="tab active" data-tab="flights" aria-pressed="true">Flights</button>
-<button class="tab" data-tab="hotels" aria-pressed="false">Hotels</button>
-<button class="tab" data-tab="activities" aria-pressed="false">Activities</button>
+<div class="hero"><img class="hero-photo" src="../assets/img/hero.jpg" alt="A traveller standing above the clouds at sunrise on a mountain summit" width="1024" height="683" decoding="async"><div class="wrap">
+<span class="eyebrow">SAFRA — Travel, engineered</span>
+<h1>Book the trip.<br>Know the numbers.</h1>
+<p class="lead">Travel guides in English and Arabic to 276 destinations. Visa, season, budget — then book direct with the partner at their official price. No fake prices. No surprises.</p>
+<div class="cta-row"><a class="btn big" href="#search">Search now</a><a class="btn ghost big" href="destinations.html">All destinations</a></div>
+<div class="card searchbox hero-search" id="search">
+<div class="tabs" role="tablist">
+<button class="tab active" data-tab="flights" role="tab">Flights</button>
+<button class="tab" data-tab="hotels" role="tab">Hotels</button>
+<button class="tab" data-tab="activities" role="tab">Activities</button><a class="tab tab-link" href="packages.html">Packages</a>
 </div>
 <form id="search-form">
+<label>Destination <input type="text" id="search-dest" placeholder="Tbilisi, Maldives, Bali" required></label>
 <label>From <input type="text" id="search-from" value="Dubai"></label>
-<label>Destination <input type="text" id="search-dest" placeholder="City or country" required></label>
 <label>Depart <input type="date" id="search-date"></label>
 <label>Return <input type="date" id="search-return"></label>
 <button class="btn" type="submit" id="search-btn">Search flights</button>
 </form>
 <p class="small">Final price and availability are shown by the provider at booking. Activity links via Klook are affiliate links; more hotel and tour links are being activated.</p>
-<details class="partners"><summary>Booking partners</summary><div class="partner-row"><span class="small">Booking partners:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">Agoda hotels</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">Klook activities</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">Viator tours</a></div>
-</details></div></div></section>
+<div class="partner-row"><span class="small">Booking partners:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">Agoda hotels</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">Klook activities</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">Viator tours</a></div></div>
+<p class="hero-note">Booking and payment happen with the partner · Our commission comes from them, not you · Email support: hello@safrabookings.com</p>
+</div></div><div class="ancillary"><div class="wrap anc-row"><a href="visa-guide.html"><b>Visa guide</b><span>Check entry rules first</span></a><a href="tailor.html"><b>Transfers & tailor</b><span>Plan A-to-Z, email brief</span></a><a href="activities.html"><b>eSIM & activities</b><span>Via Klook partners</span></a><a href="deals.html"><b>Season deals</b><span>Best month to go</span></a></div></div><div class="ancillary"><div class="wrap anc-row"><a href="visa-guide.html"><b>Visa guide</b><span>Check entry rules first</span></a><a href="tailor.html"><b>Transfers & tailor</b><span>Plan A-to-Z, email brief</span></a><a href="activities.html"><b>eSIM & activities</b><span>Via Klook partners</span></a><a href="deals.html"><b>Season deals</b><span>Best month to go</span></a></div></div>
+
+<!-- 2. PROOF — verifiable numbers only. -->
+<div class="wrap trust-strip"><div class="trust-card">
+<div class="trust-item"><b><span class="count" data-count="276">276</span></b><span>destinations worldwide</span></div>
+<div class="trust-item"><b>2</b><span>languages: English and Arabic</span></div>
+<div class="trust-item"><b>0</b><span>fake prices or invented reviews</span></div>
+<div class="trust-item"><b>100%</b><span>partner's official price at booking</span></div>
+</div></div>
+
+
 
 <!-- 4. DESTINATIONS as specifications. -->
 <section id="destinations" class="pinkband"><div class="wrap">
-<span class="kicker">Destination guides</span>
-<h2>Find your next escape</h2><a class="directory" href="destinations.html">Explore all destinations →</a>
+<span class="kicker">02 — Destinations</span>
+<h2>Destinations, as specifications.</h2>
+<p class="sub">Flight time from Dubai, visa, best months, indicative budget for two. Decisions start with data.</p>
 <div class="grid g3"><article class="card dest"><div class="art"><img class="" src="../assets/img/georgia.jpg" alt="Tbilisi old town, the Kura river and the Bridge of Peace" width="900" height="1349" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CAUCASUS</span>Georgia</div></div>
 <div class="body"><table class="spec">
 <tr><th>Flight from Dubai</th><td>≈3.5h</td></tr>
@@ -125,7 +136,7 @@
 <tr><th>Best months</th><td>Nov – Mar</td></tr>
 <tr><th>Indicative budget, two people</th><td>AED 1,500 – 4,000</td></tr>
 </table><div class="go"><a href="dubai.html">Dubai guide</a></div></div></article></div>
-<div class="cta-row"><a class="btn" href="destinations.html">All 43 destinations</a></div>
+<div class="cta-row"><a class="btn" href="destinations.html">All 276 destinations</a></div>
 <p class="small" style="margin-top:16px">Flight times are approximate for direct or typically shortest routes. Visa and budget figures are indicative and vary by nationality, season and booking timing.</p>
 </div></section>
 
@@ -136,8 +147,8 @@
 </div></section>
 <!-- 5. HOW IT WORKS — explain the model before the click. -->
 <section><div class="wrap">
-<span class="kicker">Booking with SAFRA</span>
-<h2>How booking works</h2>
+<span class="kicker">03 — How it works</span>
+<h2>Three steps. Declared model.</h2>
 <div class="grid g3 steps">
 <div class="card step"><h3>Read the specs</h3><p>Every destination: visa, season, where to stay, budget. What is worth your time and what is not.</p></div>
 <div class="card step"><h3>Book with the partner</h3><p>Our links take you to established booking platforms. Booking, payment and cancellation under their terms, at their official price.</p></div>
@@ -146,9 +157,9 @@
 
 <!-- 6. PACKAGES — the shortcut. -->
 <section class="darkband"><div class="wrap">
-<span class="kicker">Packages</span>
-<h2>Trips by budget</h2>
-<p class="sub">Indicative budgets per person. Confirm the final price with the booking partner.</p>
+<span class="kicker">04 — Packages</span>
+<h2>Ready packages. Declared budgets.</h2>
+<p class="sub">Complete trip ideas with indicative budgets for two — not final booking prices.</p>
 <div class="grid g3">
 <article class="card pkg"><span class="tag">Georgia · 7 nights</span><h3>Georgia Winter</h3><p>Tbilisi, Kazbegi and Batumi — snow, mountains and sea in one trip.</p><p class="price">AED 2,800 – 4,500</p><p class="small">Per person, approximately · Indicative</p><ul><li>Economy flights from Dubai</li><li>Family hotel in Tbilisi</li><li>Organised day trips</li></ul><div class="go"><a href="packages.html">All eight packages</a></div></article>
 <article class="card pkg"><span class="tag">Azerbaijan · 5 nights</span><h3>Azerbaijan</h3><p>Baku and Gabala: elegant city, mountain nature.</p><p class="price">AED 2,200 – 3,800</p><p class="small">Per person, approximately · Indicative</p><ul><li>Flights from Dubai or Sharjah</li><li>Mid-range hotel in Baku</li><li>City tour + mountain day</li></ul><div class="go"><a href="packages.html">All eight packages</a></div></article>
@@ -156,11 +167,11 @@
 </div></div></section>
 
 <section class="darkband" id="tailor-cta"><div class="wrap"><span class="kicker">Tailor</span>
-<h2>Plan a trip your way</h2><p class="sub">Destinations, dates, budget, style — a complete A-to-Z plan in a minute, sent to Team SAFRA in one tap.</p>
+<h2>No ready package fits? Tailor your trip.</h2><p class="sub">Destinations, dates, budget, style — a complete A-to-Z plan in a minute, sent to Team SAFRA in one tap.</p>
 <a class="btn big" href="tailor.html">Start tailoring my trip</a></div></section>
 <!-- 7. VISA — remove the #1 failure mode. -->
 <section><div class="wrap">
-<span class="kicker">Visa guide</span>
+<span class="kicker">05 — Visa</span>
 <h2>Visa first. Always.</h2>
 <p class="sub">The most expensive travel mistake: a non-refundable booking before the visa. Entry rules depend on your nationality and change often — our guide gives the picture, the official source decides.</p>
 <img class="section-photo" src="../assets/img/airport.jpg" alt="A traveller waiting calmly at an airport window as a plane takes off" width="900" height="562" loading="lazy" decoding="async"><div class="cta-row"><a class="btn" href="visa-guide.html">Visa guide</a><a class="btn ghost" href="destinations.html">Visa by destination</a></div>
@@ -168,7 +179,7 @@
 
 <!-- 8. FAQ — objections, answered with facts. -->
 <section class="pinkband"><div class="wrap">
-<span class="kicker">FAQ</span>
+<span class="kicker">06 — FAQ</span>
 <h2>Direct questions. Direct answers.</h2>
 <details><summary>Is SAFRA a travel agency?</summary><p>No. SAFRA is a content and affiliate site. Booking and payment happen with the partner, under their terms.</p></details>
 <details><summary>Are the prices here final?</summary><p>No. Every figure here is indicative for planning. The final price is what the partner shows at booking.</p></details>
@@ -182,33 +193,34 @@
 <a class="btn big" href="signup.html">Sign up free</a></div></section>
 <!-- 9. CONTACT — one human channel. -->
 <section><div class="wrap"><div class="cta-band"><img class="section-photo" src="../assets/img/reunion.jpg" alt="A family embracing joyfully on arrival at the airport" width="900" height="600" loading="lazy" decoding="async">
-<span class="kicker">Team SAFRA</span>
-<h2>Tell us about your trip</h2>
+<span class="kicker">07 — Team SAFRA</span>
+<h2>Trip in mind? Send the specs.</h2>
 <p>Destination, dates, travellers, budget. We reply with practical ideas and comparison links — in English or Arabic, no obligation.</p>
 <div class="cta-row"><a class="btn big" href="mailto:hello@safrabookings.com?subject=Trip%20enquiry%20—%20SAFRA">hello@safrabookings.com</a><a class="btn ghost big" href="contact.html">Contact page</a></div>
 </div></div></section>
 </main>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
-<div><div class="foot-logo">SAFRA<span>.</span></div><h4>SAFRA BOOKINGS</h4><p data-i18n="k14">Your guide to travelling the world, in Arabic and English — plan your trip with confidence, from anywhere.</p></div>
+<div><div class="foot-logo"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word light">safra<small>سَفرة · BOOKINGS</small></span></div><h4>SAFRA BOOKINGS</h4><p data-i18n="k14">Your guide to travelling the world, in Arabic and English — plan your trip with confidence, from anywhere.</p></div>
 <div><h4 data-i18n="k15">Destinations</h4><ul>
-<li><a href="destinations.html" data-i18n="k16">All destinations (40+)</a></li>
+<li><a href="destinations.html" data-i18n="k16">All destinations (270+)</a></li>
 <li><a href="georgia.html" data-i18n="k11">Georgia</a></li><li><a href="azerbaijan.html" data-i18n="k17">Azerbaijan</a></li>
 <li><a href="maldives.html" data-i18n="k12">Maldives</a></li><li><a href="bali.html" data-i18n="k18">Bali</a></li>
 <li><a href="thailand.html" data-i18n="k19">Thailand</a></li><li><a href="turkey.html" data-i18n="k20">Turkey</a></li>
 <li><a href="egypt.html" data-i18n="k13">Egypt</a></li><li><a href="dubai.html" data-i18n="k21">Dubai</a></li></ul></div>
 <div><h4 data-i18n="k22">Plan your trip</h4><ul>
 <li><a href="airlines.html">Flights</a></li><li><a href="hotels.html">Hotels</a></li><li><a href="activities.html">Activities</a></li><li><a href="packages.html" data-i18n="k4">Trip packages</a></li><li><a href="deals.html" data-i18n="k23">Deals & seasons</a></li>
-<li><a href="visa-guide.html" data-i18n="k6">Visa guide</a></li><li><a href="blog.html" data-i18n="k7">Blog</a></li>
+<li><a href="visa-guide.html" data-i18n="k6">Visa guide</a></li><li><a href="../blog.html" data-i18n="k7">Blog</a></li>
 <li><a href="faq.html" data-i18n="k8">FAQ</a></li></ul></div>
 <div><h4 data-i18n="k24">About the site</h4><ul>
 <li><a href="about.html" data-i18n="k9">About SAFRA</a></li><li><a href="contact.html" data-i18n="k10">Contact us</a></li>
-<li><a href="affiliate-disclosure.html" data-i18n="k25">Affiliate disclosure</a></li>
-<li><a href="privacy.html" data-i18n="k26">Privacy policy</a></li><li><a href="terms.html" data-i18n="k27">Terms & conditions</a></li></ul></div>
+<li><a href="../affiliate-disclosure.html" data-i18n="k25">Affiliate disclosure</a></li>
+<li><a href="../privacy.html" data-i18n="k26">Privacy policy</a></li><li><a href="../terms.html" data-i18n="k27">Terms & conditions</a></li></ul></div>
 </div>
-<p class="disclosure"><strong data-i18n="k28">Disclosure:</strong>Some links on SAFRA are affiliate links. If you book through them we may earn a small commission from the booking site — at no extra cost to you. That helps us keep improving the content. Details on the<a href="affiliate-disclosure.html" data-i18n="k29">disclosure page</a>. Prices and availability change constantly, and every booking is made on the partner's site under their terms.</p>
+<p class="disclosure"><strong data-i18n="k28">Disclosure:</strong>Some links on SAFRA are affiliate links. If you book through them we may earn a small commission from the booking site — at no extra cost to you. That helps us keep improving the content. Details on the<a href="../affiliate-disclosure.html" data-i18n="k29">disclosure page</a>. Prices and availability change constantly, and every booking is made on the partner's site under their terms.</p>
 <p class="small" data-i18n="k30">© 2026 SAFRA — safrabookings.com. All rights reserved.</p>
 </div></footer>
+<script src="../assets/world-search.js"></script>
 <script src="../assets/main.js"></script>
 </body>
 </html>

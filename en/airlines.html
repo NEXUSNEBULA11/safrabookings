@@ -34,7 +34,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="index.html">SAFRA<span>.</span><small>SAFRA BOOKINGS</small></a>
+<a class="logo" href="index.html" aria-label="safra home"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word">safra<small>سَفرة · BOOKINGS</small></span></a>
 <button class="burger" aria-label="MENU" aria-expanded="false">MENU</button>
 <nav class="main" aria-label="Main navigation">
 <a href="index.html">Home</a>
@@ -51,7 +51,7 @@
 <a href="about.html">About SAFRA</a>
 <a href="contact.html">Contact us</a>
 <a href="signup.html" class="nav-cta">Sign up</a>
-<a class="lang-toggle" href="../airlines.html" hreflang="ar" aria-label="Arabic version"><span>AR</span><span class="lt-sep">|</span><span class="active">EN</span></a>
+<span class="header-cluster"><span class="hc-cur" dir="ltr">AED</span><a href="contact.html">Support</a></span><a class="lang-toggle" href="../airlines.html" hreflang="ar" aria-label="Arabic version"><span>AR</span><span class="lt-sep">|</span><span class="active">EN</span></a>
 </nav>
 </div></header>
 <main id="main">
@@ -60,15 +60,14 @@
 <h1>Flights. Clear numbers.</h1><p>Airlines from the UAE, and the cheapest one-way fares our price data found recently. Every fare shows its date — final price at booking.</p></div></div>
 <section class="tight"><div class="wrap">
 <div class="card searchbox" style="border-top:1px solid var(--ink)"><nav class="booking-tabs" aria-label="Booking sections"><a class="booking-tab active" href="airlines.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19M6 16l-2.5-6L6 9l2 3 7.5-6.5c.8-.7 2 .3 1.6 1.3L13 15l-3 .5-1.5 2H6.5L7.5 14 6 16z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Flights</span></a><a class="booking-tab" href="hotels.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-8m0 5h18v3m0-3v-2a3 3 0 0 0-3-3H10v5M3 15h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="6.5" cy="11.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Hotels</span></a><a class="booking-tab" href="activities.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14 6v2m0 3v2m0 3v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="0.1 3"/></svg><span>Activities</span></a></nav>
-<!-- Aviasales affiliate marker to be added to search URLs once issued -->
 <form id="flight-search" class="inline-form">
-<label>From<select id="fs-from"><option value="DXB" selected>Dubai (DXB)</option><option value="SHJ">Sharjah (SHJ)</option><option value="AUH">Abu Dhabi (AUH)</option><option value="TBS">Tbilisi (TBS)</option><option value="GYD">Baku (GYD)</option><option value="CAI">Cairo (CAI)</option><option value="SPX">Cairo Sphinx (SPX)</option><option value="SAW">Istanbul Sabiha (SAW)</option><option value="IST">Istanbul (IST)</option><option value="BKK">Bangkok (BKK)</option><option value="MLE">Malé (MLE)</option><option value="DPS">Bali (DPS)</option></select></label><button type="button" id="fs-swap" class="swap-btn" aria-label="Swap origin and destination" title="Swap origin and destination"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13m0 0-3.5-3.5M7 17l3.5-3.5M17 20V7m0 0 3.5 3.5M17 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 12 12)"/></svg></button>
-<label>To<select id="fs-to"><option value="DXB">Dubai (DXB)</option><option value="SHJ">Sharjah (SHJ)</option><option value="AUH">Abu Dhabi (AUH)</option><option value="TBS" selected>Tbilisi (TBS)</option><option value="GYD">Baku (GYD)</option><option value="CAI">Cairo (CAI)</option><option value="SPX">Cairo Sphinx (SPX)</option><option value="SAW">Istanbul Sabiha (SAW)</option><option value="IST">Istanbul (IST)</option><option value="BKK">Bangkok (BKK)</option><option value="MLE">Malé (MLE)</option><option value="DPS">Bali (DPS)</option></select></label>
+<label>From<input type="text" id="fs-from" value="Dubai (DXB)" data-code="DXB" placeholder="Any city or airport worldwide" required></label><button type="button" id="fs-swap" class="swap-btn" aria-label="Swap origin and destination" title="Swap origin and destination"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13m0 0-3.5-3.5M7 17l3.5-3.5M17 20V7m0 0 3.5 3.5M17 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 12 12)"/></svg></button>
+<label>To<input type="text" id="fs-to" value="Tbilisi (TBS)" data-code="TBS" placeholder="Any city or airport worldwide" required></label>
 <label>Departure date<input type="date" id="fs-date" required></label>
 <label>Travellers<input type="number" id="fs-pax" min="1" max="9" value="1"></label>
 <button class="btn" type="submit">Search flights</button>
 </form>
-<p class="small">Search opens Aviasales with live prices. Booking and payment happen with the partner under their terms.</p>
+<p class="small">Type any city or airport worldwide and pick a suggestion. Search opens Aviasales with live prices. Booking and payment happen with the partner under their terms.</p>
 </div></div></section>
 <section class="tight"><div class="wrap">
 <span class="kicker">Airlines</span><h2>The airlines</h2>
@@ -86,8 +85,9 @@
 <tr><th>Style</th><td>Full-service from Abu Dhabi</td></tr></table>
 <div class="go"><button type="button" class="btn light" data-airline-filter="EY">Show its fares</button></div></article></div>
 </div></section>
-<section class="pinkband"><div class="wrap">
-<span class="kicker">Cached fares</span><h2>Cheapest fares found recently</h2>
+<section class="tight fare-guide-sec"><div class="wrap"><div class="fare-guide card" data-prices-src="../assets/data/prices.json"><h2>Fare guide — cheapest cached fare by airline</h2><p class="small">Cached one-way fares in AED. Indicative only; live price at partner.</p><div class="fare-bars" role="img" aria-label="Fare guide — cheapest cached fare by airline"></div></div></div></section>
+<script>(function(){var g=document.querySelector('.fare-guide');if(!g)return;fetch(g.dataset.pricesSrc).then(function(r){return r.json()}).then(function(j){var best={};(j.flights||[]).forEach(function(f){if(!best[f.airline]||f.price_aed<best[f.airline].price_aed)best[f.airline]=f});var rows=Object.values(best).sort(function(a,b){return a.price_aed-b.price_aed});var max=Math.max.apply(null,rows.map(function(f){return f.price_aed}));g.querySelector('.fare-bars').innerHTML=rows.map(function(f){var n=f.airline_name;return '<div class="fare-bar-row"><span class="fb-name">'+n+' <small dir="ltr">'+f.airline+'</small></span><span class="fb-track"><i style="width:'+Math.max(8,Math.round(f.price_aed/max*100))+'%"></i></span><b dir="ltr">AED '+f.price_aed.toLocaleString('en-US')+'</b></div>'}).join('')}).catch(function(){g.querySelector('.fare-bars').innerHTML='<p class="small">—</p>'})})();</script>
+<section class="pinkband"><div class="wrap"><span class="kicker">Cached fares</span><h2>Cheapest fares found recently</h2>
 <p class="sub">One-way fares in AED from cached price data (Travelpayouts). These are indicative "from" prices, not guaranteed offers — check the live price before booking. <span id="fares-updated"></span></p>
 <div class="booking-layout">
 <aside class="filters" aria-label="Filters">
@@ -112,6 +112,8 @@
 </div></section>
 <script>
 (function(){
+var MARKER='743296.Zze62fdd80fa6043d88efd8c6-743296';
+function withMarker(u){return u.indexOf('marker=')>=0?u:u+(u.indexOf('?')>=0?'&':'?')+'marker='+MARKER;}
 var AR=false;
 var T=AR?{all:'الكل',direct:'مباشر',stop:'توقف واحد',stops:'توقفات',oneway:'ذهاب فقط',perperson:'للشخص',from:'ابتداءً من',baggage:'الأمتعة: تحقق من شروط السعر',date:'التاريخ',book:'تحقق من السعر الحي',updated:'آخر تحديث للبيانات: ',results:'سعر معروض',none:'لا سعر مخزّن لهذه الشركة بعد — ابحث حيًا',live:'ابحث حيًا على Aviasales',fail:'تعذر تحميل الأسعار. ابحث حيًا بالأعلى.'}:
 {all:'All',direct:'Direct',stop:'1 stop',stops:'stops',oneway:'One-way',perperson:'per person',from:'from',baggage:'Baggage: check fare conditions',date:'Date',book:'Check live price',updated:'Price data updated: ',results:'fares shown',none:'No cached fare for this airline yet — search live',live:'Search live on Aviasales',fail:'Fares could not load. Search live above.'};
@@ -123,8 +125,8 @@ function render(){
  var rows=data.filter(function(f){return (state.airline==='ALL'||f.airline===state.airline)&&(!state.direct||f.direct);});
  rows.sort(function(a,b){return state.sort==='price'?a.price_aed-b.price_aed:state.sort==='price-desc'?b.price_aed-a.price_aed:(a.date<b.date?-1:1);});
  document.getElementById('fare-count').textContent=rows.length+' '+T.results;
- if(!rows.length){list.innerHTML='<div class="fare-empty"><p><strong>'+T.none+'</strong></p><p><a class="btn" target="_blank" rel="noopener" href="https://www.aviasales.com/search/DXB'+
-   (function(){var d=new Date(Date.now()+30*864e5);return ('0'+d.getDate()).slice(-2)+('0'+(d.getMonth()+1)).slice(-2);})()+'TBS1">'+T.live+'</a></p></div>';return;}
+ if(!rows.length){list.innerHTML='<div class="fare-empty"><p><strong>'+T.none+'</strong></p><p><a class="btn" target="_blank" rel="noopener" href="'+withMarker('https://www.aviasales.com/search/DXB'+
+   (function(){var d=new Date(Date.now()+30*864e5);return ('0'+d.getDate()).slice(-2)+('0'+(d.getMonth()+1)).slice(-2);})()+'TBS1')+'">'+T.live+'</a></p></div>';return;}
  list.innerHTML=rows.map(function(f){
   var oc=AR?f.origin_city_ar:f.origin_city_en,dc=AR?f.city_ar:f.city_en,an=AR?f.airline_name_ar:f.airline_name;
   var stops=f.direct?T.direct:(f.transfers===1?T.stop:f.transfers+' '+T.stops);
@@ -135,7 +137,7 @@ function render(){
   '<div class="spine-end end"><b>'+f.destination_airport+'</b><span>'+dc+'</span></div></div>'+
   '<p class="fare-meta">'+T.date+': '+fmtDate(f.date)+' · '+T.oneway+' · '+T.baggage+'</p></div>'+
   '<div class="fare-price rail"><span class="price-label">'+T.from+' · '+T.perperson+' · '+T.oneway+'</span><b dir="ltr">AED '+f.price_aed.toLocaleString('en-US')+'</b>'+
-  '<a class="btn cta" href="'+f.link+'" target="_blank" rel="sponsored noopener">'+T.book+'</a></div></article>';}).join('');
+  '<a class="btn cta" href="'+withMarker(f.link)+'" target="_blank" rel="sponsored noopener">'+T.book+'</a></div></article>';}).join('');
 }
 function setAirline(code){state.airline=code;
  chips.querySelectorAll('button').forEach(function(b){var on=b.dataset.code===code;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});render();}
@@ -156,12 +158,16 @@ document.getElementById('fare-sort').addEventListener('change',function(e){state
 document.querySelectorAll('[data-airline-filter]').forEach(function(b){b.addEventListener('click',function(){
  setAirline(b.dataset.airlineFilter);document.getElementById('fare-list').scrollIntoView({behavior:'smooth'});});});
 document.getElementById('flight-search').addEventListener('submit',function(e){e.preventDefault();
- var from=document.getElementById('fs-from').value,to=document.getElementById('fs-to').value,
- d=document.getElementById('fs-date').value,pax=document.getElementById('fs-pax').value||'1';
+ var d=document.getElementById('fs-date').value,pax=document.getElementById('fs-pax').value||'1';
  if(!d)return;var ddmm=d.slice(8,10)+d.slice(5,7);
- window.open('https://www.aviasales.com/search/'+from+ddmm+to+pax,'_blank','noopener');});
+ var win=window.open('about:blank','_blank');
+ Promise.all([window.SAFRA_RESOLVE_CODE(document.getElementById('fs-from')),window.SAFRA_RESOLVE_CODE(document.getElementById('fs-to'))]).then(function(codes){
+  var url=withMarker('https://www.aviasales.com/search/'+(codes[0]||'DXB')+ddmm+(codes[1]||'TBS')+pax);
+  if(win)win.location=url;else window.open(url,'_blank','noopener');});});
 document.getElementById('fs-swap').addEventListener('click',function(){
- var a=document.getElementById('fs-from'),b=document.getElementById('fs-to'),v=a.value;a.value=b.value;b.value=v;});
+ var a=document.getElementById('fs-from'),b=document.getElementById('fs-to'),v=a.value,c=a.dataset.code;
+ a.value=b.value;b.value=v;if(b.dataset.code)a.dataset.code=b.dataset.code;else delete a.dataset.code;
+ if(c)b.dataset.code=c;else delete b.dataset.code;});
 var mfbD=document.getElementById('mfb-direct'),mfbS=document.getElementById('mfb-sort');
 if(mfbD)mfbD.addEventListener('change',function(e){state.direct=e.target.checked;
  document.getElementById('direct-only').checked=e.target.checked;render();});
@@ -178,7 +184,7 @@ if(mfbT)mfbT.addEventListener('click',function(){var f=document.querySelector('.
 </main>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
-<div><div class="foot-logo">SAFRA<span>.</span></div><h4>SAFRA BOOKINGS</h4><p>Your guide to travelling the world, in Arabic and English — plan your trip with confidence, from anywhere.</p></div>
+<div><div class="foot-logo"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word light">safra<small>سَفرة · BOOKINGS</small></span></div><h4>SAFRA BOOKINGS</h4><p>Your guide to travelling the world, in Arabic and English — plan your trip with confidence, from anywhere.</p></div>
 <div><h4>Book</h4><ul>
 <li><a href="airlines.html">Flights & airlines</a></li><li><a href="hotels.html">Hotels</a></li>
 <li><a href="activities.html">Activities</a></li><li><a href="packages.html">Trip packages</a></li>
@@ -200,6 +206,7 @@ if(mfbT)mfbT.addEventListener('click',function(){var f=document.querySelector('.
 <p class="disclosure"><strong>Disclosure:</strong> Some links on SAFRA are affiliate links. If you book through them we may earn a small commission from the booking site — at no extra cost to you. Details on the <a href="affiliate-disclosure.html">disclosure page</a>. Prices and availability change constantly, and every booking is made on the partner's site under their terms. Team SAFRA: hello@safrabookings.com</p>
 <p class="small">© 2026 SAFRA — safrabookings.com. All rights reserved.</p>
 </div></footer>
+<script src="../assets/world-search.js"></script>
 <script src="../assets/main.js"></script>
 </body>
 </html>
