@@ -57,3 +57,6 @@ and rel="sponsored noopener". To activate a program:
 ## Currency converter
 Indicative rates live in assets/main.js as RATES_TO_AED (marked
 editable, Dec 2026 approximate). Update constants as rates move.
+
+## v4 redesign (2026-12-19)
+Premium conversion redesign: animated hero scene (CSS/SVG sun, mountains, floating destination chips), trust strip with counters (43 destinations etc. — real claims only), glass search card with quick-pick destination chips, region-coloured destination directory cards, package itinerary timelines with "اطلب الباقة" mailto CTAs, seasonal band, FAQ accordion styling, sticky mobile bottom CTA (ابحث الآن / راسلنا بالإيميل), scroll-reveal animations (IntersectionObserver, respects prefers-reduced-motion), dark gradient footer. No external images; Tajawal only. All affiliate placeholders preserved (href="#" + data-affiliate + rel="sponsored noopener"); email-only contact, no WhatsApp/phone; indicative prices still labelled استرشادية; no fake reviews/ratings.
