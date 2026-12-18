@@ -34,7 +34,7 @@
 <body>
 <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="index.html">سَفرة<span>.</span><small>SAFRA BOOKINGS</small></a>
+<a class="logo" href="index.html" aria-label="safra home"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word">safra<small>سَفرة · BOOKINGS</small></span></a>
 <button class="burger" aria-label="القائمة" aria-expanded="false">القائمة</button>
 <nav class="main" aria-label="التنقل الرئيسي">
 <a href="index.html">الرئيسية</a>
@@ -51,7 +51,7 @@
 <a href="about.html">عن سَفرة</a>
 <a href="contact.html">اتصل بنا</a>
 <a href="signup.html" class="nav-cta">سجل</a>
-<a class="lang-toggle" href="en/activities.html" hreflang="en" aria-label="English version"><span class="active">عربي</span><span class="lt-sep">|</span><span>EN</span></a>
+<span class="header-cluster"><span class="hc-cur" dir="ltr">AED</span><a href="contact.html">الدعم</a></span><a class="lang-toggle" href="en/activities.html" hreflang="en" aria-label="English version"><span class="active">عربي</span><span class="lt-sep">|</span><span>EN</span></a>
 </nav>
 </div></header>
 <main id="main">
@@ -147,7 +147,8 @@
 (function(){
 document.getElementById('act-search').addEventListener('submit',function(e){e.preventDefault();
  var q=document.getElementById('as-q').value.trim();
- window.open('https://www.klook.com/en-AE/search/?query='+encodeURIComponent(q),'_blank','noopener');});
+ var key=Object.keys(window.SAFRA_KLOOK_ACT||{}).find(function(k){return q.toLowerCase().indexOf(k)!==-1;});
+ window.open(key?window.SAFRA_KLOOK_ACT[key]:window.SAFRA_KLOOK_GENERIC,'_blank','noopener');});
 var grid=document.getElementById('act-grid'),cards=[].slice.call(grid.children),cat='';
 function apply(){var s=document.getElementById('act-sort').value,n=0;
  cards.sort(function(x,y){return s==='category'?x.dataset.category.localeCompare(y.dataset.category):x.dataset.name.localeCompare(y.dataset.name);});
@@ -164,7 +165,7 @@ document.getElementById('act-sort').addEventListener('change',apply);apply();
 </main>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
-<div><div class="foot-logo">سَفرة<span>.</span></div><h4>SAFRA BOOKINGS</h4><p>دليلك للسفر حول العالم بالعربية والإنجليزية — عشان تخطط رحلتك بثقة ومن غير لخبطة، من أي مكان في العالم.</p></div>
+<div><div class="foot-logo"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word light">safra<small>سَفرة · BOOKINGS</small></span></div><h4>SAFRA BOOKINGS</h4><p>دليلك للسفر حول العالم بالعربية والإنجليزية — عشان تخطط رحلتك بثقة ومن غير لخبطة، من أي مكان في العالم.</p></div>
 <div><h4>احجز</h4><ul>
 <li><a href="airlines.html">طيران وشركات طيران</a></li><li><a href="hotels.html">فنادق</a></li>
 <li><a href="activities.html">أنشطة وتجارب</a></li><li><a href="packages.html">باقات الرحلات</a></li>
@@ -186,6 +187,7 @@ document.getElementById('act-sort').addEventListener('change',apply);apply();
 <p class="disclosure"><strong>إفصاح:</strong> بعض الروابط في سَفرة روابط تسويقية (Affiliate). لو حجزت من خلالها ممكن ناخد عمولة صغيرة من موقع الحجز — من غير أي تكلفة إضافية عليك. التفاصيل في <a href="affiliate-disclosure.html">صفحة الإفصاح</a>. الأسعار والتوفر بيتغيروا باستمرار، وكل حجز بيتم على موقع الشريك وبشروطه. فريق سَفرة: hello@safrabookings.com</p>
 <p class="small">© 2026 سَفرة SAFRA — safrabookings.com. كل الحقوق محفوظة.</p>
 </div></footer>
+<script src="assets/world-search.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>

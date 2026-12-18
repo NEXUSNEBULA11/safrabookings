@@ -34,7 +34,7 @@
 <body>
 <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="index.html">سَفرة<span>.</span><small>SAFRA BOOKINGS</small></a>
+<a class="logo" href="index.html" aria-label="safra home"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word">safra<small>سَفرة · BOOKINGS</small></span></a>
 <button class="burger" aria-label="القائمة" aria-expanded="false">القائمة</button>
 <nav class="main" aria-label="التنقل الرئيسي">
 <a href="index.html">الرئيسية</a>
@@ -51,7 +51,7 @@
 <a href="about.html">عن سَفرة</a>
 <a href="contact.html">اتصل بنا</a>
 <a href="signup.html" class="nav-cta">سجل</a>
-<a class="lang-toggle" href="en/hotels.html" hreflang="en" aria-label="English version"><span class="active">عربي</span><span class="lt-sep">|</span><span>EN</span></a>
+<span class="header-cluster"><span class="hc-cur" dir="ltr">AED</span><a href="contact.html">الدعم</a></span><a class="lang-toggle" href="en/hotels.html" hreflang="en" aria-label="English version"><span class="active">عربي</span><span class="lt-sep">|</span><span>EN</span></a>
 </nav>
 </div></header>
 <main id="main">
@@ -61,13 +61,13 @@
 <section class="tight"><div class="wrap">
 <div class="card searchbox" style="border-top:1px solid var(--ink)"><nav class="booking-tabs" aria-label="أقسام الحجز"><a class="booking-tab" href="airlines.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19M6 16l-2.5-6L6 9l2 3 7.5-6.5c.8-.7 2 .3 1.6 1.3L13 15l-3 .5-1.5 2H6.5L7.5 14 6 16z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>طيران</span></a><a class="booking-tab active" href="hotels.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-8m0 5h18v3m0-3v-2a3 3 0 0 0-3-3H10v5M3 15h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="6.5" cy="11.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>فنادق</span></a><a class="booking-tab" href="activities.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5V8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14 6v2m0 3v2m0 3v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="0.1 3"/></svg><span>أنشطة</span></a></nav>
 <form id="hotel-search" class="inline-form">
-<label>الوجهة<input type="text" id="hs-dest" placeholder="Tbilisi, Baku, Bali" required></label>
+<label>الوجهة<input type="text" id="hs-dest" placeholder="أي مدينة في العالم — Tbilisi, Paris, Tokyo" required></label>
 <label>تسجيل الدخول<input type="date" id="hs-in"></label>
 <label>تسجيل الخروج<input type="date" id="hs-out"></label>
 <label>الضيوف<input type="number" id="hs-guests" min="1" max="10" value="2"></label>
-<button class="btn" type="submit">ابحث عن فنادق</button>
+<button class="btn" type="submit">شوف أرخص الفنادق</button>
 </form>
-<p class="small">البحث يفتح Booking.com بالأسعار الحية والتوفر. روابط Agoda التسويقية قيد التفعيل.</p>
+<p class="small">اكتب أي مدينة في العالم. الوجهات الرئيسية تفتح قائمة فنادقها عند شريكنا Klook؛ غيرها يفتح Klook لتبحث باسم المدينة هناك. اختر التواريخ والضيوف عند الشريك — السعر النهائي والتوفر عنده. فنادق Agoda قريبًا.</p>
 </div>
 <div class="smart-filters" role="group" aria-label="تصفية الفنادق">
 <label>الميزانية لليلة<select id="hotel-budget">
@@ -77,7 +77,7 @@
 <option value="">الكل</option><option value="city">مدينة</option>
 <option value="beach">شاطئ ومنتجعات</option></select></label>
 <label>الترتيب<select id="hotel-sort">
-<option value="budget">الأرخص بدايةً</option>
+<option value="budget" selected>الأرخص بدايةً</option>
 <option value="name">الاسم</option></select></label>
 <label class="check-item"><input type="checkbox" id="hotel-compact"> عرض مضغوط</label>
 <p class="small" id="hotel-count" role="status"></p>
@@ -86,69 +86,75 @@
 <div class="listing-photo"><img src="assets/img/georgia.jpg" alt="تبليسي" width="900" height="700" loading="lazy" decoding="async"></div>
 <div class="listing-main"><span class="tag">مدينة</span><h3>تبليسي</h3>
 <p class="listing-area">أفضل منطقة: المدينة القديمة وروستافيلي</p>
-<span class="honest-pill">السعر الحي عند الشريك</span>
+<span class="honest-pill">السعر النهائي عند الشريك</span>
 <p class="listing-rates">ليلة استرشادية: <b dir="ltr">AED 180 – 450</b><br>إجمالي 3 ليالٍ استرشادي: <b dir="ltr">AED 540 – 1,350</b></p>
 <p class="small">نطاق تخطيطي لفنادق متوسطة جيدة، يتغير بالموسم.</p></div>
 <div class="listing-rail rail"><span class="price-label">ابتداءً من · لليلة · استرشادي</span>
 <b class="rail-price" dir="ltr">AED 180</b>
 <span class="small">3 ليالٍ من <span dir="ltr">AED 540</span></span>
-<button type="button" class="btn cta" data-hotel-search="Tbilisi">ابحث في Booking.com</button>
-<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a></div></article><article class="hotel-card" data-budget="160" data-type="city" data-name="baku باكو">
+<a class="btn cta" href="https://klook.tpo.lu/ysOoZSQ3" data-affiliate="klook-hotels" rel="sponsored noopener" target="_blank">شوف أرخص الفنادق</a>
+<button type="button" class="btn light" data-hotel-search="Tbilisi">قارن على Booking.com</button>
+<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener" aria-disabled="true">فنادق Agoda — قريبًا</a></div></article><article class="hotel-card" data-budget="160" data-type="city" data-name="baku باكو">
 <div class="listing-photo"><img src="assets/img/azerbaijan.jpg" alt="باكو" width="900" height="700" loading="lazy" decoding="async"></div>
 <div class="listing-main"><span class="tag">مدينة</span><h3>باكو</h3>
 <p class="listing-area">أفضل منطقة: المدينة القديمة والبوليفارد</p>
-<span class="honest-pill">السعر الحي عند الشريك</span>
+<span class="honest-pill">السعر النهائي عند الشريك</span>
 <p class="listing-rates">ليلة استرشادية: <b dir="ltr">AED 160 – 420</b><br>إجمالي 3 ليالٍ استرشادي: <b dir="ltr">AED 480 – 1,260</b></p>
 <p class="small">نطاق تخطيطي لفنادق متوسطة جيدة، يتغير بالموسم.</p></div>
 <div class="listing-rail rail"><span class="price-label">ابتداءً من · لليلة · استرشادي</span>
 <b class="rail-price" dir="ltr">AED 160</b>
 <span class="small">3 ليالٍ من <span dir="ltr">AED 480</span></span>
-<button type="button" class="btn cta" data-hotel-search="Baku">ابحث في Booking.com</button>
-<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a></div></article><article class="hotel-card" data-budget="900" data-type="beach" data-name="maldives المالديف">
+<a class="btn cta" href="https://klook.tpo.lu/IlqVPwD8" data-affiliate="klook-hotels" rel="sponsored noopener" target="_blank">شوف أرخص الفنادق</a>
+<button type="button" class="btn light" data-hotel-search="Baku">قارن على Booking.com</button>
+<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener" aria-disabled="true">فنادق Agoda — قريبًا</a></div></article><article class="hotel-card" data-budget="900" data-type="beach" data-name="maldives المالديف">
 <div class="listing-photo"><img src="assets/img/maldives.jpg" alt="المالديف" width="900" height="700" loading="lazy" decoding="async"></div>
 <div class="listing-main"><span class="tag">شاطئ ومنتجعات</span><h3>المالديف</h3>
 <p class="listing-area">أفضل منطقة: منتجعات جزر خاصة</p>
-<span class="honest-pill">السعر الحي عند الشريك</span>
+<span class="honest-pill">السعر النهائي عند الشريك</span>
 <p class="listing-rates">ليلة استرشادية: <b dir="ltr">AED 900 – 3,500</b><br>إجمالي 3 ليالٍ استرشادي: <b dir="ltr">AED 2,700 – 10,500</b></p>
 <p class="small">نطاق تخطيطي لفنادق متوسطة جيدة، يتغير بالموسم.</p></div>
 <div class="listing-rail rail"><span class="price-label">ابتداءً من · لليلة · استرشادي</span>
 <b class="rail-price" dir="ltr">AED 900</b>
 <span class="small">3 ليالٍ من <span dir="ltr">AED 2,700</span></span>
-<button type="button" class="btn cta" data-hotel-search="Maldives">ابحث في Booking.com</button>
-<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a></div></article><article class="hotel-card" data-budget="140" data-type="beach" data-name="bali بالي">
+<a class="btn cta" href="https://klook.tpo.lu/RqWRhn4h" data-affiliate="klook-hotels" rel="sponsored noopener" target="_blank">شوف أرخص الفنادق</a>
+<button type="button" class="btn light" data-hotel-search="Maldives">قارن على Booking.com</button>
+<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener" aria-disabled="true">فنادق Agoda — قريبًا</a></div></article><article class="hotel-card" data-budget="140" data-type="beach" data-name="bali بالي">
 <div class="listing-photo"><img src="assets/img/bali.jpg" alt="بالي" width="900" height="700" loading="lazy" decoding="async"></div>
 <div class="listing-main"><span class="tag">شاطئ ومنتجعات</span><h3>بالي</h3>
 <p class="listing-area">أفضل منطقة: أوبود وأولوواتو</p>
-<span class="honest-pill">السعر الحي عند الشريك</span>
+<span class="honest-pill">السعر النهائي عند الشريك</span>
 <p class="listing-rates">ليلة استرشادية: <b dir="ltr">AED 140 – 500</b><br>إجمالي 3 ليالٍ استرشادي: <b dir="ltr">AED 420 – 1,500</b></p>
 <p class="small">نطاق تخطيطي لفنادق متوسطة جيدة، يتغير بالموسم.</p></div>
 <div class="listing-rail rail"><span class="price-label">ابتداءً من · لليلة · استرشادي</span>
 <b class="rail-price" dir="ltr">AED 140</b>
 <span class="small">3 ليالٍ من <span dir="ltr">AED 420</span></span>
-<button type="button" class="btn cta" data-hotel-search="Bali">ابحث في Booking.com</button>
-<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a></div></article><article class="hotel-card" data-budget="150" data-type="city" data-name="cairo القاهرة">
+<a class="btn cta" href="https://klook.tpo.lu/iQu3asKh" data-affiliate="klook-hotels" rel="sponsored noopener" target="_blank">شوف أرخص الفنادق</a>
+<button type="button" class="btn light" data-hotel-search="Bali">قارن على Booking.com</button>
+<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener" aria-disabled="true">فنادق Agoda — قريبًا</a></div></article><article class="hotel-card" data-budget="150" data-type="city" data-name="cairo القاهرة">
 <div class="listing-photo"><img src="assets/img/egypt.jpg" alt="القاهرة" width="900" height="700" loading="lazy" decoding="async"></div>
 <div class="listing-main"><span class="tag">مدينة</span><h3>القاهرة</h3>
 <p class="listing-area">أفضل منطقة: الزمالك والجيزة</p>
-<span class="honest-pill">السعر الحي عند الشريك</span>
+<span class="honest-pill">السعر النهائي عند الشريك</span>
 <p class="listing-rates">ليلة استرشادية: <b dir="ltr">AED 150 – 450</b><br>إجمالي 3 ليالٍ استرشادي: <b dir="ltr">AED 450 – 1,350</b></p>
 <p class="small">نطاق تخطيطي لفنادق متوسطة جيدة، يتغير بالموسم.</p></div>
 <div class="listing-rail rail"><span class="price-label">ابتداءً من · لليلة · استرشادي</span>
 <b class="rail-price" dir="ltr">AED 150</b>
 <span class="small">3 ليالٍ من <span dir="ltr">AED 450</span></span>
-<button type="button" class="btn cta" data-hotel-search="Cairo">ابحث في Booking.com</button>
-<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a></div></article><article class="hotel-card" data-budget="250" data-type="city" data-name="dubai دبي">
+<a class="btn cta" href="https://klook.tpo.lu/dyOgVaXl" data-affiliate="klook-hotels" rel="sponsored noopener" target="_blank">شوف أرخص الفنادق</a>
+<button type="button" class="btn light" data-hotel-search="Cairo">قارن على Booking.com</button>
+<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener" aria-disabled="true">فنادق Agoda — قريبًا</a></div></article><article class="hotel-card" data-budget="250" data-type="city" data-name="dubai دبي">
 <div class="listing-photo"><img src="assets/img/dubai.jpg" alt="دبي" width="900" height="700" loading="lazy" decoding="async"></div>
 <div class="listing-main"><span class="tag">مدينة</span><h3>دبي</h3>
 <p class="listing-area">أفضل منطقة: وسط المدينة والمارينا</p>
-<span class="honest-pill">السعر الحي عند الشريك</span>
+<span class="honest-pill">السعر النهائي عند الشريك</span>
 <p class="listing-rates">ليلة استرشادية: <b dir="ltr">AED 250 – 800</b><br>إجمالي 3 ليالٍ استرشادي: <b dir="ltr">AED 750 – 2,400</b></p>
 <p class="small">نطاق تخطيطي لفنادق متوسطة جيدة، يتغير بالموسم.</p></div>
 <div class="listing-rail rail"><span class="price-label">ابتداءً من · لليلة · استرشادي</span>
 <b class="rail-price" dir="ltr">AED 250</b>
 <span class="small">3 ليالٍ من <span dir="ltr">AED 750</span></span>
-<button type="button" class="btn cta" data-hotel-search="Dubai">ابحث في Booking.com</button>
-<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a></div></article></div>
+<a class="btn cta" href="https://klook.tpo.lu/9GLfJBZZ" data-affiliate="klook-hotels" rel="sponsored noopener" target="_blank">شوف أرخص الفنادق</a>
+<button type="button" class="btn light" data-hotel-search="Dubai">قارن على Booking.com</button>
+<a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener" aria-disabled="true">فنادق Agoda — قريبًا</a></div></article></div>
 <p class="small" style="margin-top:22px">لا تقييمات مزيفة ولا أسعار وهمية. تحتاج مساعدة في اختيار المنطقة؟ فريق سَفرة: hello@safrabookings.com</p>
 </div></section>
 <script>
@@ -157,7 +163,9 @@ function bookingUrl(dest){var i=document.getElementById('hs-in').value,o=documen
  g=document.getElementById('hs-guests').value||'2';
  return 'https://www.booking.com/searchresults.html?ss='+encodeURIComponent(dest)+(i?'&checkin='+i:'')+(o?'&checkout='+o:'')+'&group_adults='+g;}
 document.getElementById('hotel-search').addEventListener('submit',function(e){e.preventDefault();
- window.open(bookingUrl(document.getElementById('hs-dest').value.trim()),'_blank','noopener');});
+ var q=document.getElementById('hs-dest').value.trim().toLowerCase();
+ var key=Object.keys(window.SAFRA_KLOOK_HOTELS||{}).find(function(k){return q.indexOf(k)!==-1;});
+ window.open(key?window.SAFRA_KLOOK_HOTELS[key]:window.SAFRA_KLOOK_GENERIC,'_blank','noopener');});
 document.querySelectorAll('[data-hotel-search]').forEach(function(b){b.addEventListener('click',function(){
  window.open(bookingUrl(b.dataset.hotelSearch),'_blank','noopener');});});
 var grid=document.getElementById('hotel-grid'),cards=[].slice.call(grid.children);
@@ -175,7 +183,7 @@ apply();
 </main>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
-<div><div class="foot-logo">سَفرة<span>.</span></div><h4>SAFRA BOOKINGS</h4><p>دليلك للسفر حول العالم بالعربية والإنجليزية — عشان تخطط رحلتك بثقة ومن غير لخبطة، من أي مكان في العالم.</p></div>
+<div><div class="foot-logo"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word light">safra<small>سَفرة · BOOKINGS</small></span></div><h4>SAFRA BOOKINGS</h4><p>دليلك للسفر حول العالم بالعربية والإنجليزية — عشان تخطط رحلتك بثقة ومن غير لخبطة، من أي مكان في العالم.</p></div>
 <div><h4>احجز</h4><ul>
 <li><a href="airlines.html">طيران وشركات طيران</a></li><li><a href="hotels.html">فنادق</a></li>
 <li><a href="activities.html">أنشطة وتجارب</a></li><li><a href="packages.html">باقات الرحلات</a></li>
@@ -197,6 +205,7 @@ apply();
 <p class="disclosure"><strong>إفصاح:</strong> بعض الروابط في سَفرة روابط تسويقية (Affiliate). لو حجزت من خلالها ممكن ناخد عمولة صغيرة من موقع الحجز — من غير أي تكلفة إضافية عليك. التفاصيل في <a href="affiliate-disclosure.html">صفحة الإفصاح</a>. الأسعار والتوفر بيتغيروا باستمرار، وكل حجز بيتم على موقع الشريك وبشروطه. فريق سَفرة: hello@safrabookings.com</p>
 <p class="small">© 2026 سَفرة SAFRA — safrabookings.com. كل الحقوق محفوظة.</p>
 </div></footer>
+<script src="assets/world-search.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>

@@ -34,7 +34,7 @@
 <body>
 <a class="skip-link" href="#main" data-i18n="k1">تخطي إلى المحتوى</a>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="index.html">سَفرة<span>.</span><small>SAFRA BOOKINGS</small></a>
+<a class="logo" href="index.html" aria-label="safra home"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word">safra<small>سَفرة · BOOKINGS</small></span></a>
 <button class="burger" aria-label="القائمة" aria-expanded="false">القائمة</button>
 <nav class="main" aria-label="التنقل الرئيسي">
 <a href="index.html" data-i18n="k2">الرئيسية</a>
@@ -51,38 +51,49 @@
 <a href="about.html" data-i18n="k9">عن سَفرة</a>
 <a href="contact.html" data-i18n="k10">اتصل بنا</a>
 <a href="signup.html" class="nav-cta">سجل</a>
-<a class="lang-toggle" href="en/index.html" hreflang="en" aria-label="English version"><span class="active">عربي</span><span class="lt-sep">|</span><span>EN</span></a>
+<span class="header-cluster"><span class="hc-cur" dir="ltr">AED</span><a href="contact.html">الدعم</a></span><a class="lang-toggle" href="en/index.html" hreflang="en" aria-label="English version"><span class="active">عربي</span><span class="lt-sep">|</span><span>EN</span></a>
 </nav>
 </div></header>
 <main id="main">
 <!-- 1. HERO — job: state the promise, start the search. Nothing else. -->
 <div class="hero"><img class="hero-photo" src="assets/img/hero.jpg" alt="زوجان يضحكان وهما يركضان في مياه فيروزية على شاطئ استوائي" width="1200" height="627" decoding="async"><div class="wrap">
-<span class="eyebrow">دليل سَفرة للسفر</span>
-<h1>إلى أين <em>نسافر؟</em></h1>
-<p class="lead">استكشف ٤٣ وجهة حسب الموسم والتأشيرة والميزانية.</p>
-</div></div>
-<section id="search" aria-label="البحث عن رحلة"><div class="wrap search-wrap">
-<div class="card searchbox">
-<div class="tabs" role="group" aria-label="نوع البحث">
-<button class="tab active" data-tab="flights" aria-pressed="true">طيران</button>
-<button class="tab" data-tab="hotels" aria-pressed="false">فنادق</button>
-<button class="tab" data-tab="activities" aria-pressed="false">أنشطة</button>
+<span class="eyebrow">SAFRA — Travel, engineered</span>
+<h1>احجز رحلتك<br>بأرقام واضحة.</h1>
+<p class="lead">أدلة سفر بالعربية والإنجليزية إلى 276 وجهة. تأشيرة، موسم، ميزانية — ثم حجز مباشر عند الشريك بسعره الرسمي. بلا أسعار وهمية. بلا مفاجآت.</p>
+<div class="cta-row"><a class="btn big" href="#search">ابحث الآن</a><a class="btn ghost big" href="destinations.html">كل الوجهات</a></div>
+<div class="card searchbox hero-search" id="search">
+<div class="tabs" role="tablist">
+<button class="tab active" data-tab="flights" role="tab">طيران</button>
+<button class="tab" data-tab="hotels" role="tab">فنادق</button>
+<button class="tab" data-tab="activities" role="tab">أنشطة</button><a class="tab tab-link" href="packages.html">باقات</a>
 </div>
 <form id="search-form">
-<label>من <input type="text" id="search-from" value="دبي"></label>
-<label>الوجهة <input type="text" id="search-dest" placeholder="مدينة أو دولة" required></label>
+<label>الوجهة <input type="text" id="search-dest" placeholder="Tbilisi, Maldives, Bali" required></label>
+<label>من <input type="text" id="search-from" value="Dubai"></label>
 <label>الذهاب <input type="date" id="search-date"></label>
 <label>العودة <input type="date" id="search-return"></label>
 <button class="btn" type="submit" id="search-btn">ابحث عن طيران</button>
 </form>
 <p class="small">السعر النهائي والتوفر عند المزوّد وقت الحجز. روابط الأنشطة عبر Klook روابط تسويقية؛ روابط فنادق وجولات إضافية قيد التفعيل.</p>
-<details class="partners"><summary>شركاء الحجز</summary><div class="partner-row"><span class="small">شركاء الحجز:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">أنشطة Klook</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">جولات Viator</a></div>
-</details></div></div></section>
+<div class="partner-row"><span class="small">شركاء الحجز:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">أنشطة Klook</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">جولات Viator</a></div></div>
+<p class="hero-note">الحجز والدفع عند الشريك مباشرة · عمولتنا منه، لا منك · دعم بالإيميل: hello@safrabookings.com</p>
+</div></div><div class="ancillary"><div class="wrap anc-row"><a href="visa-guide.html"><b>دليل التأشيرات</b><span>تحقق من قواعد الدخول أولًا</span></a><a href="tailor.html"><b>نقل وتصميم رحلة</b><span>خطة من الألف للياء</span></a><a href="activities.html"><b>eSIM وأنشطة</b><span>عبر شركاء Klook</span></a><a href="deals.html"><b>عروض المواسم</b><span>أفضل شهر للسفر</span></a></div></div>
+
+<!-- 2. PROOF — job: earn trust with verifiable numbers only. -->
+<div class="wrap trust-strip"><div class="trust-card">
+<div class="trust-item"><b><span class="count" data-count="276">276</span></b><span>وجهة حول العالم</span></div>
+<div class="trust-item"><b>2</b><span>لغتان: العربية والإنجليزية</span></div>
+<div class="trust-item"><b>0</b><span>أسعار وهمية أو تقييمات مزيفة</span></div>
+<div class="trust-item"><b>100%</b><span>سعر الشريك الرسمي عند الحجز</span></div>
+</div></div>
+
+
 
 <!-- 4. DESTINATIONS — job: compare destinations as specifications. -->
 <section id="destinations" class="pinkband"><div class="wrap">
-<span class="kicker">أدلة السفر</span>
-<h2>اختر وجهتك القادمة</h2><a class="directory" href="destinations.html">استكشف كل الوجهات ←</a>
+<span class="kicker">02 — Destinations</span>
+<h2>الوجهات، كمواصفات.</h2>
+<p class="sub">وقت الطيران من دبي، التأشيرة، أفضل الشهور، وميزانية استرشادية لشخصين. القرار يبدأ من البيانات.</p>
 <div class="grid g3"><article class="card dest"><div class="art"><img class="" src="assets/img/georgia.jpg" alt="تبليسي القديمة ونهر كورا وجسر السلام" width="900" height="1349" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CAUCASUS</span>جورجيا</div></div>
 <div class="body"><table class="spec">
 <tr><th>الطيران من دبي</th><td dir="ltr">≈3.5h</td></tr>
@@ -125,19 +136,19 @@
 <tr><th>أفضل الشهور</th><td>نوفمبر – مارس</td></tr>
 <tr><th>ميزانية استرشادية لشخصين</th><td dir="ltr">AED 1,500 – 4,000</td></tr>
 </table><div class="go"><a href="dubai.html">دليل دبي</a></div></div></article></div>
-<div class="cta-row"><a class="btn" href="destinations.html">كل الوجهات الـ43</a></div>
+<div class="cta-row"><a class="btn" href="destinations.html">كل الوجهات الـ276</a></div>
 <p class="small" style="margin-top:16px">أوقات الطيران تقريبية لرحلات مباشرة أو الأقصر عادةً. التأشيرة والميزانية استرشادية وتتغير حسب الجنسية والموسم وتوقيت الحجز.</p>
 </div></section>
 
 <section class="pinkband" id="where-month"><div class="wrap">
-<span class="kicker">مواسم السفر — <span data-current-month></span></span><h2>أين تسافر هذا الشهر؟</h2><p class="sub">وجهات في ذروة موسمها الآن، حسب إرشاد مناخي عام.</p>
+<span class="kicker">Seasonality — <span data-current-month></span></span><h2>أين تسافر هذا الشهر؟</h2><p class="sub">وجهات في ذروة موسمها الآن، حسب إرشاد مناخي عام.</p>
 <div class="grid g3" data-where-month></div>
 <div class="cta-row"><a class="btn" href="destinations.html">كل الوجهات والموسمية</a></div>
 </div></section>
 <!-- 5. HOW IT WORKS — job: explain the model before asking for a click. -->
 <section><div class="wrap">
-<span class="kicker">خطوات الحجز</span>
-<h2>كيف تحجز عبر سَفرة؟</h2>
+<span class="kicker">03 — How it works</span>
+<h2>ثلاث خطوات. نموذج معلن.</h2>
 <div class="grid g3 steps">
 <div class="card step"><h3>اقرأ المواصفات</h3><p>كل وجهة: تأشيرة، موسم، مناطق سكن، ميزانية. ما يستحق وقتك وما لا يستحق.</p></div>
 <div class="card step"><h3>احجز عند الشريك</h3><p>روابطنا توصلك لمنصات حجز معروفة. الحجز والدفع والإلغاء بشروطهم، وبسعرهم الرسمي.</p></div>
@@ -146,21 +157,21 @@
 
 <!-- 6. PACKAGES — job: sell the shortcut for people who hate planning. -->
 <section class="darkband"><div class="wrap">
-<span class="kicker">باقات السفر</span>
-<h2>اختر باقة تناسب ميزانيتك</h2>
-<p class="sub">الميزانيات استرشادية للشخص الواحد. تحقّق من السعر النهائي لدى شريك الحجز.</p>
+<span class="kicker">04 — Packages</span>
+<h2>باقات جاهزة. ميزانية معلنة.</h2>
+<p class="sub">أفكار رحلات كاملة بميزانيات استرشادية لشخصين — ليست أسعار حجز نهائية.</p>
 <div class="grid g3">
 <article class="card pkg"><span class="tag">جورجيا · 7 ليالٍ</span><h3>جورجيا شتاءً</h3><p>تبليسي وكازبيغي وباتومي — ثلج وجبال وبحر في رحلة واحدة.</p><p class="price" dir="ltr">AED 2,800 – 4,500</p><p class="small">للشخص تقريبًا · استرشادية</p><ul><li>طيران اقتصادي من دبي</li><li>فندق عائلي في تبليسي</li><li>رحلات يومية منظمة</li></ul><div class="go"><a href="packages.html">كل الباقات الثماني</a></div></article>
 <article class="card pkg"><span class="tag">أذربيجان · 5 ليالٍ</span><h3>أذربيجان</h3><p>باكو وقابالا: مدينة أنيقة وطبيعة جبلية.</p><p class="price" dir="ltr">AED 2,200 – 3,800</p><p class="small">للشخص تقريبًا · استرشادية</p><ul><li>طيران من دبي أو الشارقة</li><li>فندق متوسط في باكو</li><li>جولة مدينة + يوم جبلي</li></ul><div class="go"><a href="packages.html">كل الباقات الثماني</a></div></article>
 <article class="card pkg"><span class="tag">المالديف · شهر عسل</span><h3>شهر عسل في المالديف</h3><p>منتجع، نقل داخلي، وتجربة لا تُنسى — مخططة صح.</p><p class="price" dir="ltr">AED 6,000 – 12,500</p><p class="small">للشخص تقريبًا · استرشادية</p><ul><li>طيران من دبي لماليه</li><li>إقامة منتجع مع نصف إقامة</li><li>النقل الداخلي للجزيرة</li></ul><div class="go"><a href="packages.html">كل الباقات الثماني</a></div></article>
 </div></div></section>
 
-<section class="darkband" id="tailor-cta"><div class="wrap"><span class="kicker">رحلة على ذوقك</span>
-<h2>صمّم رحلتك على ذوقك</h2><p class="sub">وجهات ومواعيد وميزانية وأسلوب — خطة كاملة من الألف إلى الياء في دقيقة، ترسلها لفريق سَفرة بضغطة واحدة.</p>
+<section class="darkband" id="tailor-cta"><div class="wrap"><span class="kicker">Tailor</span>
+<h2>لا باقة جاهزة تناسبك؟ صمم رحلتك.</h2><p class="sub">وجهات ومواعيد وميزانية وأسلوب — خطة كاملة من الألف إلى الياء في دقيقة، ترسلها لفريق سَفرة بضغطة واحدة.</p>
 <a class="btn big" href="tailor.html">ابدأ تصميم رحلتي</a></div></section>
 <!-- 7. VISA — job: remove the #1 reason trips fail. -->
 <section><div class="wrap">
-<span class="kicker">التأشيرات</span>
+<span class="kicker">05 — Visa</span>
 <h2>التأشيرة أولًا. دائمًا.</h2>
 <p class="sub">أغلى خطأ في السفر: حجز غير قابل للاسترداد قبل التأشيرة. قواعد الدخول تختلف حسب جنسيتك وتتحدث باستمرار — دليلنا يوضح الصورة العامة، والمصدر الرسمي هو الحكم.</p>
 <img class="section-photo" src="assets/img/airport.jpg" alt="مسافر ينتظر بهدوء أمام نافذة المطار وطائرة تقلع" width="900" height="562" loading="lazy" decoding="async"><div class="cta-row"><a class="btn" href="visa-guide.html">دليل التأشيرات</a><a class="btn ghost" href="destinations.html">تأشيرة كل وجهة</a></div>
@@ -168,7 +179,7 @@
 
 <!-- 8. FAQ — job: answer objections with facts. -->
 <section class="pinkband"><div class="wrap">
-<span class="kicker">الأسئلة الشائعة</span>
+<span class="kicker">06 — FAQ</span>
 <h2>أسئلة مباشرة. إجابات مباشرة.</h2>
 <details><summary>هل سَفرة وكالة سفر؟</summary><p>لا. سَفرة موقع محتوى وروابط تسويقية. الحجز والدفع عند الشريك مباشرة وبشروطه.</p></details>
 <details><summary>هل الأسعار هنا نهائية؟</summary><p>لا. كل رقم عندنا استرشادي للتخطيط. السعر النهائي هو ما يظهر عند الشريك وقت الحجز.</p></details>
@@ -177,22 +188,22 @@
 <p class="small" style="margin-top:18px"><a href="faq.html">كل الأسئلة الشائعة</a></p>
 </div></section>
 
-<section id="signup-band"><div class="wrap"><span class="kicker">النشرة البريدية</span>
+<section id="signup-band"><div class="wrap"><span class="kicker">Members</span>
 <h2>تنبيهات أسعار. اختيارات موسمية. بلا إزعاج.</h2><p class="sub">سجل ليصلك ما يستحق فقط: تنبيهات أسعار، أفضل وجهات كل موسم، ومعاينات باقات قبل نشرها. لا خصومات وهمية، وإلغاء الاشتراك برد واحد.</p>
 <a class="btn big" href="signup.html">سجل مجانًا</a></div></section>
 <!-- 9. CONTACT — job: one human channel, no forms into the void. -->
 <section><div class="wrap"><div class="cta-band"><img class="section-photo" src="assets/img/reunion.jpg" alt="عائلة تتعانق بسعادة عند الوصول في المطار" width="900" height="600" loading="lazy" decoding="async">
-<span class="kicker">فريق سَفرة</span>
-<h2>أخبرنا عن رحلتك</h2>
+<span class="kicker">07 — Team SAFRA</span>
+<h2>رحلة في ذهنك؟ أرسل المواصفات.</h2>
 <p>الوجهة، المواعيد، عدد المسافرين، الميزانية. نرد بأفكار عملية وروابط مقارنة — بالعربية أو الإنجليزية، بلا التزام.</p>
 <div class="cta-row"><a class="btn big" href="mailto:hello@safrabookings.com?subject=Trip%20enquiry%20—%20SAFRA">hello@safrabookings.com</a><a class="btn ghost big" href="contact.html">صفحة التواصل</a></div>
 </div></div></section>
 </main>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
-<div><div class="foot-logo">سَفرة<span>.</span></div><h4>SAFRA BOOKINGS</h4><p data-i18n="k14">دليلك للسفر حول العالم بالعربية والإنجليزية — عشان تخطط رحلتك بثقة ومن غير لخبطة، من أي مكان في العالم.</p></div>
+<div><div class="foot-logo"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word light">safra<small>سَفرة · BOOKINGS</small></span></div><h4>SAFRA BOOKINGS</h4><p data-i18n="k14">دليلك للسفر حول العالم بالعربية والإنجليزية — عشان تخطط رحلتك بثقة ومن غير لخبطة، من أي مكان في العالم.</p></div>
 <div><h4 data-i18n="k15">وجهات</h4><ul>
-<li><a href="destinations.html" data-i18n="k16">كل الوجهات (40+)</a></li>
+<li><a href="destinations.html" data-i18n="k16">كل الوجهات (270+)</a></li>
 <li><a href="georgia.html" data-i18n="k11">جورجيا</a></li><li><a href="azerbaijan.html" data-i18n="k17">أذربيجان</a></li>
 <li><a href="maldives.html" data-i18n="k12">المالديف</a></li><li><a href="bali.html" data-i18n="k18">بالي</a></li>
 <li><a href="thailand.html" data-i18n="k19">تايلاند</a></li><li><a href="turkey.html" data-i18n="k20">تركيا</a></li>
@@ -209,6 +220,7 @@
 <p class="disclosure"><strong data-i18n="k28">إفصاح:</strong> بعض الروابط في سَفرة هي روابط تسويقية (Affiliate). لو حجزت من خلالها ممكن ناخد عمولة صغيرة من موقع الحجز — من غير أي تكلفة إضافية عليك. ده بيساعدنا نكمل ونطوّر المحتوى. التفاصيل في <a href="affiliate-disclosure.html" data-i18n="k29">صفحة الإفصاح</a>. الأسعار والتوفر بيتغيروا باستمرار، وكل حجز بيتم على موقع الشريك وبشروطه.</p>
 <p class="small" data-i18n="k30">© 2026 سَفرة SAFRA — safrabookings.com. كل الحقوق محفوظة.</p>
 </div></footer>
+<script src="assets/world-search.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>
