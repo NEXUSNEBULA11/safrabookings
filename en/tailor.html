@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailor my trip | SAFRA</title>
+<meta name="description" content="Design your trip A to Z: destinations, dates, budget and travel style, with an instant indicative plan to send to Team SAFRA.">
+<link rel="canonical" href="https://safrabookings.com/en/tailor.html">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="ar" href="https://safrabookings.com/tailor.html">
+<link rel="alternate" hreflang="en" href="https://safrabookings.com/en/tailor.html">
+<link rel="alternate" hreflang="x-default" href="https://safrabookings.com/tailor.html">
+<meta name="twitter:title" content="Ready-made trip packages with indicative budgets | SAFRA">
+<meta name="twitter:description" content="Honeymoon, family and long-weekend package ideas with indicative budgets for planning. Booking happens with well-known partners at their official prices.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="سَفرة SAFRA">
+<meta property="og:title" content="Ready-made trip packages with indicative budgets | SAFRA">
+<meta property="og:description" content="Honeymoon, family and long-weekend package ideas with indicative budgets for planning. Booking happens with well-known partners at their official prices.">
+<meta property="og:url" content="https://safrabookings.com/en/tailor.html">
+<meta property="og:image" content="https://safrabookings.com/og-image.svg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"سَفرة SAFRA","url":"https://safrabookings.com/","inLanguage":["ar","en"],"description":"دليل سفر بالعربية والإنجليزية للمسافرين حول العالم"},
+{"@type":"Organization","name":"سَفرة SAFRA","url":"https://safrabookings.com/","email":"hello@safrabookings.com","logo":"https://safrabookings.com/favicon.svg"}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="k1">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html">SAFRA<span>.</span><small>SAFRA BOOKINGS</small></a>
+<button class="burger" aria-label="Menu" aria-expanded="false">MENU</button>
+<nav class="main" aria-label="Main navigation">
+<a href="index.html" data-i18n="k2">Home</a>
+<a href="destinations.html" data-i18n="k3">Destinations</a>
+<a href="packages.html" data-i18n="k4">Trip packages</a>
+<a href="deals.html" data-i18n="k5">Deals</a>
+<a href="visa-guide.html" data-i18n="k6">Visa guide</a>
+<a href="../blog.html" data-i18n="k7">Blog</a>
+<a href="faq.html" data-i18n="k8">FAQ</a>
+<a href="about.html" data-i18n="k9">About SAFRA</a>
+<a href="contact.html" data-i18n="k10">Contact us</a>
+<a href="signup.html" class="nav-cta">Sign up</a>
+<a class="lang-toggle" href="../tailor.html" hreflang="ar" aria-label="Arabic version"><span>AR</span><span class="lt-sep">|</span><span class="active">EN</span></a>
+</nav>
+</div></header>
+<main id="main">
+<div class="page-hero"><div class="wrap"><p class="breadcrumb"><a href="index.html">Home</a> / Tailor my trip</p>
+<h1>Tailor your trip. A to Z.</h1><p>Pick destinations, dates, budget and style. Get an instant indicative plan and send it to Team SAFRA in one tap. Nothing is stored on this site.</p></div></div>
+<section><div class="wrap">
+<form id="tailor-form" class="tailor">
+<fieldset><legend>01 — Destinations (pick one or more)</legend><div class="check-grid" data-tailor-dests></div></fieldset>
+<fieldset><legend>02 — Dates and travellers</legend><div class="form-grid">
+<label>Travel month <select id="t-month"></select></label>
+<label>Nights <input type="number" id="t-nights" value="7" min="2" max="30"></label>
+<label>Adults <input type="number" id="t-adults" value="2" min="1" max="20"></label>
+<label>Children <input type="number" id="t-kids" value="0" min="0" max="10"></label>
+</div></fieldset>
+<fieldset><legend>03 — Budget and style</legend>
+<label>Budget per person (AED): <output id="t-budget-out">5,000</output>
+<input type="range" id="t-budget" min="1000" max="20000" step="500" value="5000"></label>
+<div class="check-grid" data-tailor-styles></div>
+<label style="margin-top:18px">Hotel level <select id="t-hotel"><option value="3">3-star — practical</option><option value="4" selected>4-star — balanced</option><option value="5">5-star — luxury</option></select></label>
+</fieldset>
+<fieldset><legend>04 — Your interests</legend><div class="check-grid" data-tailor-interests></div></fieldset>
+<fieldset><legend>05 — Your details (optional)</legend><div class="form-grid">
+<label>Name <input type="text" id="t-name" autocomplete="name"></label>
+<label>Email <input type="email" id="t-email" autocomplete="email"></label>
+</div></fieldset>
+<button class="btn big" type="submit">Build my plan now</button>
+</form>
+<div id="tailor-result" hidden>
+<h2 style="margin-top:56px">Your A-to-Z plan</h2>
+<pre id="tailor-summary" class="summary-box"></pre>
+<p class="small">Indicative planning figures based on public market ranges — not a final booking offer. Visas depend on your nationality; check the official source before any non-refundable booking.</p>
+<div class="cta-row">
+<a class="btn big" id="tailor-send" href="#">Send to Team SAFRA</a>
+<button class="btn ghost big" type="button" id="tailor-copy">Copy summary</button>
+<a class="btn light" id="tailor-klook" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">Klook activities for your destination</a>
+</div></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-logo">SAFRA<span>.</span></div><h4>SAFRA BOOKINGS</h4><p data-i18n="k14">Your guide to travelling the world, in Arabic and English — plan your trip with confidence, from anywhere.</p></div>
+<div><h4 data-i18n="k15">Destinations</h4><ul>
+<li><a href="destinations.html" data-i18n="k16">All destinations (40+)</a></li>
+<li><a href="georgia.html" data-i18n="k11">Georgia</a></li><li><a href="azerbaijan.html" data-i18n="k17">Azerbaijan</a></li>
+<li><a href="maldives.html" data-i18n="k12">Maldives</a></li><li><a href="bali.html" data-i18n="k18">Bali</a></li>
+<li><a href="thailand.html" data-i18n="k19">Thailand</a></li><li><a href="turkey.html" data-i18n="k20">Turkey</a></li>
+<li><a href="egypt.html" data-i18n="k13">Egypt</a></li><li><a href="dubai.html" data-i18n="k21">Dubai</a></li></ul></div>
+<div><h4 data-i18n="k22">Plan your trip</h4><ul>
+<li><a href="packages.html" data-i18n="k4">Trip packages</a></li><li><a href="deals.html" data-i18n="k23">Deals & seasons</a></li>
+<li><a href="visa-guide.html" data-i18n="k6">Visa guide</a></li><li><a href="../blog.html" data-i18n="k7">Blog</a></li>
+<li><a href="faq.html" data-i18n="k8">FAQ</a></li></ul></div>
+<div><h4 data-i18n="k24">About the site</h4><ul>
+<li><a href="about.html" data-i18n="k9">About SAFRA</a></li><li><a href="contact.html" data-i18n="k10">Contact us</a></li>
+<li><a href="../affiliate-disclosure.html" data-i18n="k25">Affiliate disclosure</a></li>
+<li><a href="../privacy.html" data-i18n="k26">Privacy policy</a></li><li><a href="../terms.html" data-i18n="k27">Terms & conditions</a></li></ul></div>
+</div>
+<p class="disclosure"><strong data-i18n="k28">Disclosure:</strong>Some links on SAFRA are affiliate links. If you book through them we may earn a small commission from the booking site — at no extra cost to you. That helps us keep improving the content. Details on the<a href="../affiliate-disclosure.html" data-i18n="k29">disclosure page</a>. Prices and availability change constantly, and every booking is made on the partner's site under their terms.</p>
+<p class="small" data-i18n="k30">© 2026 SAFRA — safrabookings.com. All rights reserved.</p>
+</div></footer>
+<script src="../assets/main.js"></script>
+</body>
+</html>
