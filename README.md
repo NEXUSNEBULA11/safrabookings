@@ -1,6 +1,8 @@
 # SAFRA — safrabookings.com
 
-Static Arabic RTL travel site (no build step), built for GitHub Pages.
+Static bilingual (Arabic RTL + English LTR) international travel site
+(no build step), built for GitHub Pages. Brand: Team SAFRA — no
+personal identity on the site.
 v2: fuller site — packages, deals, visa guide, blog, FAQ, search,
 enquiry/newsletter mailto forms, currency converter.
 v3: near-complete destination coverage — destinations.html directory
@@ -19,8 +21,8 @@ invent live prices. Nav/footer now include destinations.html on all pages.
 - packages.html — 6 package ideas, indicative AED budgets (labelled
   استرشادية), mailto enquiry CTAs
 - deals.html — seasonal calendar, deal-hunting rules, price-alert mailto form
-- visa-guide.html — visa overview for Egyptians with UAE residence +
-  document checklist + official-source links
+- visa-guide.html — visa basics by destination (rules depend on
+  nationality) + document checklist + official-source links
 - blog.html + blog-georgia-visa.html, blog-maldives-budget.html,
   blog-eid-trips-from-dubai.html
 - faq.html — FAQ with FAQPage JSON-LD
@@ -60,3 +62,45 @@ editable, Dec 2026 approximate). Update constants as rates move.
 
 ## v4 redesign (2026-12-19)
 Premium conversion redesign: animated hero scene (CSS/SVG sun, mountains, floating destination chips), trust strip with counters (43 destinations etc. — real claims only), glass search card with quick-pick destination chips, region-coloured destination directory cards, package itinerary timelines with "اطلب الباقة" mailto CTAs, seasonal band, FAQ accordion styling, sticky mobile bottom CTA (ابحث الآن / راسلنا بالإيميل), scroll-reveal animations (IntersectionObserver, respects prefers-reduced-motion), dark gradient footer. No external images; Tajawal only. All affiliate placeholders preserved (href="#" + data-affiliate + rel="sponsored noopener"); email-only contact, no WhatsApp/phone; indicative prices still labelled استرشادية; no fake reviews/ratings.
+
+## v5 — international, bilingual, iOS design, SEO
+- De-nationalized: audience is travellers worldwide; visa copy is
+  nationality-neutral ("always check rules for your nationality").
+  Identity scrubbed: "Team SAFRA / فريق سَفرة", a small Dubai-based
+  travel-operations team. No personal name/origin/story anywhere.
+  NOTE: mailto hrefs + JSON-LD still contain the personal iCloud
+  address in source — set up hello@safrabookings.com forwarding and
+  swap it in (search/replace the address) to fully hide it.
+- Language: AR|EN toggle in nav. Pages with a static English
+  counterpart link to it; other pages swap via JS i18n dictionary
+  (data-i18n in assets/main.js, persisted in localStorage, flips
+  lang/dir). Guide pages carry an English summary block in EN mode.
+- Static English pages under en/ (16): index, destinations,
+  packages, deals, faq, about, contact, visa-guide + guides for
+  georgia, azerbaijan, maldives, bali, thailand, turkey, egypt,
+  dubai — full English content, lang=en dir=ltr.
+- SEO: unique title/meta description per page+language, canonical,
+  hreflang ar/en/x-default pairs, Open Graph + Twitter cards,
+  robots index,follow, JSON-LD (WebSite/Organization, FAQPage,
+  TouristDestination on EN guides). sitemap.xml lists all AR+EN
+  URLs with hreflang alternates; robots.txt references it.
+- Klook affiliate links (Travelpayouts project Safrabookings) wired
+  into all 54 data-affiliate="klook" anchors: destination-specific
+  deep links for Georgia/Tbilisi, Azerbaijan/Baku, Maldives, Bali,
+  Thailand/Bangkok, Turkey/Istanbul, Egypt/Cairo; generic Klook
+  link elsewhere. Agoda/Booking/Viator/GetYourGuide remain href="#"
+  placeholders (still under Travelpayouts review — do not invent).
+- Travelpayouts widgets: Aviasales + Kiwi flight widgets are
+  available in Travelpayouts Tools → Widgets (needs an 800px+
+  screen to copy the embed code) — embed into the
+  data-affiliate="travelpayouts-widget" slots on destinations.html
+  and deals.html. Hotel widgets are unavailable until
+  Agoda/Booking.com programs unlock.
+- Currency converter: AED/USD/EGP/EUR/GBP indicative rates
+  (RATES_TO_AED in assets/main.js, editable).
+- iOS design language: frosted-glass floating nav pill, segmented
+  search tabs + language toggle, grouped inset cards, 20-32px radii,
+  hairline borders, SF-like Latin stack (Tajawal for Arabic),
+  springy press states, mobile bottom tab bar (Home/Destinations/
+  Packages/Deals/Contact) with SVG icons + safe-area insets,
+  prefers-reduced-motion respected, RTL+LTR polished.

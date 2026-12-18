@@ -1,36 +1,246 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://safrabookings.com/index.html</loc></url>
-  <url><loc>https://safrabookings.com/packages.html</loc></url>
-  <url><loc>https://safrabookings.com/deals.html</loc></url>
-  <url><loc>https://safrabookings.com/visa-guide.html</loc></url>
-  <url><loc>https://safrabookings.com/blog.html</loc></url>
-  <url><loc>https://safrabookings.com/blog-georgia-visa.html</loc></url>
-  <url><loc>https://safrabookings.com/blog-maldives-budget.html</loc></url>
-  <url><loc>https://safrabookings.com/blog-eid-trips-from-dubai.html</loc></url>
-  <url><loc>https://safrabookings.com/faq.html</loc></url>
-  <url><loc>https://safrabookings.com/georgia.html</loc></url>
-  <url><loc>https://safrabookings.com/azerbaijan.html</loc></url>
-  <url><loc>https://safrabookings.com/maldives.html</loc></url>
-  <url><loc>https://safrabookings.com/bali.html</loc></url>
-  <url><loc>https://safrabookings.com/egypt.html</loc></url>
-  <url><loc>https://safrabookings.com/dubai.html</loc></url>
-  <url><loc>https://safrabookings.com/about.html</loc></url>
-  <url><loc>https://safrabookings.com/contact.html</loc></url>
-  <url><loc>https://safrabookings.com/privacy.html</loc></url>
-  <url><loc>https://safrabookings.com/terms.html</loc></url>
-  <url><loc>https://safrabookings.com/affiliate-disclosure.html</loc></url>
-  <url><loc>https://safrabookings.com/destinations.html</loc></url>
-  <url><loc>https://safrabookings.com/thailand.html</loc></url>
-  <url><loc>https://safrabookings.com/malaysia.html</loc></url>
-  <url><loc>https://safrabookings.com/singapore.html</loc></url>
-  <url><loc>https://safrabookings.com/turkey.html</loc></url>
-  <url><loc>https://safrabookings.com/saudi.html</loc></url>
-  <url><loc>https://safrabookings.com/qatar.html</loc></url>
-  <url><loc>https://safrabookings.com/oman.html</loc></url>
-  <url><loc>https://safrabookings.com/morocco.html</loc></url>
-  <url><loc>https://safrabookings.com/spain.html</loc></url>
-  <url><loc>https://safrabookings.com/italy.html</loc></url>
-  <url><loc>https://safrabookings.com/greece.html</loc></url>
-  <url><loc>https://safrabookings.com/uk.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://safrabookings.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/affiliate-disclosure.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/azerbaijan.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/azerbaijan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/azerbaijan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/azerbaijan.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/bali.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/bali.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/bali.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/bali.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/blog-eid-trips-from-dubai.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/blog-georgia-visa.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/blog-maldives-budget.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/blog.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/deals.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/deals.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/deals.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/deals.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/destinations.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/destinations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/destinations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/destinations.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/dubai.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/dubai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/dubai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/dubai.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/egypt.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/egypt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/egypt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/egypt.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/faq.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/georgia.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/georgia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/georgia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/georgia.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/greece.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/index.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/italy.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/malaysia.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/maldives.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/maldives.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/maldives.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/maldives.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/morocco.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/oman.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/packages.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/packages.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/packages.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/packages.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/qatar.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/saudi.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/singapore.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/spain.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/terms.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/thailand.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/thailand.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/thailand.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/thailand.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/turkey.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/turkey.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/turkey.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/turkey.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/uk.html</loc>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/visa-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/visa-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/visa-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/visa-guide.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/index.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/destinations.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/destinations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/destinations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/destinations.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/packages.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/packages.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/packages.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/packages.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/deals.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/deals.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/deals.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/deals.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/faq.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/visa-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/visa-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/visa-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/visa-guide.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/georgia.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/georgia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/georgia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/georgia.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/azerbaijan.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/azerbaijan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/azerbaijan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/azerbaijan.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/maldives.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/maldives.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/maldives.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/maldives.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/bali.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/bali.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/bali.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/bali.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/thailand.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/thailand.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/thailand.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/thailand.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/turkey.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/turkey.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/turkey.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/turkey.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/egypt.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/egypt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/egypt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/egypt.html"/>
+  </url>
+  <url>
+    <loc>https://safrabookings.com/en/dubai.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/dubai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/dubai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/dubai.html"/>
+  </url>
 </urlset>
