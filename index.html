@@ -31,7 +31,7 @@
 {"@type":"Organization","name":"سَفرة SAFRA","url":"https://safrabookings.com/","email":"hello@safrabookings.com","logo":"https://safrabookings.com/favicon.svg"}]}
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main" data-i18n="k1">تخطي إلى المحتوى</a>
 <header class="site"><div class="wrap nav">
 <a class="logo" href="index.html">سَفرة<span>.</span><small>SAFRA BOOKINGS</small></a>
@@ -55,77 +55,93 @@
 </nav>
 </div></header>
 <main id="main">
-<!-- 1. HERO — job: state the promise, start the search. Nothing else. -->
-<div class="hero"><img class="hero-photo" src="assets/img/hero.jpg" alt="زوجان يضحكان وهما يركضان في مياه فيروزية على شاطئ استوائي" width="1200" height="627" decoding="async"><div class="wrap">
-<span class="eyebrow">دليل سَفرة للسفر</span>
-<h1>إلى أين <em>نسافر؟</em></h1>
-<p class="lead">استكشف ٤٣ وجهة حسب الموسم والتأشيرة والميزانية.</p>
-</div></div>
-<section id="search" aria-label="البحث عن رحلة"><div class="wrap search-wrap">
-<div class="card searchbox">
-<div class="tabs" role="group" aria-label="نوع البحث">
+<div class="coast">
+  <div class="scene">
+    <img src="assets/img/lagoon.webp" fetchpriority="high" width="1902" height="827" alt="">
+  </div>
+  <div class="wrap welcome">
+    <h1>إلى أين نسافر؟</h1>
+    <p>استكشف ٤٣ وجهة حسب الموسم والميزانية والتأشيرة.</p>
+  </div>
+  <section id="search" class="wrap" aria-label="البحث عن رحلة">
+    <div class="trip-panel">
+      <div class="trip-options">
+        <div class="tabs" role="group" aria-label="نوع البحث">
 <button class="tab active" data-tab="flights" aria-pressed="true">طيران</button>
 <button class="tab" data-tab="hotels" aria-pressed="false">فنادق</button>
 <button class="tab" data-tab="activities" aria-pressed="false">أنشطة</button>
 </div>
-<form id="search-form">
-<label>من <input type="text" id="search-from" value="دبي"></label>
-<label>الوجهة <input type="text" id="search-dest" placeholder="مدينة أو دولة" required></label>
-<label>الذهاب <input type="date" id="search-date"></label>
-<label>العودة <input type="date" id="search-return"></label>
-<button class="btn" type="submit" id="search-btn">ابحث عن طيران</button>
-</form>
-<p class="small">السعر النهائي والتوفر عند المزوّد وقت الحجز. روابط الأنشطة عبر Klook روابط تسويقية؛ روابط فنادق وجولات إضافية قيد التفعيل.</p>
-<details class="partners"><summary>شركاء الحجز</summary><div class="partner-row"><span class="small">شركاء الحجز:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">أنشطة Klook</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">جولات Viator</a></div>
-</details></div></div></section>
+        <span class="handoff" role="status"><svg class="external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg><span>تفتح النتائج على <bdi>Google Flights</bdi></span></span>
+      </div>
+      <form id="search-form" data-mode="flights">
+        <div class="trip-field field-from"><label for="search-from"><svg class="from" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 1 1 14 0 7 7 0 1 1-14 0M2 12h3m14 0h3M12 2v3m0 14v3m-2-10a2 2 0 1 1 4 0 2 2 0 1 1-4 0"/></svg><span>من</span></label><input id="search-from" dir="auto" value="دبي" required></div>
+        <button type="button" class="swap" hidden aria-label="تبديل المدينتين"><svg class="swap" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-5-5m6 13H4l5 5"/></svg></button>
+        <div class="trip-field field-dest"><label for="search-dest"><svg class="pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span>إلى</span></label><input id="search-dest" dir="auto" placeholder="مدينة أو دولة" required></div>
+        <div class="trip-field field-date"><label for="search-date"><svg class="date" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3M7 3v4m10-4v4M3 10h18M8 15h2"/></svg><span>الذهاب</span></label><input type="date" id="search-date"><span aria-hidden="true">اختر التاريخ</span></div>
+        <div class="trip-field field-return"><label for="search-return"><svg class="date" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3M7 3v4m10-4v4M3 10h18M8 15h2"/></svg><span>العودة</span></label><input type="date" id="search-return"><span aria-hidden="true">اختر التاريخ</span></div>
+        <button class="btn" type="submit" id="search-btn"><svg class="lens" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><span>ابحث عن رحلة</span></button>
+      </form>
+      <div class="booking-note">
+        <p>يعرض المزوّد السعر النهائي. قد نحصل على عمولة من <a href="affiliate-disclosure.html">حجوزات Klook</a>.</p>
+        <details class="partners"><summary>شركاء الحجز</summary><div class="partner-row"><span class="small">شركاء الحجز:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">أنشطة Klook</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">جولات Viator</a></div>
+</details>
+      </div>
+    </div>
+  </section>
+  <div class="wrap scene-bar">
+    <a class="scene-link" href="maldives.html"><svg class="pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span aria-live="polite">المالديف</span></a>
+    <div class="scene-buttons" hidden>
+      <button type="button" aria-label="الوجهة السابقة" data-shift="-1"><svg class="prev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+      <span class="scene-dots" aria-hidden="true"><i class="current"></i><i></i><i></i></span>
+      <button type="button" aria-label="الوجهة التالية" data-shift="1"><svg class="next" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</div>
 
-<!-- 4. DESTINATIONS — job: compare destinations as specifications. -->
 <section id="destinations" class="pinkband"><div class="wrap">
-<span class="kicker">أدلة السفر</span>
-<h2>اختر وجهتك القادمة</h2><a class="directory" href="destinations.html">استكشف كل الوجهات ←</a>
-<div class="grid g3"><article class="card dest"><div class="art"><img class="" src="assets/img/georgia.jpg" alt="تبليسي القديمة ونهر كورا وجسر السلام" width="900" height="1349" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CAUCASUS</span>جورجيا</div></div>
-<div class="body"><table class="spec">
+<div class="section-title"><h2>وجهات مختارة</h2><a class="directory" href="destinations.html">عرض الكل (٤٣)<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+<div class="grid g3"><article class="card dest"><a class="guide-photo" href="georgia.html" aria-label="دليل جورجيا"><div class="art"><img class="" src="assets/img/georgia.jpg" alt="تبليسي القديمة ونهر كورا وجسر السلام" width="900" height="1349" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CAUCASUS</span>جورجيا</div></div></a><button class="save-place" type="button" hidden data-place="georgia" aria-pressed="false" aria-label="حفظ دليل جورجيا"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>تفاصيل الرحلة</summary><table class="spec">
 <tr><th>الطيران من دبي</th><td dir="ltr">≈3.5h</td></tr>
 <tr><th>التأشيرة</th><td>سهلة غالبًا</td></tr>
 <tr><th>أفضل الشهور</th><td>مايو – أكتوبر</td></tr>
 <tr><th>ميزانية استرشادية لشخصين</th><td dir="ltr">AED 6,000 – 10,000</td></tr>
-</table><div class="go"><a href="georgia.html">دليل جورجيا</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="assets/img/azerbaijan.jpg" alt="أبراج اللهب في باكو عند الغروب" width="900" height="1200" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CASPIAN SEA</span>أذربيجان</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="georgia.html">دليل جورجيا</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="azerbaijan.html" aria-label="دليل أذربيجان"><div class="art"><img class="" src="assets/img/azerbaijan.jpg" alt="أبراج اللهب في باكو عند الغروب" width="900" height="1200" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CASPIAN SEA</span>أذربيجان</div></div></a><button class="save-place" type="button" hidden data-place="azerbaijan" aria-pressed="false" aria-label="حفظ دليل أذربيجان"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>تفاصيل الرحلة</summary><table class="spec">
 <tr><th>الطيران من دبي</th><td dir="ltr">≈3h</td></tr>
 <tr><th>التأشيرة</th><td>إلكترونية</td></tr>
 <tr><th>أفضل الشهور</th><td>أبريل – يونيو · سبتمبر – أكتوبر</td></tr>
 <tr><th>ميزانية استرشادية لشخصين</th><td dir="ltr">AED 3,500 – 6,000</td></tr>
-</table><div class="go"><a href="azerbaijan.html">دليل أذربيجان</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="assets/img/maldives.jpg" alt="زوجان على سطح فيلا فوق الماء في المالديف عند الغروب" width="800" height="800" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">INDIAN OCEAN</span>المالديف</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="azerbaijan.html">دليل أذربيجان</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="maldives.html" aria-label="دليل المالديف"><div class="art"><img class="" src="assets/img/maldives.jpg" alt="زوجان على سطح فيلا فوق الماء في المالديف عند الغروب" width="800" height="800" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">INDIAN OCEAN</span>المالديف</div></div></a><button class="save-place" type="button" hidden data-place="maldives" aria-pressed="false" aria-label="حفظ دليل المالديف"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>تفاصيل الرحلة</summary><table class="spec">
 <tr><th>الطيران من دبي</th><td dir="ltr">≈4h</td></tr>
 <tr><th>التأشيرة</th><td>عند الوصول غالبًا</td></tr>
 <tr><th>أفضل الشهور</th><td>نوفمبر – أبريل</td></tr>
 <tr><th>ميزانية استرشادية لشخصين</th><td dir="ltr">AED 12,000 – 25,000</td></tr>
-</table><div class="go"><a href="maldives.html">دليل المالديف</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="assets/img/bali.jpg" alt="مسافرة عند بوابة معبد في بالي عند الشروق" width="900" height="1200" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">INDONESIA</span>بالي</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="maldives.html">دليل المالديف</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="bali.html" aria-label="دليل بالي"><div class="art"><img class="" src="assets/img/bali.jpg" alt="مسافرة عند بوابة معبد في بالي عند الشروق" width="900" height="1200" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">INDONESIA</span>بالي</div></div></a><button class="save-place" type="button" hidden data-place="bali" aria-pressed="false" aria-label="حفظ دليل بالي"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>تفاصيل الرحلة</summary><table class="spec">
 <tr><th>الطيران من دبي</th><td dir="ltr">≈9h</td></tr>
 <tr><th>التأشيرة</th><td>إلكترونية / عند الوصول</td></tr>
 <tr><th>أفضل الشهور</th><td>أبريل – أكتوبر</td></tr>
 <tr><th>ميزانية استرشادية لشخصين</th><td dir="ltr">AED 7,000 – 12,000</td></tr>
-</table><div class="go"><a href="bali.html">دليل بالي</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="assets/img/egypt.jpg" alt="أهرامات الجيزة وقافلة جمال عند الغروب" width="640" height="427" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">NILE & RED SEA</span>مصر</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="bali.html">دليل بالي</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="egypt.html" aria-label="دليل مصر"><div class="art"><img class="" src="assets/img/egypt.jpg" alt="أهرامات الجيزة وقافلة جمال عند الغروب" width="640" height="427" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">NILE & RED SEA</span>مصر</div></div></a><button class="save-place" type="button" hidden data-place="egypt" aria-pressed="false" aria-label="حفظ دليل مصر"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>تفاصيل الرحلة</summary><table class="spec">
 <tr><th>الطيران من دبي</th><td dir="ltr">≈4h</td></tr>
 <tr><th>التأشيرة</th><td>حسب الجنسية</td></tr>
 <tr><th>أفضل الشهور</th><td>أكتوبر – أبريل</td></tr>
 <tr><th>ميزانية استرشادية لشخصين</th><td dir="ltr">AED 4,000 – 8,000</td></tr>
-</table><div class="go"><a href="egypt.html">دليل مصر</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="assets/img/dubai.jpg" alt="أفق دبي وبرج خليفة في الساعة الذهبية" width="770" height="480" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">UAE</span>دبي</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="egypt.html">دليل مصر</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="dubai.html" aria-label="دليل دبي"><div class="art"><img class="" src="assets/img/dubai.jpg" alt="أفق دبي وبرج خليفة في الساعة الذهبية" width="770" height="480" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">UAE</span>دبي</div></div></a><button class="save-place" type="button" hidden data-place="dubai" aria-pressed="false" aria-label="حفظ دليل دبي"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>تفاصيل الرحلة</summary><table class="spec">
 <tr><th>الطيران من دبي</th><td dir="ltr">0h</td></tr>
 <tr><th>التأشيرة</th><td>—</td></tr>
 <tr><th>أفضل الشهور</th><td>نوفمبر – مارس</td></tr>
 <tr><th>ميزانية استرشادية لشخصين</th><td dir="ltr">AED 1,500 – 4,000</td></tr>
-</table><div class="go"><a href="dubai.html">دليل دبي</a></div></div></article></div>
-<div class="cta-row"><a class="btn" href="destinations.html">كل الوجهات الـ43</a></div>
+</table><div class="go"><a href="dubai.html">دليل دبي</a></div></details></article></div>
 <p class="small" style="margin-top:16px">أوقات الطيران تقريبية لرحلات مباشرة أو الأقصر عادةً. التأشيرة والميزانية استرشادية وتتغير حسب الجنسية والموسم وتوقيت الحجز.</p>
 </div></section>
 

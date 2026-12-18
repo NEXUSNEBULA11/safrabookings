@@ -42,39 +42,70 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // --- v2: search tabs, currency converter, mailto forms ---
 document.addEventListener('DOMContentLoaded', function () {
- // Search tabs -> provider public search (no affiliate parameters yet).
- var tabs = document.querySelectorAll('.tab[data-tab]');
- var form = document.getElementById('search-form');
- var btn = document.getElementById('search-btn');
- var mode = 'flights';
- var labels = { flights: 'ابحث عن طيران', hotels: 'ابحث عن فنادق', activities: 'ابحث عن أنشطة' };
- var labelsEn = { flights: 'Search flights', hotels: 'Search hotels', activities: 'Search activities' };
- tabs.forEach(function (t) {
- t.addEventListener('click', function () {
- tabs.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
- t.classList.add('active');
- t.setAttribute('aria-pressed','true');
- mode = t.getAttribute('data-tab');
- form.dataset.mode = mode;
- var en = document.documentElement.lang === 'en';
- var hotel = mode === 'hotels';
- ['search-date','search-return'].forEach(function(id,i) {
-   var field = document.getElementById(id);
-   field.disabled = mode === 'activities';
-   field.closest('label').hidden = field.disabled;
-   field.closest('label').firstChild.nodeValue = (en ?
-     (hotel ? ['Check-in','Check-out'] : ['Depart','Return']) :
-     (hotel ? ['الوصول','المغادرة'] : ['الذهاب','العودة']))[i] + ' ';
- });
- if (btn) { btn.dataset.touched='1'; btn.textContent = document.documentElement.lang==='en' ? labelsEn[mode] : labels[mode]; }
- var from = document.getElementById('search-from');
- if (from) from.closest('label').style.display = mode === 'flights' ? '' : 'none';
- });
- });
+ // Home search. Keep all provider URLs in the submit handler below.
+ const form = document.getElementById('search-form');
  if (form) {
- var departure = document.getElementById('search-date');
- var back = document.getElementById('search-return');
- departure.addEventListener('input', function () { back.min = departure.value; });
+   let mode = 'flights';
+   const en = document.documentElement.lang === 'en';
+   const tabs = document.querySelectorAll('.tab[data-tab]');
+   const origin = form.querySelector('#search-from');
+   const destination = form.querySelector('#search-dest');
+   const swap = form.querySelector('button.swap');
+   const departure = form.querySelector('#search-date');
+   const back = form.querySelector('#search-return');
+   const modes = {
+     flights: ['Google Flights', 'Search flights', 'ابحث عن رحلة', 'To', 'إلى'],
+     hotels: ['Booking.com', 'Search hotels', 'ابحث عن فندق', 'Destination', 'الوجهة'],
+     activities: ['Klook', 'Explore activities', 'استكشف الأنشطة', 'Destination or activity', 'وجهة أو نشاط']
+   };
+
+   function setMode(next) {
+     mode = form.dataset.mode = next;
+     const [provider, action, actionAR, label, labelAR] = modes[mode];
+     const flights = mode === 'flights';
+     const hotels = mode === 'hotels';
+     tabs.forEach(tab => {
+       const selected = tab.dataset.tab === mode;
+       tab.classList.toggle('active', selected);
+       tab.setAttribute('aria-pressed', String(selected));
+     });
+     document.querySelector('.handoff bdi').textContent = provider;
+     form.querySelector('#search-btn span').textContent = en ? action : actionAR;
+     form.querySelector('.field-dest label span').textContent = en ? label : labelAR;
+     destination.placeholder = mode === 'activities'
+       ? (en ? 'City or experience' : 'مدينة أو تجربة')
+       : (en ? 'City or country' : 'مدينة أو دولة');
+     swap.hidden = origin.disabled = origin.parentElement.hidden = !flights;
+     const dates = en
+       ? (hotels ? ['Check-in','Check-out'] : ['Depart','Return'])
+       : (hotels ? ['الوصول','المغادرة'] : ['الذهاب','العودة']);
+     [departure,back].forEach((field,i) => {
+       field.disabled = field.parentElement.hidden = mode === 'activities';
+       field.parentElement.querySelector('label span').textContent = dates[i];
+     });
+   }
+   tabs.forEach(tab => tab.addEventListener('click', () => setMode(tab.dataset.tab)));
+   setMode(mode);
+   swap.addEventListener('click', () => {
+     [origin.value,destination.value] = [destination.value,origin.value];
+     if (!origin.value) origin.focus();
+   });
+   [origin,destination].forEach(field => {
+     field.pattern = '.*\\S.*';
+     field.addEventListener('blur', () => { field.value = field.value.trim(); });
+   });
+   function updateDates() {
+     back.min = departure.value;
+     [departure,back].forEach(field => {
+       field.parentElement.classList.toggle('has-value', !!field.value);
+     });
+   }
+   [departure,back].forEach(field => {
+     field.addEventListener('input', updateDates);
+     field.addEventListener('change', updateDates);
+   });
+   window.addEventListener('pageshow', updateDates);
+   updateDates();
  form.addEventListener('submit', function (e) {
  e.preventDefault();
  var dest = document.getElementById('search-dest').value.trim();
@@ -213,9 +244,9 @@ document.addEventListener('DOMContentLoaded', function () {
  ];
  var bar = document.createElement('nav');
  bar.className = 'mobile-tabbar';
- bar.setAttribute('aria-label', 'Mobile');
+ bar.setAttribute('aria-label', document.documentElement.lang === 'ar' ? 'التنقل السريع' : 'Quick navigation');
  bar.innerHTML = tabs.map(function (t) {
- var active = here === t[0] ? ' class="active"' : '';
+ var active = here === t[0] ? ' class="active" aria-current="page"' : '';
  return '<a href="' + t[0] + '"' + active + '>' + t[1] +
  '<span data-tab-ar="' + t[2] + '" data-tab-en="' + t[3] + '">' + t[2] + '</span></a>';
  }).join('');
@@ -265,8 +296,6 @@ var SAFRA_TITLES = {"azerbaijan.html": {"ar": "السفر إلى أذربيجا�
  document.querySelectorAll('[data-lang-opt]').forEach(function (el) {
  el.classList.toggle('active', el.getAttribute('data-lang-opt') === l);
  });
- var btn = document.getElementById('search-btn');
- if (btn && !btn.dataset.touched) btn.textContent = l === 'en' ? 'Search flights' : 'ابحث عن طيران';
  if (window.__safraLangHook) window.__safraLangHook(l);
  }
  window.__safraApplyLang = apply;
@@ -369,6 +398,7 @@ document.addEventListener('DOMContentLoaded',function(){
     input.setAttribute('aria-controls',box.id);
     input.setAttribute('aria-autocomplete','list');
     input.addEventListener('blur',close);
+    input.addEventListener('focus',function(){active=-1;});
     box.addEventListener('mousedown',function(e){e.preventDefault();});
     input.setAttribute('autocomplete','off');input.setAttribute('aria-expanded','false');
     var items=[],active=-1;
@@ -381,6 +411,7 @@ document.addEventListener('DOMContentLoaded',function(){
       else input.removeAttribute('aria-activedescendant');
       box.innerHTML=items.map(function(d,i){return '<button type="button" role="option" tabindex="-1" id="'+box.id+i+'" aria-selected="'+(active===i)+'" data-i="'+i+'" class="'+(i===active?'active':'')+'">'+(lang==='en'?d.en:d.ar)+' <small>'+(lang==='en'?d.ar:d.en)+'</small></button>';}).join('');
       box.hidden=false;input.setAttribute('aria-expanded','true');
+      if (active >= 0) box.children[active].scrollIntoView({block:'nearest',behavior:'instant'});
       box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){pick(items[Number(b.getAttribute('data-i'))]);});});
     }
     function pick(d){input.value=lang==='en'?d.en:d.ar;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();close();}
@@ -621,8 +652,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const burger = document.querySelector('.burger');
   const language = nav.querySelector('.lang-toggle');
   const logo = document.querySelector('header .logo');
+  if (!logo || !language || !burger) return;
   const icon = path => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
-  logo.innerHTML = icon('M1 16h22M4 19h16M8 22h8M5 13a7 7 0 0 1 14 0M12 1v2M3 5l2 2M21 5l-2 2M1 11h1M22 11h1') + (en ? 'SAFRA' : 'سَفرة');
+  logo.innerHTML = '<svg viewBox="0 0 44 44" fill="none" aria-hidden="true" class="sunrise"><path d="M7 25a15 15 0 1 1 30 0Z" fill="#ffac55"/><path d="M3 29Q11 25 22 29T41 29M9 35Q15 33 22 35T35 35" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M10 25 33 15 21 25Z" fill="currentColor"/></svg>' + (en ? 'SAFRA' : 'سَفرة');
   language.innerHTML = icon('M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18q8-9 0-18') + (en ? 'العربية' : 'EN');
   language.href += location.search + location.hash;
   language.lang = en ? 'ar' : 'en';
@@ -637,7 +669,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const link = nav.querySelector('a[href$="'+page+'.html"]');
     if (link) more.lastChild.append(link);
   });
-  nav.append(more,nav.querySelector('[href="tailor.html"]'));
+  const tailor = nav.querySelector('[href="tailor.html"]') || document.createElement('a');
+  tailor.href = 'tailor.html';
+  if (location.pathname.endsWith('/tailor.html')) tailor.setAttribute('aria-current', 'page');
+  tailor.innerHTML = icon('M10 3C9 10 8 11 2 12c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9Zm9-1v6m-3-3h6') + (en ? 'Plan my trip' : 'صمّم رحلتي');
+  nav.append(more,tailor);
+  const compact = window.matchMedia('(max-width:1020px)');
+  function alignMenu() {
+    closeMenu(false);
+    if (compact.matches) burger.before(language);
+    else nav.after(language);
+  }
+  alignMenu();
+  compact.addEventListener('change', alignMenu);
+  if (document.body.classList.contains('home')) {
+    const updateHeader = () => document.querySelector('header.site').classList.toggle('solid', window.scrollY > 36);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, {passive:true});
+  }
   function closeMenu(restore) {
     if (more.open && restore) more.firstChild.focus();
     else if (restore && nav.classList.contains('open')) burger.focus();
@@ -660,4 +709,89 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.tab[data-tab]').forEach(tab => {
     tab.insertAdjacentHTML('afterbegin',icon(paths[tab.dataset.tab]));
   });
+});
+
+// User-controlled scenery. The first image is the only one requested at load.
+document.addEventListener('DOMContentLoaded', () => {
+  const scene = document.querySelector('.scene');
+  if (!scene) return;
+  const en = document.documentElement.lang === 'en';
+  const places = [
+    ['maldives','lagoon.webp','Maldives','المالديف'],
+    ['dubai','dubai.jpg','Dubai','دبي'],
+    ['egypt','egypt.jpg','Egypt','مصر']
+  ];
+  const partners = document.querySelector('.partners');
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && partners.open) {
+      partners.open = false;
+      partners.querySelector('summary').focus();
+    }
+  });
+  ['click','focusin'].forEach(type => document.addEventListener(type, event => {
+    if (partners.open && !partners.contains(event.target)) partners.open = false;
+  }));
+  const controls = document.querySelector('.scene-buttons');
+  const link = document.querySelector('.scene-link');
+  const base = new URL(en ? '../assets/img/' : 'assets/img/',document.baseURI);
+  let visible = 0;
+  let cursor = 0;
+  let lastRequest = 0;
+  controls.hidden = false;
+  controls.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', async () => {
+      const ticket = ++lastRequest;
+      cursor = (cursor + Number(button.dataset.shift) + places.length) % places.length;
+      const [slug,file,title,titleAR] = places[cursor];
+      const photo = new Image();
+      photo.alt = '';
+      photo.src = new URL(file,base);
+      try {
+        await photo.decode();
+      } catch {
+        if (ticket === lastRequest) cursor = visible;
+        return;
+      }
+      if (ticket !== lastRequest) return;
+      visible = cursor;
+      scene.dataset.place = slug;
+      scene.replaceChildren(photo);
+      link.href = slug + '.html';
+      link.querySelector('span').textContent = en ? title : titleAR;
+      controls.querySelectorAll('i').forEach((dot,i) => dot.classList.toggle('current', i === visible));
+    });
+  });
+
+  // Use the directory's existing favourites. Never show a saved state on failure.
+  const storageKey = 'safra-favs';
+  const buttons = document.querySelectorAll('.save-place');
+  function updateSaved() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (!Array.isArray(saved)) throw new TypeError();
+      buttons.forEach(button => {
+        button.hidden = false;
+        button.setAttribute('aria-pressed',String(saved.includes(button.dataset.place)));
+      });
+      return saved;
+    } catch {
+      buttons.forEach(button => { button.hidden = true; });
+      return null;
+    }
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const saved = updateSaved();
+    if (!saved) return;
+    const slug = button.dataset.place;
+    const next = saved.includes(slug) ? saved.filter(item => item !== slug) : saved.concat(slug);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      updateSaved();
+    } catch {
+      button.hidden = true;
+    }
+  }));
+  updateSaved();
+  window.addEventListener('pageshow', updateSaved);
+  window.addEventListener('storage', updateSaved);
 });
