@@ -104,3 +104,30 @@ Premium conversion redesign: animated hero scene (CSS/SVG sun, mountains, floati
   springy press states, mobile bottom tab bar (Home/Destinations/
   Packages/Deals/Contact) with SVG icons + safe-area insets,
   prefers-reduced-motion respected, RTL+LTR polished.
+
+## v6 — first-principles redesign + photography + smart layer
+- Black/white, one signal color (SAFRA raspberry), spec-sheet destinations, full-viewport photo hero.
+- Every homepage section has one job: hero=promise+search, proof=numbers, search=product,
+  destinations=compare specs, how-it-works=model, packages=shortcut, visa=failure prevention,
+  FAQ=objections, contact=human channel. Deleted: hero scene/chips, emoji, currency converter
+  (partner checkout's job), newsletter block, urgency band, why-us fluff.
+- Full EN parity: 35 AR pages = 35 EN pages (incl. tailor), hreflang pairs, sitemap 68 URLs.
+- First-visit language detection (homepage only, stored choice wins), AR|EN switch in header.
+- Ready-made packages catalogue: 8 packages, indicative per-person AED ranges (public market).
+- Seasonality: 43 destinations with peak/shoulder months, month/season filter, best-right-now,
+  deals 43x12 matrix, homepage where-this-month, guide month chips. Climate guidance only.
+- Tailor-my-trip wizard (tailor.html / en/tailor.html): A-to-Z plan + mailto to Team SAFRA.
+- Smart layer: autocomplete, combinable filters, favourites, compare up to 3, recently viewed,
+  3-question quiz, remembered language/currency. localStorage only.
+
+### Photo credits (local copies in assets/img/, no hotlinking)
+- hero.jpg — traveller above clouds at sunrise. Source: https://lespiral.cat
+- georgia.jpg — Tbilisi, photo by Kent Tupas via Unsplash. Source: https://lifney.com/top-10-hidden-gems-to-visit-in-europe/
+- azerbaijan.jpg — Flame Towers, photo by Lloyd Alozie via Unsplash. Source: https://fact-magazine.com/easy-eid-getaways/
+- maldives.jpg — overwater villa couple at sunset. Source: https://dmcquote.com/packages/eid-holiday-packages
+- bali.jpg — temple gate couple, Pexels (Oleg Prachuk). Source: https://globaltravelark.com/bali-bliss-5d-4n-tropical-escape-from-%e2%82%b952000/
+- egypt.jpg — Giza pyramids sunset, via Unsplash. Source: https://Travel.earth/top-12-most-mesmerising-sunsets-you-must-not-miss/amp/
+- dubai.jpg — Dubai skyline, photo by Riyas Mohammed via Unsplash. Source: https://www.akbartravels.com/in/blogs/best-time-to-book-kochi-to-dubai-flights/
+- airport.jpg — airport window traveller, photo by Yousef Alfuhigi via Unsplash. Source: https://www.zr.ru/content/news/944929-podorozhalo-ne-vse-v-kakie-str/
+- planning.jpg — couple planning trip, via Unsplash. Source: https://www.trafalgar.com/real-word/ai-in-travel/
+- reunion.jpg — family airport reunion. Source: https://velaairways.com
