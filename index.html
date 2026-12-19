@@ -31,6 +31,7 @@
 {"@type":"Organization","name":"سَفرة SAFRA","url":"https://safrabookings.com/","email":"hello@safrabookings.com","logo":"https://safrabookings.com/favicon.svg"}]}
 </script>
 <meta name="google-site-verification" content="TvDHK8fosWKZ65NRBhZzvBzj-WNjIr3yUGpQjz0Kzac" />
+<link rel="stylesheet" href="assets/today/cue.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="k1">تخطي إلى المحتوى</a>
@@ -57,29 +58,75 @@
 </nav>
 </div></header>
 <main id="main">
-<!-- 1. HERO — job: state the promise, start the search. Nothing else. -->
-<div class="hero"><img class="hero-photo" src="assets/img/hero.jpg" alt="زوجان يضحكان وهما يركضان في مياه فيروزية على شاطئ استوائي" width="1200" height="627" decoding="async"><div class="wrap">
-<span class="eyebrow">SAFRA — Travel, engineered</span>
-<h1>احجز رحلتك<br>بأرقام واضحة.</h1>
-<p class="lead">أدلة سفر بالعربية والإنجليزية إلى 276 وجهة. تأشيرة، موسم، ميزانية — ثم حجز مباشر عند الشريك بسعره الرسمي. بلا أسعار وهمية. بلا مفاجآت.</p>
-<div class="cta-row"><a class="btn big" href="#search">ابحث الآن</a><a class="btn ghost big" href="destinations.html">كل الوجهات</a></div>
-<div class="card searchbox hero-search" id="search">
-<div class="tabs" role="tablist">
-<button class="tab active" data-tab="flights" role="tab">طيران</button>
-<button class="tab" data-tab="hotels" role="tab">فنادق</button>
-<button class="tab" data-tab="activities" role="tab">أنشطة</button><a class="tab tab-link" href="packages.html">باقات</a>
+<div class="journey">
+  <div class="sky"><img fetchpriority="high" src="assets/img/emerald.webp" alt="" width="2172" height="724"></div>
+  <div class="wrap welcome">
+    <h1>إلى أين نسافر؟</h1>
+    <p>ابحث عن رحلات الطيران والفنادق والأنشطة.</p>
+  </div>
+  <section id="search" class="wrap" aria-label="البحث عن رحلة">
+    <div class="trip-panel">
+      <div class="trip-options">
+        <div class="tabs" role="group" aria-label="نوع البحث">
+<button class="tab active" data-tab="flights" aria-pressed="true">طيران</button>
+<button class="tab" data-tab="hotels" aria-pressed="false">فنادق</button>
+<button class="tab" data-tab="activities" aria-pressed="false">أنشطة</button>
+<a class="tab" href="packages.html"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M8 11v6m8-6v6"/></svg>باقات</a></div>
+        <span class="handoff" role="status"><svg class="external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg><span>تفتح النتائج على <bdi>Aviasales</bdi></span></span>
+      </div>
+      <form id="search-form" data-mode="flights">
+        <div class="preferences">
+          <div class="journey-type" role="group" aria-label="نوع الرحلة">
+            <label><input type="radio" name="trip" value="round">ذهاب وعودة</label>
+            <label><input type="radio" name="trip" value="one" checked>ذهاب فقط</label>
+            <label><input type="radio" name="trip" value="multi" >عدة مدن</label>
+          </div>
+          <details class="passengers">
+            <summary><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2c0-7 16-7 16 0v2"/></svg><span>مسافر واحد</span></summary>
+            <div class="people-panel">
+              <div data-count-for="adults"><span>بالغون</span><button type="button" data-step="-1" aria-label="تقليل عدد بالغون">−</button><output>0</output><button type="button" data-step="1" aria-label="زيادة عدد بالغون">+</button></div>
+              <div data-count-for="children"><span>أطفال</span><button type="button" data-step="-1" aria-label="تقليل عدد أطفال">−</button><output>0</output><button type="button" data-step="1" aria-label="زيادة عدد أطفال">+</button></div>
+              <div data-count-for="infants"><span>رضّع</span><button type="button" data-step="-1" aria-label="تقليل عدد رضّع">−</button><output>0</output><button type="button" data-step="1" aria-label="زيادة عدد رضّع">+</button></div>
+              <button class="btn" type="button" data-done>تم</button>
+            </div>
+          </details>
+          <label class="cabin"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0ZM4 10l2 8h10m-8-7 2 4h7l3 5"/></svg><select id="cabin" aria-label="درجة السفر"><option value="Economy">السياحية</option><option value="Premium economy">السياحية الممتازة</option><option value="Business">الأعمال</option><option value="First">الأولى</option></select></label>
+        </div>
+        <p class="klook-note" hidden>أكّد الوجهة والتواريخ وعدد المسافرين على Klook.</p>
+        <div class="route-fields">
+          <div class="trip-field field-from"><label for="search-from"><svg class="from" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 1 1 14 0 7 7 0 1 1-14 0M2 12h3m14 0h3M12 2v3m0 14v3m-2-10a2 2 0 1 1 4 0 2 2 0 1 1-4 0"/></svg><span>من</span></label><input id="search-from" data-ac-attached="1" dir="auto" value="دبي" placeholder="مدينة أو مطار" required></div>
+        <button type="button" class="swap" hidden aria-label="تبديل المدينتين"><svg class="swap" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-5-5m6 13H4l5 5"/></svg></button>
+        <div class="trip-field field-dest"><label for="search-dest"><svg class="pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span>إلى</span></label><input id="search-dest" data-ac-attached="1" dir="auto" placeholder="مدينة أو دولة" required></div>
+        <div class="trip-field field-date"><label for="search-date"><svg class="date" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3M7 3v4m10-4v4M3 10h18M8 15h2"/></svg><span>الذهاب</span></label><input type="date" id="search-date"><span aria-hidden="true">اختر التاريخ</span></div>
+        <div class="trip-field field-return"><label for="search-return"><svg class="date" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3M7 3v4m10-4v4M3 10h18M8 15h2"/></svg><span>العودة</span></label><input type="date" id="search-return"><span aria-hidden="true">اختر التاريخ</span></div>
+        <button class="btn" type="submit" id="search-btn"><svg class="lens" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><span>ابحث عن رحلة</span></button>
+        </div>
+        <fieldset id="legs" hidden disabled>
+          <legend>رحلات إضافية</legend>
+          <div id="extra-legs"></div>
+          <button type="button" class="add-flight">＋ أضف رحلة</button>
+          <p>ابحث عن جميع الرحلات معًا على Aviasales. راجع شروط التذاكر قبل الحجز.</p>
+        </fieldset>
+        <div id="leg-links" hidden tabindex="-1" aria-live="polite"></div>
+      </form>
+      <div class="booking-note">
+        <p>تحقّق من السعر النهائي لدى المزوّد. قد نحصل على <a href="affiliate-disclosure.html">عمولة على الحجوزات</a>.</p>
+        <details class="partners"><summary>شركاء الحجز</summary><div class="partner-row"><span class="small">شركاء الحجز:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">أنشطة Klook</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">جولات Viator</a></div>
+</details>
+      </div>
+    </div>
+  </section>
 </div>
-<form id="search-form">
-<label>الوجهة <input type="text" id="search-dest" placeholder="Tbilisi, Maldives, Bali" required></label>
-<label>من <input type="text" id="search-from" value="Dubai"></label>
-<label>الذهاب <input type="date" id="search-date"></label>
-<label>العودة <input type="date" id="search-return"></label>
-<button class="btn" type="submit" id="search-btn">ابحث عن طيران</button>
-</form>
-<p class="small">السعر النهائي والتوفر عند المزوّد وقت الحجز. روابط الأنشطة عبر Klook روابط تسويقية؛ روابط فنادق وجولات إضافية قيد التفعيل.</p>
-<div class="partner-row"><span class="small">شركاء الحجز:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">فنادق Agoda</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">أنشطة Klook</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">جولات Viator</a></div></div>
-<p class="hero-note">الحجز والدفع عند الشريك مباشرة · عمولتنا منه، لا منك · دعم بالإيميل: hello@safrabookings.com</p>
-</div></div><div class="ancillary"><div class="wrap anc-row"><a href="extras.html#esim"><b>eSIM وبيانات</b><span>ابقَ متصلًا من الهبوط</span></a><a href="extras.html#transfers"><b>نقل المطار</b><span>سائق بانتظارك بسعر ثابت</span></a><a href="extras.html#cars"><b>تأجير سيارات</b><span>قارن الأسعار في وجهتك</span></a><a href="extras.html#tours"><b>جولات وتذاكر</b><span>بدون طوابير وبطاقات مدن</span></a></div></div>
+
+<aside class="wrap today-cue">
+  <a href="today.html">
+    <img width="96" height="72" src="assets/today/tbilisi.webp" alt="" loading="lazy">
+    <span><b>سفرة اليوم</b>عطلة في تبليسي · شاهد الفيلم في ١٩ ثانية</span>
+    <span aria-hidden="true">←</span>
+  </a>
+</aside>
+
+<div class="ancillary"><div class="wrap anc-row"><a href="extras.html#esim"><b>eSIM وبيانات</b><span>ابقَ متصلًا من الهبوط</span></a><a href="extras.html#transfers"><b>نقل المطار</b><span>سائق بانتظارك بسعر ثابت</span></a><a href="extras.html#cars"><b>تأجير سيارات</b><span>قارن الأسعار في وجهتك</span></a><a href="extras.html#tours"><b>جولات وتذاكر</b><span>بدون طوابير وبطاقات مدن</span></a></div></div>
 
 <!-- 2. PROOF — job: earn trust with verifiable numbers only. -->
 <div class="wrap trust-strip"><div class="trust-card">
