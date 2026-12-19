@@ -31,7 +31,7 @@
 {"@type":"Organization","name":"سَفرة SAFRA","url":"https://safrabookings.com/","email":"hello@safrabookings.com","logo":"https://safrabookings.com/favicon.svg"}]}
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main" data-i18n="k1">Skip to content</a>
 <header class="site"><div class="wrap nav">
 <a class="logo" href="index.html" aria-label="safra home"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="safra-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18b26b"/><stop offset="1" stop-color="#07856f"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#safra-g)"/><path d="M13 34c9 0 3-8 10-10 6-1.7 9-3 9-9" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><circle cx="13" cy="34" r="3.4" fill="#fff"/><path d="M32 7c4.4 0 7 2.8 7 6.2 0 4.6-7 10.8-7 10.8S25 17.8 25 13.2C25 9.8 27.6 7 32 7z" fill="#fff"/><circle cx="32" cy="13.2" r="2.7" fill="#0a9a63"/><path d="M15 18l9-5-3 5 4 1-7 4-1-4-4 2 2-3z" fill="#d9f7e7"/></svg><span class="logo-word">safra<small>سَفرة · BOOKINGS</small></span></a>
@@ -56,88 +56,124 @@
 </nav>
 </div></header>
 <main id="main">
-<!-- 1. HERO — job: state the promise, start the search. -->
-<div class="hero"><img class="hero-photo" src="../assets/img/hero.jpg" alt="A traveller standing above the clouds at sunrise on a mountain summit" width="1024" height="683" decoding="async"><div class="wrap">
-<span class="eyebrow">SAFRA — Travel, engineered</span>
-<h1>Book the trip.<br>Know the numbers.</h1>
-<p class="lead">Travel guides in English and Arabic to 276 destinations. Visa, season, budget — then book direct with the partner at their official price. No fake prices. No surprises.</p>
-<div class="cta-row"><a class="btn big" href="#search">Search now</a><a class="btn ghost big" href="destinations.html">All destinations</a></div>
-<div class="card searchbox hero-search" id="search">
-<div class="tabs" role="tablist">
-<button class="tab active" data-tab="flights" role="tab">Flights</button>
-<button class="tab" data-tab="hotels" role="tab">Hotels</button>
-<button class="tab" data-tab="activities" role="tab">Activities</button><a class="tab tab-link" href="packages.html">Packages</a>
+<div class="journey">
+  <div class="sky"><img fetchpriority="high" src="../assets/img/emerald.webp" alt="" width="2172" height="724"></div>
+  <div class="wrap welcome">
+    <h1>Where to next?</h1>
+    <p>Find flights, hotels and things to do.</p>
+  </div>
+  <section id="search" class="wrap" aria-label="Travel search">
+    <div class="trip-panel">
+      <div class="trip-options">
+        <div class="tabs" role="group" aria-label="Search type">
+<button class="tab active" data-tab="flights" aria-pressed="true">Flights</button>
+<button class="tab" data-tab="hotels" aria-pressed="false">Hotels</button>
+<button class="tab" data-tab="activities" aria-pressed="false">Activities</button>
+<a class="tab" href="packages.html"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M8 11v6m8-6v6"/></svg>Packages</a></div>
+        <span class="handoff" role="status"><svg class="external" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg><span>Opens in <bdi>Aviasales</bdi></span></span>
+      </div>
+      <form id="search-form" data-mode="flights">
+        <div class="preferences">
+          <div class="journey-type" role="group" aria-label="Trip type">
+            <label><input type="radio" name="trip" value="round">Round trip</label>
+            <label><input type="radio" name="trip" value="one" checked>One-way</label>
+            <label><input type="radio" name="trip" value="multi" >Multi-city</label>
+          </div>
+          <details class="passengers">
+            <summary><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2c0-7 16-7 16 0v2"/></svg><span>1 traveller</span></summary>
+            <div class="people-panel">
+              <div data-count-for="adults"><span>Adults</span><button type="button" data-step="-1" aria-label="Decrease Adults">−</button><output>0</output><button type="button" data-step="1" aria-label="Increase Adults">+</button></div>
+              <div data-count-for="children"><span>Children</span><button type="button" data-step="-1" aria-label="Decrease Children">−</button><output>0</output><button type="button" data-step="1" aria-label="Increase Children">+</button></div>
+              <div data-count-for="infants"><span>Infants</span><button type="button" data-step="-1" aria-label="Decrease Infants">−</button><output>0</output><button type="button" data-step="1" aria-label="Increase Infants">+</button></div>
+              <button class="btn" type="button" data-done>Done</button>
+            </div>
+          </details>
+          <label class="cabin"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6a2 2 0 1 1 4 0 2 2 0 1 1-4 0ZM4 10l2 8h10m-8-7 2 4h7l3 5"/></svg><select id="cabin" aria-label="Cabin class"><option value="Economy">Economy</option><option value="Premium economy">Premium economy</option><option value="Business">Business</option><option value="First">First</option></select></label>
+        </div>
+        <p class="klook-note" hidden>Confirm your destination, dates and guests on Klook.</p>
+        <div class="route-fields">
+          <div class="trip-field field-from"><label for="search-from"><svg class="from" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 1 1 14 0 7 7 0 1 1-14 0M2 12h3m14 0h3M12 2v3m0 14v3m-2-10a2 2 0 1 1 4 0 2 2 0 1 1-4 0"/></svg><span>From</span></label><input id="search-from" data-ac-attached="1" dir="auto" value="Dubai" placeholder="City or airport" required></div>
+        <button type="button" class="swap" hidden aria-label="Swap cities"><svg class="swap" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-5-5m6 13H4l5 5"/></svg></button>
+        <div class="trip-field field-dest"><label for="search-dest"><svg class="pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span>To</span></label><input id="search-dest" data-ac-attached="1" dir="auto" placeholder="City or country" required></div>
+        <div class="trip-field field-date"><label for="search-date"><svg class="date" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3M7 3v4m10-4v4M3 10h18M8 15h2"/></svg><span>Depart</span></label><input type="date" id="search-date"><span aria-hidden="true">Add date</span></div>
+        <div class="trip-field field-return"><label for="search-return"><svg class="date" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3M7 3v4m10-4v4M3 10h18M8 15h2"/></svg><span>Return</span></label><input type="date" id="search-return"><span aria-hidden="true">Add date</span></div>
+        <button class="btn" type="submit" id="search-btn"><svg class="lens" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5"/></svg><span>Search flights</span></button>
+        </div>
+        <fieldset id="legs" hidden disabled>
+          <legend>Additional flights</legend>
+          <div id="extra-legs"></div>
+          <button type="button" class="add-flight">＋ Add flight</button>
+          <p>Search all legs together on Aviasales. Check the ticket conditions before booking.</p>
+        </fieldset>
+        <div id="leg-links" hidden tabindex="-1" aria-live="polite"></div>
+      </form>
+      <div class="booking-note">
+        <p>Confirm the final fare with the provider. We may earn a <a href="affiliate-disclosure.html">commission on bookings</a>.</p>
+        <details class="partners"><summary>Booking partners</summary><div class="partner-row"><span class="small">Booking partners:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">Agoda hotels</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">Klook activities</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">Viator tours</a></div>
+</details>
+      </div>
+    </div>
+  </section>
 </div>
-<form id="search-form">
-<label>Destination <input type="text" id="search-dest" placeholder="Tbilisi, Maldives, Bali" required></label>
-<label>From <input type="text" id="search-from" value="Dubai"></label>
-<label>Depart <input type="date" id="search-date"></label>
-<label>Return <input type="date" id="search-return"></label>
-<button class="btn" type="submit" id="search-btn">Search flights</button>
-</form>
-<p class="small">Final price and availability are shown by the provider at booking. Activity links via Klook are affiliate links; more hotel and tour links are being activated.</p>
-<div class="partner-row"><span class="small">Booking partners:</span><a class="btn light" href="#" data-affiliate="agoda" rel="sponsored noopener">Agoda hotels</a><a class="btn light" href="https://klook.tpo.lu/uxYAWJmm" data-affiliate="klook" target="_blank" rel="sponsored noopener">Klook activities</a><a class="btn light" href="#" data-affiliate="viator" rel="sponsored noopener">Viator tours</a></div></div>
-<p class="hero-note">Booking and payment happen with the partner · Our commission comes from them, not you · Email support: hello@safrabookings.com</p>
-</div></div><div class="ancillary"><div class="wrap anc-row"><a href="extras.html#esim"><b>eSIM & data</b><span>Connected from landing</span></a><a href="extras.html#transfers"><b>Airport transfers</b><span>Driver waiting, fixed price</span></a><a href="extras.html#cars"><b>Car rental</b><span>Compare at your destination</span></a><a href="extras.html#tours"><b>Tours & tickets</b><span>Skip lines, city passes</span></a></div></div>
 
-<!-- 2. PROOF — verifiable numbers only. -->
-<div class="wrap trust-strip"><div class="trust-card">
-<div class="trust-item"><b><span class="count" data-count="276">276</span></b><span>destinations worldwide</span></div>
-<div class="trust-item"><b>2</b><span>languages: English and Arabic</span></div>
-<div class="trust-item"><b>0</b><span>fake prices or invented reviews</span></div>
-<div class="trust-item"><b>100%</b><span>partner's official price at booking</span></div>
-</div></div>
+<section class="wrap flight-board" data-feed="../assets/data/prices.json" aria-labelledby="board-heading">
+  <div class="section-title">
+    <h2 id="board-heading">Flights from the UAE</h2>
+    <a class="directory" href="airlines.html">All flights<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="board-options" hidden>
+    <div class="airport-list" role="group" aria-label="Departure airport"></div>
+    <label><input type="checkbox" id="nonstop">Nonstop only</label>
+  </div>
+  <p class="board-stamp"></p>
+  <div class="routes" aria-live="polite"><a href="airlines.html">Check one-way fares</a></div>
+</section>
 
-
-
-<!-- 4. DESTINATIONS as specifications. -->
+<div class="ancillary"><div class="wrap anc-row"><a href="extras.html#esim"><b>eSIM & data</b><span>Connected from landing</span></a><a href="extras.html#transfers"><b>Airport transfers</b><span>Driver waiting, fixed price</span></a><a href="extras.html#cars"><b>Car rental</b><span>Compare at your destination</span></a><a href="extras.html#tours"><b>Tours & tickets</b><span>Skip lines, city passes</span></a></div></div>
 <section id="destinations" class="pinkband"><div class="wrap">
-<span class="kicker">02 — Destinations</span>
-<h2>Destinations, as specifications.</h2>
-<p class="sub">Flight time from Dubai, visa, best months, indicative budget for two. Decisions start with data.</p>
-<div class="grid g3"><article class="card dest"><div class="art"><img class="" src="../assets/img/georgia.jpg" alt="Tbilisi old town, the Kura river and the Bridge of Peace" width="900" height="1349" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CAUCASUS</span>Georgia</div></div>
-<div class="body"><table class="spec">
+<div class="section-title"><h2>Featured destinations</h2><a class="directory" href="destinations.html">All 276 destinations<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+<div class="grid g3"><article class="card dest"><a class="guide-photo" href="georgia.html" aria-label="Georgia guide"><div class="art"><img class="" src="../assets/img/georgia.jpg" alt="Tbilisi old town, the Kura river and the Bridge of Peace" width="900" height="1349" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CAUCASUS</span>Georgia</div></div></a><button class="save-place" type="button" hidden data-place="georgia" aria-pressed="false" aria-label="Save Georgia guide"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>Trip details</summary><table class="spec">
 <tr><th>Flight from Dubai</th><td>≈3.5h</td></tr>
 <tr><th>Visa</th><td>Usually easy</td></tr>
 <tr><th>Best months</th><td>May – Oct</td></tr>
 <tr><th>Indicative budget, two people</th><td>AED 6,000 – 10,000</td></tr>
-</table><div class="go"><a href="georgia.html">Georgia guide</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="../assets/img/azerbaijan.jpg" alt="The Flame Towers of Baku at sunset" width="900" height="1200" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CASPIAN SEA</span>Azerbaijan</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="georgia.html">Georgia guide</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="azerbaijan.html" aria-label="Azerbaijan guide"><div class="art"><img class="" src="../assets/img/azerbaijan.jpg" alt="The Flame Towers of Baku at sunset" width="900" height="1200" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">CASPIAN SEA</span>Azerbaijan</div></div></a><button class="save-place" type="button" hidden data-place="azerbaijan" aria-pressed="false" aria-label="Save Azerbaijan guide"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>Trip details</summary><table class="spec">
 <tr><th>Flight from Dubai</th><td>≈3h</td></tr>
 <tr><th>Visa</th><td>eVisa</td></tr>
 <tr><th>Best months</th><td>Apr – Jun · Sep – Oct</td></tr>
 <tr><th>Indicative budget, two people</th><td>AED 3,500 – 6,000</td></tr>
-</table><div class="go"><a href="azerbaijan.html">Azerbaijan guide</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="../assets/img/maldives.jpg" alt="A couple on the deck of an overwater villa in the Maldives at sunset" width="800" height="800" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">INDIAN OCEAN</span>Maldives</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="azerbaijan.html">Azerbaijan guide</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="maldives.html" aria-label="Maldives guide"><div class="art"><img class="" src="../assets/img/maldives.jpg" alt="A couple on the deck of an overwater villa in the Maldives at sunset" width="800" height="800" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">INDIAN OCEAN</span>Maldives</div></div></a><button class="save-place" type="button" hidden data-place="maldives" aria-pressed="false" aria-label="Save Maldives guide"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>Trip details</summary><table class="spec">
 <tr><th>Flight from Dubai</th><td>≈4h</td></tr>
 <tr><th>Visa</th><td>On arrival, usually</td></tr>
 <tr><th>Best months</th><td>Nov – Apr</td></tr>
 <tr><th>Indicative budget, two people</th><td>AED 12,000 – 25,000</td></tr>
-</table><div class="go"><a href="maldives.html">Maldives guide</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="../assets/img/bali.jpg" alt="A traveller at a Bali temple gate at sunrise" width="900" height="1200" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">INDONESIA</span>Bali</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="maldives.html">Maldives guide</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="bali.html" aria-label="Bali guide"><div class="art"><img class="" src="../assets/img/bali.jpg" alt="A traveller at a Bali temple gate at sunrise" width="900" height="1200" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">INDONESIA</span>Bali</div></div></a><button class="save-place" type="button" hidden data-place="bali" aria-pressed="false" aria-label="Save Bali guide"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>Trip details</summary><table class="spec">
 <tr><th>Flight from Dubai</th><td>≈9h</td></tr>
 <tr><th>Visa</th><td>eVisa / on arrival</td></tr>
 <tr><th>Best months</th><td>Apr – Oct</td></tr>
 <tr><th>Indicative budget, two people</th><td>AED 7,000 – 12,000</td></tr>
-</table><div class="go"><a href="bali.html">Bali guide</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="../assets/img/egypt.jpg" alt="The Giza pyramids and a camel caravan at sunset" width="640" height="427" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">NILE & RED SEA</span>Egypt</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="bali.html">Bali guide</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="egypt.html" aria-label="Egypt guide"><div class="art"><img class="" src="../assets/img/egypt.jpg" alt="The Giza pyramids and a camel caravan at sunset" width="640" height="427" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">NILE & RED SEA</span>Egypt</div></div></a><button class="save-place" type="button" hidden data-place="egypt" aria-pressed="false" aria-label="Save Egypt guide"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>Trip details</summary><table class="spec">
 <tr><th>Flight from Dubai</th><td>≈4h</td></tr>
 <tr><th>Visa</th><td>Depends on nationality</td></tr>
 <tr><th>Best months</th><td>Oct – Apr</td></tr>
 <tr><th>Indicative budget, two people</th><td>AED 4,000 – 8,000</td></tr>
-</table><div class="go"><a href="egypt.html">Egypt guide</a></div></div></article>
-<article class="card dest"><div class="art"><img class="" src="../assets/img/dubai.jpg" alt="Dubai skyline and Burj Khalifa at golden hour" width="770" height="480" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">UAE</span>Dubai</div></div>
-<div class="body"><table class="spec">
+</table><div class="go"><a href="egypt.html">Egypt guide</a></div></details></article>
+<article class="card dest"><a class="guide-photo" href="dubai.html" aria-label="Dubai guide"><div class="art"><img class="" src="../assets/img/dubai.jpg" alt="Dubai skyline and Burj Khalifa at golden hour" width="770" height="480" loading="lazy" decoding="async"><div class="art-label"><span class="art-sub">UAE</span>Dubai</div></div></a><button class="save-place" type="button" hidden data-place="dubai" aria-pressed="false" aria-label="Save Dubai guide"><svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 14.8 2 8.8A5.6 5.6 0 0 1 12 5.4 5.6 5.6 0 0 1 22 8.8C22 14.8 12 21 12 21Z"/></svg></button>
+<details class="facts"><summary>Trip details</summary><table class="spec">
 <tr><th>Flight from Dubai</th><td>0h</td></tr>
 <tr><th>Visa</th><td>—</td></tr>
 <tr><th>Best months</th><td>Nov – Mar</td></tr>
 <tr><th>Indicative budget, two people</th><td>AED 1,500 – 4,000</td></tr>
-</table><div class="go"><a href="dubai.html">Dubai guide</a></div></div></article></div>
-<div class="cta-row"><a class="btn" href="destinations.html">All 276 destinations</a></div>
+</table><div class="go"><a href="dubai.html">Dubai guide</a></div></details></article></div>
 <p class="small" style="margin-top:16px">Flight times are approximate for direct or typically shortest routes. Visa and budget figures are indicative and vary by nationality, season and booking timing.</p>
 </div></section>
 
@@ -148,8 +184,8 @@
 </div></section>
 <!-- 5. HOW IT WORKS — explain the model before the click. -->
 <section><div class="wrap">
-<span class="kicker">03 — How it works</span>
-<h2>Three steps. Declared model.</h2>
+<span class="kicker">Booking with SAFRA</span>
+<h2>How booking works</h2>
 <div class="grid g3 steps">
 <div class="card step"><h3>Read the specs</h3><p>Every destination: visa, season, where to stay, budget. What is worth your time and what is not.</p></div>
 <div class="card step"><h3>Book with the partner</h3><p>Our links take you to established booking platforms. Booking, payment and cancellation under their terms, at their official price.</p></div>
@@ -158,9 +194,9 @@
 
 <!-- 6. PACKAGES — the shortcut. -->
 <section class="darkband"><div class="wrap">
-<span class="kicker">04 — Packages</span>
-<h2>Ready packages. Declared budgets.</h2>
-<p class="sub">Complete trip ideas with indicative budgets for two — not final booking prices.</p>
+<span class="kicker">Packages</span>
+<h2>Trips by budget</h2>
+<p class="sub">Indicative budgets per person. Confirm the final price with the booking partner.</p>
 <div class="grid g3">
 <article class="card pkg"><span class="tag">Georgia · 7 nights</span><h3>Georgia Winter</h3><p>Tbilisi, Kazbegi and Batumi — snow, mountains and sea in one trip.</p><p class="price">AED 2,800 – 4,500</p><p class="small">Per person, approximately · Indicative</p><ul><li>Economy flights from Dubai</li><li>Family hotel in Tbilisi</li><li>Organised day trips</li></ul><div class="go"><a href="packages.html">All eight packages</a></div></article>
 <article class="card pkg"><span class="tag">Azerbaijan · 5 nights</span><h3>Azerbaijan</h3><p>Baku and Gabala: elegant city, mountain nature.</p><p class="price">AED 2,200 – 3,800</p><p class="small">Per person, approximately · Indicative</p><ul><li>Flights from Dubai or Sharjah</li><li>Mid-range hotel in Baku</li><li>City tour + mountain day</li></ul><div class="go"><a href="packages.html">All eight packages</a></div></article>
@@ -168,11 +204,11 @@
 </div></div></section>
 
 <section class="darkband" id="tailor-cta"><div class="wrap"><span class="kicker">Tailor</span>
-<h2>No ready package fits? Tailor your trip.</h2><p class="sub">Destinations, dates, budget, style — a complete A-to-Z plan in a minute, sent to Team SAFRA in one tap.</p>
+<h2>Plan a trip your way</h2><p class="sub">Destinations, dates, budget, style — a complete A-to-Z plan in a minute, sent to Team SAFRA in one tap.</p>
 <a class="btn big" href="tailor.html">Start tailoring my trip</a></div></section>
 <!-- 7. VISA — remove the #1 failure mode. -->
 <section><div class="wrap">
-<span class="kicker">05 — Visa</span>
+<span class="kicker">Visa guide</span>
 <h2>Visa first. Always.</h2>
 <p class="sub">The most expensive travel mistake: a non-refundable booking before the visa. Entry rules depend on your nationality and change often — our guide gives the picture, the official source decides.</p>
 <img class="section-photo" src="../assets/img/airport.jpg" alt="A traveller waiting calmly at an airport window as a plane takes off" width="900" height="562" loading="lazy" decoding="async"><div class="cta-row"><a class="btn" href="visa-guide.html">Visa guide</a><a class="btn ghost" href="destinations.html">Visa by destination</a></div>
@@ -180,7 +216,7 @@
 
 <!-- 8. FAQ — objections, answered with facts. -->
 <section class="pinkband"><div class="wrap">
-<span class="kicker">06 — FAQ</span>
+<span class="kicker">FAQ</span>
 <h2>Direct questions. Direct answers.</h2>
 <details><summary>Is SAFRA a travel agency?</summary><p>No. SAFRA is a content and affiliate site. Booking and payment happen with the partner, under their terms.</p></details>
 <details><summary>Are the prices here final?</summary><p>No. Every figure here is indicative for planning. The final price is what the partner shows at booking.</p></details>
@@ -194,8 +230,8 @@
 <a class="btn big" href="signup.html">Sign up free</a></div></section>
 <!-- 9. CONTACT — one human channel. -->
 <section><div class="wrap"><div class="cta-band"><img class="section-photo" src="../assets/img/reunion.jpg" alt="A family embracing joyfully on arrival at the airport" width="900" height="600" loading="lazy" decoding="async">
-<span class="kicker">07 — Team SAFRA</span>
-<h2>Trip in mind? Send the specs.</h2>
+<span class="kicker">Team SAFRA</span>
+<h2>Tell us about your trip</h2>
 <p>Destination, dates, travellers, budget. We reply with practical ideas and comparison links — in English or Arabic, no obligation.</p>
 <div class="cta-row"><a class="btn big" href="mailto:hello@safrabookings.com?subject=Trip%20enquiry%20—%20SAFRA">hello@safrabookings.com</a><a class="btn ghost big" href="contact.html">Contact page</a></div>
 </div></div></section>
