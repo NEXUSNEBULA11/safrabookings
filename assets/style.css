@@ -1324,3 +1324,10 @@ main .note a{margin-inline-start:.22em}
  main:has(#dest-search,#pkg-search,[data-i18n=k82]) .page-hero p:last-child{font-size:15px}
  main .dir-filter,main .smart-filters:has(#pkg-search){padding:13px}
 }
+
+/* Keep the Travel Extras cards and commission disclosures readable. */
+.grid .card.extra-card{padding:clamp(18px,2vw,26px)}
+.extra-card .honest-pill{color:var(--deep)}
+@media(min-width:1021px) and (max-width:1200px){
+  nav.main:has(a[href="extras.html"])>a,nav.main:has(a[href="extras.html"]) .more summary{padding-inline:7px}
+}

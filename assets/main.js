@@ -985,7 +985,7 @@ document.addEventListener('DOMContentLoaded', () => {
   tailor.href = 'tailor.html';
   if (location.pathname.endsWith('/tailor.html')) tailor.setAttribute('aria-current', 'page');
   tailor.innerHTML = icon('M10 3C9 10 8 11 2 12c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9Zm9-1v6m-3-3h6') + (en ? 'Plan my trip' : 'صمّم رحلتي');
-  ['airlines','hotels','activities','packages','destinations'].forEach(page => {
+  ['airlines','hotels','activities','extras','packages','destinations'].forEach(page => {
     const link = nav.querySelector('a[href="'+page+'.html"]');
     if (link) nav.append(link);
   });
