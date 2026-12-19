@@ -1,0 +1,7 @@
+.today-cue{margin-block:1.5rem}
+.today-cue a{display:flex;align-items:center;gap:clamp(.75rem,2vw,1.35rem);text-decoration:none;padding:.65rem 1.2rem .65rem .65rem;padding-inline:.65rem 1.2rem;background:#fff6e4;border:1px solid #e6d9be;border-radius:20px;color:#052d36;font-size:1rem;line-height:1.45}
+.today-cue img{width:clamp(64px,18vw,96px);aspect-ratio:4/3;height:auto;border-radius:12px}
+.today-cue b{display:block;color:#00604f;font-size:1.1rem}
+.today-cue span[aria-hidden]{margin-inline-start:auto;font:1.6rem/1 Arial,sans-serif}
+.today-cue a:hover{background:#ffedc8}
+.today-cue a:focus-visible{outline:3px solid #00604f;outline-offset:4px}
