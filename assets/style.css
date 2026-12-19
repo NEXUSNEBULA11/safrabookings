@@ -595,3 +595,166 @@ nav.main .nav-link[aria-current="page"]::after{content:"";position:absolute;inse
 /* trust numbers uniform */
 .trust-item b,.trust-item b .count{color:var(--signal-d)!important;font-size:clamp(30px,3.4vw,40px);font-weight:900;line-height:1.1}
 @media(max-width:760px){.trust-item b,.trust-item b .count{font-size:32px}}
+
+/* ===== SAFRA v9 — all-tabs enhancement layer (every page type) =====
+   Fixes sitewide: card padding/fit, stat/price uniformity, headings,
+   buttons, tables, grids, images, footer, tab-bar overlap, RTL/LTR,
+   tap targets, contrast. Overrides earlier layers by order+specificity. */
+:root{--faint:#66707d;--grey:#4c5563}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto}
+.wrap{width:100%}
+::selection{background:var(--signal);color:#fff}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px;border-radius:6px}
+
+/* headings + rhythm, all pages */
+h1,h2,h3{text-wrap:balance}
+h2{margin-bottom:12px}
+h3{margin-bottom:6px}
+.sub{margin-bottom:30px;line-height:1.65}
+.lead{line-height:1.6}
+.kicker,.eyebrow{margin-bottom:14px}
+section{padding:clamp(48px,8vw,96px) 0}
+section.tight{padding-top:clamp(28px,5vw,48px)}
+.page-hero{padding:clamp(40px,7vw,72px) 0}
+.page-hero h1{font-size:clamp(32px,5.6vw,60px);line-height:1.12}
+[dir="rtl"] .page-hero h1{line-height:1.25}
+.page-hero p{font-size:clamp(16px,2vw,18px);line-height:1.65}
+.breadcrumb{margin-bottom:20px;font-size:13.5px}
+.breadcrumb a{display:inline-block;padding:6px 2px;min-height:32px}
+.prose p,.prose li{line-height:1.75}
+.prose h2{margin:40px 0 12px}
+.prose h3{margin:28px 0 8px}
+.article-meta{color:var(--grey)}
+
+/* cards: padding never stripped, equal height, content fits */
+.grid{gap:20px;align-items:stretch}
+.card,.grid .card,[dir="rtl"] .card{padding:24px;min-width:0;height:100%}
+.card{display:flex;flex-direction:column}
+.card .go,.card .dir-actions{margin-top:auto;padding-top:16px}
+.card p{line-height:1.65}
+.dest{padding:0}
+.dest .body,[dir="rtl"] .dest .body{padding:20px 22px 24px}
+.dir-card,[dir="rtl"] .dir-card{padding:22px}
+.dir-card p{line-height:1.6}
+.extra-card .honest-pill{align-self:flex-start;line-height:1.5}
+.video-card{padding:0}
+.video-card .body{padding:18px 20px 22px}
+.fare-card,.hotel-card,.act-card{height:auto;min-width:0}
+.listing-main,.listing-rail,.fare-price{min-width:0}
+.note,.en-summary,.widget-placeholder{border-radius:14px;padding:18px 20px;line-height:1.65}
+details{padding:6px 20px}
+summary{min-height:52px;align-items:center;padding:10px 0}
+details p{padding-bottom:16px;line-height:1.7}
+
+/* numbers / prices uniform green everywhere */
+.trust-item b,.trust-item b .count,.pkg .price,.fare-price b,.rail-price,
+.rail-price-text,.fare-bar-row b,.conv-result,.price{color:var(--signal-d)}
+.trust-item{padding:26px 22px;min-width:0}
+.trust-item:first-child{padding-inline-start:22px}
+.trust-item b{font-size:clamp(30px,3.4vw,40px)}
+.trust-item span{display:block;line-height:1.5;margin-top:4px}
+.spine-end b{color:var(--ink)}
+.listing-rates b{color:var(--signal-d)}
+
+/* buttons + tap targets */
+.btn{min-height:50px;text-align:center;line-height:1.35;white-space:normal}
+.btn.light{min-height:46px}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding-block:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
+a.chip{color:var(--grey)}
+.month-chip{display:inline-flex;align-items:center;min-height:44px}
+.tab,.booking-tab{min-height:48px}
+.filter-option{min-height:48px}
+footer li a{display:inline-flex;align-items:center;min-height:40px;padding-block:4px}
+.anc-row a{min-height:64px;justify-content:center}
+.card-tools{gap:10px;flex-wrap:wrap}
+.fav-btn{color:#b9c4cf}
+
+/* tables: scroll, fit, readable */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);padding:6px 18px;margin:22px 0}
+.table-scroll table{min-width:560px}
+.season-matrix{min-width:640px}
+.spec th,.spec td{padding:10px 6px;line-height:1.5}
+.spec th{color:var(--grey)}
+th,td{line-height:1.55}
+
+/* forms: tailor, signup, contact, search, filters */
+.tailor fieldset{border-radius:16px;padding:22px;background:#fff;box-shadow:var(--shadow-sm);border:0;margin-bottom:18px;min-width:0}
+.tailor legend{font-size:17px;padding:0 8px}
+.check-item{min-height:48px}
+.form-grid,.enquiry{gap:16px}
+.enquiry{max-width:680px}
+input,select,textarea{min-height:52px}
+textarea{min-height:120px;line-height:1.6}
+label{line-height:1.45}
+.smart-filters{padding:18px;gap:12px}
+.summary-box{line-height:1.75;padding:24px;overflow-wrap:anywhere}
+.converter{border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);border:0;padding:24px}
+.searchbox{min-width:0}
+.tabs,.booking-tabs{scrollbar-width:none}
+.tabs::-webkit-scrollbar,.booking-tabs::-webkit-scrollbar{display:none}
+.filters{top:84px}
+.mobile-filterbar{top:72px;border-radius:14px}
+.ac-list button{min-height:48px;align-items:center}
+
+/* images */
+.section-photo{border-radius:20px}
+.art img,.listing-photo img{width:100%;height:100%;object-fit:cover}
+.split .section-photo{min-height:280px}
+.cta-band{padding:clamp(32px,6vw,64px)}
+.cta-band h2{color:#fff}
+
+/* footer + bottom tab bar */
+footer.site{padding:60px 0 44px;line-height:1.65}
+.foot-grid{gap:36px}
+.disclosure{line-height:1.7;color:#c3ccd4}
+.mobile-tabbar a{color:#aeb9c2}
+.mobile-tabbar a.active{color:#fff}
+
+@media(max-width:1080px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  footer.site{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+  .g3,.g2{grid-template-columns:1fr}
+  .grid{gap:16px}
+  .card,.grid .card,[dir="rtl"] .card{padding:22px 20px}
+  .dest{padding:0}
+  .dir-card,[dir="rtl"] .dir-card{padding:20px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .anc-row{grid-template-columns:1fr 1fr}
+  .split{gap:24px}
+  .fare-card,.hotel-card,.act-card{padding:18px}
+  .hotel-card,.act-card{padding:12px}
+  .listing-main{padding:16px}
+  .route-spine{max-width:100%}
+  .spine-line{min-width:56px}
+  .hero .cta-row .btn{flex:1 1 160px}
+}
+@media(max-width:760px){
+  .trust-strip{padding-inline:16px}
+  .trust-card{grid-template-columns:1fr 1fr}
+  .trust-item{padding:20px 18px}
+  .trust-item:first-child{padding-inline-start:18px}
+  .trust-item b,.trust-item b .count{font-size:32px}
+  .trust-item span{font-size:13.5px}
+  section{padding:44px 0}
+  section.tight{padding-top:26px}
+  .sub{margin-bottom:24px}
+  .tailor fieldset{padding:18px 16px}
+  .smart-filters{padding:16px}
+  .table-scroll{padding:4px 14px}
+  .cta-row .btn{flex:1 1 auto}
+  .partner-row .btn{flex:1 1 auto}
+  .dir-actions .btn{flex:1 1 auto}
+}
+@media(max-width:520px){
+  .foot-grid{grid-template-columns:1fr}
+  .anc-row{grid-template-columns:1fr}
+  .anc-row a{border-inline-start:0;border-top:1px solid var(--line);padding:14px 4px}
+  .fare-bar-row{grid-template-columns:104px 1fr 84px}
+  .check-grid{gap:8px}
+  .check-item{flex:1 1 auto;justify-content:center}
+  .month-chip{flex:1 1 30%;justify-content:center}
+}
