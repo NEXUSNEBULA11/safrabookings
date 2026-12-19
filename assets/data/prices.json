@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "currency": "AED",
   "source": "Travelpayouts Data API cached one-way fares",
   "note": "Cached \"from\" prices, not live guaranteed fares. Final price at booking partner.",
@@ -52,11 +52,11 @@
       "airline": "VF",
       "airline_name": "AJet",
       "airline_name_ar": "AJet",
-      "price_aed": 463,
-      "date": "2027-03-05",
+      "price_aed": 459,
+      "date": "2027-04-08",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/DXB0503SAW1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+      "link": "https://www.aviasales.com/search/DXB0804SAW1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "SHJ",
@@ -239,24 +239,6 @@
       "link": "https://www.aviasales.com/search/AUH1501CAI1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
-      "origin": "SHJ",
-      "destination": "CAI",
-      "origin_airport": "SHJ",
-      "destination_airport": "CAI",
-      "origin_city_en": "Sharjah",
-      "origin_city_ar": "الشارقة",
-      "city_en": "Cairo",
-      "city_ar": "القاهرة",
-      "airline": "NP",
-      "airline_name": "NP",
-      "airline_name_ar": "NP",
-      "price_aed": 546,
-      "date": "2027-01-30",
-      "direct": true,
-      "transfers": 0,
-      "link": "https://www.aviasales.com/search/SHJ3001CAI1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
-    },
-    {
       "origin": "AUH",
       "destination": "CAI",
       "origin_airport": "AUH",
@@ -309,6 +291,24 @@
       "direct": true,
       "transfers": 0,
       "link": "https://www.aviasales.com/search/AUH0202SPX1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+    },
+    {
+      "origin": "DXB",
+      "destination": "CAI",
+      "origin_airport": "SHJ",
+      "destination_airport": "CAI",
+      "origin_city_en": "Sharjah",
+      "origin_city_ar": "الشارقة",
+      "city_en": "Cairo",
+      "city_ar": "القاهرة",
+      "airline": "NP",
+      "airline_name": "NP",
+      "airline_name_ar": "NP",
+      "price_aed": 580,
+      "date": "2027-01-21",
+      "direct": true,
+      "transfers": 0,
+      "link": "https://www.aviasales.com/search/SHJ2101CAI1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -419,6 +419,24 @@
       "link": "https://www.aviasales.com/search/SHJ1903CAI1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
+      "origin": "DXB",
+      "destination": "TBS",
+      "origin_airport": "DXB",
+      "destination_airport": "TBS",
+      "origin_city_en": "Dubai",
+      "origin_city_ar": "دبي",
+      "city_en": "Tbilisi",
+      "city_ar": "تبليسي",
+      "airline": "VF",
+      "airline_name": "AJet",
+      "airline_name_ar": "AJet",
+      "price_aed": 680,
+      "date": "2027-01-08",
+      "direct": false,
+      "transfers": 1,
+      "link": "https://www.aviasales.com/search/DXB0801TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+    },
+    {
       "origin": "SHJ",
       "destination": "GYD",
       "origin_airport": "SHJ",
@@ -456,24 +474,6 @@
     },
     {
       "origin": "DXB",
-      "destination": "TBS",
-      "origin_airport": "DXB",
-      "destination_airport": "TBS",
-      "origin_city_en": "Dubai",
-      "origin_city_ar": "دبي",
-      "city_en": "Tbilisi",
-      "city_ar": "تبليسي",
-      "airline": "VF",
-      "airline_name": "AJet",
-      "airline_name_ar": "AJet",
-      "price_aed": 696,
-      "date": "2027-02-24",
-      "direct": false,
-      "transfers": 1,
-      "link": "https://www.aviasales.com/search/DXB2402TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
-    },
-    {
-      "origin": "DXB",
       "destination": "CAI",
       "origin_airport": "DXB",
       "destination_airport": "SPX",
@@ -484,11 +484,11 @@
       "airline": "FZ",
       "airline_name": "flydubai",
       "airline_name_ar": "فلاي دبي",
-      "price_aed": 700,
-      "date": "2026-12-24",
+      "price_aed": 699,
+      "date": "2026-12-22",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/DXB2412SPX1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+      "link": "https://www.aviasales.com/search/DXB2212SPX1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -520,29 +520,11 @@
       "airline": "G9",
       "airline_name": "Air Arabia",
       "airline_name_ar": "العربية للطيران",
-      "price_aed": 718,
-      "date": "2027-02-09",
+      "price_aed": 723,
+      "date": "2027-02-15",
       "direct": false,
       "transfers": 2,
-      "link": "https://www.aviasales.com/search/SHJ0902TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
-    },
-    {
-      "origin": "SHJ",
-      "destination": "TBS",
-      "origin_airport": "SHJ",
-      "destination_airport": "TBS",
-      "origin_city_en": "Sharjah",
-      "origin_city_ar": "الشارقة",
-      "city_en": "Tbilisi",
-      "city_ar": "تبليسي",
-      "airline": "PC",
-      "airline_name": "Pegasus",
-      "airline_name_ar": "بيغاسوس",
-      "price_aed": 730,
-      "date": "2026-12-26",
-      "direct": false,
-      "transfers": 1,
-      "link": "https://www.aviasales.com/search/SHJ2612TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+      "link": "https://www.aviasales.com/search/SHJ1502TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "SHJ",
@@ -643,6 +625,24 @@
       "origin_city_ar": "دبي",
       "city_en": "Tbilisi",
       "city_ar": "تبليسي",
+      "airline": "FS",
+      "airline_name": "FS",
+      "airline_name_ar": "FS",
+      "price_aed": 757,
+      "date": "2027-02-09",
+      "direct": false,
+      "transfers": 1,
+      "link": "https://www.aviasales.com/search/DXB0902TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+    },
+    {
+      "origin": "DXB",
+      "destination": "TBS",
+      "origin_airport": "DXB",
+      "destination_airport": "TBS",
+      "origin_city_en": "Dubai",
+      "origin_city_ar": "دبي",
+      "city_en": "Tbilisi",
+      "city_ar": "تبليسي",
       "airline": "KU",
       "airline_name": "Kuwait Airways",
       "airline_name_ar": "الخطوط الكويتية",
@@ -664,11 +664,11 @@
       "airline": "PC",
       "airline_name": "Pegasus",
       "airline_name_ar": "بيغاسوس",
-      "price_aed": 770,
-      "date": "2027-01-16",
+      "price_aed": 764,
+      "date": "2027-01-20",
       "direct": false,
-      "transfers": 2,
-      "link": "https://www.aviasales.com/search/SHJ1601GYD1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+      "transfers": 1,
+      "link": "https://www.aviasales.com/search/SHJ2001GYD1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -687,6 +687,24 @@
       "direct": false,
       "transfers": 1,
       "link": "https://www.aviasales.com/search/DXB2301TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+    },
+    {
+      "origin": "DXB",
+      "destination": "TBS",
+      "origin_airport": "SHJ",
+      "destination_airport": "TBS",
+      "origin_city_en": "Sharjah",
+      "origin_city_ar": "الشارقة",
+      "city_en": "Tbilisi",
+      "city_ar": "تبليسي",
+      "airline": "PC",
+      "airline_name": "Pegasus",
+      "airline_name_ar": "بيغاسوس",
+      "price_aed": 775,
+      "date": "2027-01-20",
+      "direct": false,
+      "transfers": 2,
+      "link": "https://www.aviasales.com/search/SHJ2001TBS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -871,6 +889,24 @@
     {
       "origin": "DXB",
       "destination": "MLE",
+      "origin_airport": "DXB",
+      "destination_airport": "MLE",
+      "origin_city_en": "Dubai",
+      "origin_city_ar": "دبي",
+      "city_en": "Malé",
+      "city_ar": "ماليه",
+      "airline": "KU",
+      "airline_name": "Kuwait Airways",
+      "airline_name_ar": "الخطوط الكويتية",
+      "price_aed": 959,
+      "date": "2027-09-28",
+      "direct": false,
+      "transfers": 2,
+      "link": "https://www.aviasales.com/search/DXB2809MLE1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+    },
+    {
+      "origin": "DXB",
+      "destination": "MLE",
       "origin_airport": "SHJ",
       "destination_airport": "MLE",
       "origin_city_en": "Sharjah",
@@ -903,24 +939,6 @@
       "direct": false,
       "transfers": 2,
       "link": "https://www.aviasales.com/search/SHJ2701DPS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
-    },
-    {
-      "origin": "DXB",
-      "destination": "MLE",
-      "origin_airport": "DXB",
-      "destination_airport": "MLE",
-      "origin_city_en": "Dubai",
-      "origin_city_ar": "دبي",
-      "city_en": "Malé",
-      "city_ar": "ماليه",
-      "airline": "KU",
-      "airline_name": "Kuwait Airways",
-      "airline_name_ar": "الخطوط الكويتية",
-      "price_aed": 973,
-      "date": "2027-09-18",
-      "direct": false,
-      "transfers": 2,
-      "link": "https://www.aviasales.com/search/DXB1809MLE1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "SHJ",
@@ -1024,11 +1042,11 @@
       "airline": "IX",
       "airline_name": "IX",
       "airline_name_ar": "IX",
-      "price_aed": 1112,
-      "date": "2027-02-25",
+      "price_aed": 1128,
+      "date": "2027-02-18",
       "direct": false,
       "transfers": 2,
-      "link": "https://www.aviasales.com/search/DXB2502DPS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+      "link": "https://www.aviasales.com/search/DXB1802DPS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -1042,7 +1060,7 @@
       "airline": "OD",
       "airline_name": "OD",
       "airline_name_ar": "OD",
-      "price_aed": 1147,
+      "price_aed": 1144,
       "date": "2027-04-06",
       "direct": false,
       "transfers": 1,
@@ -1075,14 +1093,14 @@
       "origin_city_ar": "دبي",
       "city_en": "Bali (Denpasar)",
       "city_ar": "بالي (دنباسار)",
-      "airline": "6E",
-      "airline_name": "6E",
-      "airline_name_ar": "6E",
-      "price_aed": 1239,
-      "date": "2027-03-10",
+      "airline": "5J",
+      "airline_name": "5J",
+      "airline_name_ar": "5J",
+      "price_aed": 1249,
+      "date": "2027-02-28",
       "direct": false,
       "transfers": 1,
-      "link": "https://www.aviasales.com/search/DXB1003DPS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+      "link": "https://www.aviasales.com/search/DXB2802DPS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "DXB",
@@ -1093,14 +1111,14 @@
       "origin_city_ar": "دبي",
       "city_en": "Bali (Denpasar)",
       "city_ar": "بالي (دنباسار)",
-      "airline": "5J",
-      "airline_name": "5J",
-      "airline_name_ar": "5J",
-      "price_aed": 1249,
-      "date": "2027-02-28",
+      "airline": "6E",
+      "airline_name": "6E",
+      "airline_name_ar": "6E",
+      "price_aed": 1272,
+      "date": "2027-03-01",
       "direct": false,
-      "transfers": 1,
-      "link": "https://www.aviasales.com/search/DXB2802DPS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+      "transfers": 2,
+      "link": "https://www.aviasales.com/search/DXB0103DPS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     },
     {
       "origin": "AUH",
@@ -1168,11 +1186,11 @@
       "airline": "EK",
       "airline_name": "Emirates",
       "airline_name_ar": "طيران الإمارات",
-      "price_aed": 2362,
-      "date": "2026-12-23",
+      "price_aed": 2384,
+      "date": "2026-12-24",
       "direct": true,
       "transfers": 0,
-      "link": "https://www.aviasales.com/search/DXB2312DPS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
+      "link": "https://www.aviasales.com/search/DXB2412DPS1?marker=743296.Zze62fdd80fa6043d88efd8c6-743296"
     }
   ]
 }
