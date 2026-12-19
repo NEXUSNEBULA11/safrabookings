@@ -577,3 +577,17 @@ nav.main .nav-link[aria-current="page"]::after{content:"";position:absolute;inse
   .lt-sep{margin:0 3px}
   .nav-actions .nav-cta{padding:10px 13px;font-size:13.5px}
 }
+
+/* trust card fit fix */
+.trust-strip{padding-inline:20px}
+.trust-card{width:100%;box-sizing:border-box}
+.trust-item{padding:28px 22px;min-width:0}
+.trust-item:first-child{padding-inline-start:22px}
+@media(max-width:760px){
+ .trust-strip{padding-inline:16px}
+ .trust-card{grid-template-columns:1fr 1fr}
+ .trust-item{padding:22px 18px}
+ .trust-item:first-child{padding-inline-start:18px}
+ .trust-item b{font-size:30px}
+ .trust-item span{font-size:13.5px;line-height:1.45;display:block}
+}
