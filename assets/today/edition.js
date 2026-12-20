@@ -64,12 +64,16 @@
       const matches = [['DXB','TBS','2027-01-15'],['TBS','DXB','2027-01-17']].filter(([from,to,date]) =>
         valid.some(f => f.origin_airport === from && f.destination_airport === to && f.direct && f.transfers === 0 && f.date === date)
       ).length;
-      status.textContent = t(
-        stamp + ' · Nonstop fares found for ' + matches + ' of 2 legs on these dates.',
-        stamp + ' · ' + [
-          'لم نجد سعرًا لرحلة مباشرة في أيّ من الاتجاهين لهذين التاريخين.',
-          'وجدنا سعرًا لرحلة مباشرة في اتجاه واحد فقط.',
-          'وجدنا سعرًا منفصلًا لكل اتجاه على رحلة مباشرة.'
+      status.textContent = stamp + ' · ' + t(
+        [
+          'No exact-date fares in this cache. This does not mean flights are unavailable. Check both legs in trip search.',
+          'This cache shows a nonstop fare for one leg only. Check both legs in trip search.',
+          'This cache shows a separate nonstop fare for each leg. It does not confirm a bookable round trip.'
+        ][matches],
+        [
+          'لا تتضمن البيانات المخزّنة أسعارًا لهذين التاريخين تحديدًا. هذا لا يعني عدم توفر رحلات. تحقّق من الذهاب والعودة في البحث عن الرحلات.',
+          'تتضمن البيانات المخزّنة سعرًا لرحلة مباشرة في اتجاه واحد فقط. تحقّق من الذهاب والعودة في البحث عن الرحلات.',
+          'تتضمن البيانات المخزّنة سعرًا منفصلًا لرحلة مباشرة في كل اتجاه. هذا لا يؤكد إمكانية حجز رحلة ذهاب وعودة.'
         ][matches]
       );
     }).catch(() => { /* Keep the static fallback. */ });
