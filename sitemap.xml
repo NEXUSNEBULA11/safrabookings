@@ -390,4 +390,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/extras.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/extras.html"/>
   </url>
+  <url><loc>https://safrabookings.com/agents.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/agents.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/agents.html"/>
+  </url>
+  <url><loc>https://safrabookings.com/en/agents.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/agents.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/agents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/agents.html"/>
+  </url>
 </urlset>

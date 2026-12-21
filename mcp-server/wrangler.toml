@@ -1,0 +1,4 @@
+name = "safra-mcp"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+# After deploy, add custom domain agents.safrabookings.com in Cloudflare (free plan).

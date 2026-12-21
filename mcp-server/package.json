@@ -1,0 +1,3 @@
+{"name":"safra-mcp","version":"1.0.0","type":"module","private":true,
+ "description":"SAFRA MCP server by Team SAFRA — search-only travel tools",
+ "scripts":{"test":"node test/smoke.mjs","dev":"node test/serve.mjs"}}
