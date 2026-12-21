@@ -7,8 +7,8 @@
     var isHome = path === '/' || /\/index\.html$/.test(path);
     var inEn = path.indexOf('/en/') !== -1;
     var nav = (navigator.language || '').toLowerCase();
-    if (isHome && !inEn && nav.indexOf('en') === 0) { location.replace('en/index.html'); return; }
-    if (isHome && inEn && nav.indexOf('ar') === 0) { location.replace('../index.html'); return; }
+    if (isHome && !inEn && nav.indexOf('en') === 0) { location.replace('en/'); return; }
+    if (isHome && inEn && nav.indexOf('ar') === 0) { location.replace('../'); return; }
   } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.lang-toggle').forEach(function (a) {
@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', function () {
  mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7 8 6 8-6"/></svg>'
  };
  var tabs = [
- ['index.html', ico.home, 'الرئيسية', 'Home'],
+ ['./', ico.home, 'الرئيسية', 'Home'],
  ['destinations.html', ico.pin, 'الوجهات', 'Places'],
  ['packages.html', ico.bag, 'الباقات', 'Packages'],
  ['deals.html', ico.tag, 'العروض', 'Deals'],
@@ -252,7 +252,7 @@ document.addEventListener('DOMContentLoaded', function () {
  bar.className = 'mobile-tabbar';
  bar.setAttribute('aria-label', 'Mobile');
  bar.innerHTML = tabs.map(function (t) {
- var active = here === t[0] ? ' class="active"' : '';
+ var active = (t[0] === './' ? here === 'index.html' : here === t[0]) ? ' class="active"' : '';
  return '<a href="' + t[0] + '"' + active + '>' + t[1] +
  '<span data-tab-ar="' + t[2] + '" data-tab-en="' + t[3] + '">' + t[2] + '</span></a>';
  }).join('');

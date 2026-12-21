@@ -160,15 +160,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/greece.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/greece.html"/>
   </url>
-  <url><loc>https://safrabookings.com/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/index.html"/>
+  <url><loc>https://safrabookings.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/"/>
   </url>
-  <url><loc>https://safrabookings.com/en/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/index.html"/>
+  <url><loc>https://safrabookings.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/"/>
   </url>
   <url><loc>https://safrabookings.com/italy.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/italy.html"/>
@@ -389,25 +389,5 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/extras.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/extras.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/extras.html"/>
-  </url>
-  <url><loc>https://safrabookings.com/today.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/today.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/today.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/today.html"/>
-  </url>
-  <url><loc>https://safrabookings.com/tbilisi-weekend.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/tbilisi-weekend.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/tbilisi-weekend.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/tbilisi-weekend.html"/>
-  </url>
-  <url><loc>https://safrabookings.com/en/today.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/today.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/today.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/today.html"/>
-  </url>
-  <url><loc>https://safrabookings.com/en/tbilisi-weekend.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://safrabookings.com/tbilisi-weekend.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://safrabookings.com/en/tbilisi-weekend.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://safrabookings.com/tbilisi-weekend.html"/>
   </url>
 </urlset>
