@@ -54,10 +54,21 @@ async function data(name){
 }
 const norm = s => String(s||"").toLowerCase().trim();
 const match = (q,...fields)=> !q || fields.some(f=>norm(f).includes(norm(q)));
-const guideUrl = (slug,lang)=> `${SITE}/${lang==="ar"?"":"en/"}${slug}.html`;
+// Catalog slugs are search keys. Only these guides exist in both languages.
+const GUIDE_SLUGS = new Set([
+  "dubai", "saudi", "qatar", "oman", "turkey", "egypt", "georgia", "azerbaijan",
+  "thailand", "malaysia", "singapore", "bali", "spain", "italy", "greece", "uk",
+  "morocco", "maldives"
+]);
+function guideSlug(destination, core){
+  if (GUIDE_SLUGS.has(destination.slug)) return destination.slug;
+  const country = destination.country_en && core.find(x => norm(x.en) === norm(destination.country_en));
+  return country && GUIDE_SLUGS.has(country.slug) ? country.slug : "destinations";
+}
 
 async function destinations(a={}){
   const d = await data("destinations");
+  const root = `${SITE}/${a.language==="ar"?"":"en/"}`;
   const all = [...(d.core||[]), ...(d.cities||[])];
   let out = all.filter(x=>match(a.query,x.en,x.ar,x.slug,x.country_en,x.country_ar,x.code));
   if(a.month) out = out.filter(x=>(x.peak||[]).includes(Number(a.month)));
@@ -65,7 +76,7 @@ async function destinations(a={}){
   out = out.slice(0, Math.min(Number(a.limit)||10,25)).map(x=>({
     name_en:x.en,name_ar:x.ar,country_en:x.country_en||null,airport_code:x.code||null,
     peak_months:x.peak,indicative_budget_aed:{from:x.lo,to:x.hi},
-    safra_guide:guideUrl(x.slug,a.language), safra_destinations:`${SITE}/${a.language==="ar"?"":"en/"}destinations.html`}));
+    safra_guide:`${root}${guideSlug(x,d.core||[])}.html`, safra_destinations:`${root}destinations.html`}));
   return {count:out.length,total_destinations:d.count,updated:d.updated,results:out,note:DISCLAIMER};
 }
 async function packages(a={}){
@@ -127,7 +138,7 @@ async function plan(a={}){
 const S=(props,required=[])=>({type:"object",properties:props,required,additionalProperties:false});
 const lang={language:{type:"string",enum:["en","ar"],description:"Reply/link language"}};
 export const TOOLS=[
- {name:"search_destinations",description:"Search SAFRA's 276 destinations by name/country, peak month (1-12) and indicative budget (AED). Returns SAFRA guide links.",inputSchema:S({query:{type:"string"},month:{type:"integer",minimum:1,maximum:12},max_budget_aed:{type:"number"},limit:{type:"integer"},...lang})},
+ {name:"search_destinations",description:"Search SAFRA's 276 destinations by name/country, peak month (1-12) and indicative budget (AED). Returns a SAFRA guide or the destination directory when no guide is published.",inputSchema:S({query:{type:"string"},month:{type:"integer",minimum:1,maximum:12},max_budget_aed:{type:"number"},limit:{type:"integer"},...lang})},
  {name:"search_packages",description:"SAFRA ready-made package ideas with indicative per-person AED budgets.",inputSchema:S({query:{type:"string"},max_budget_aed:{type:"number"},...lang})},
  {name:"search_flights",description:"Flight search link (Aviasales, SAFRA affiliate) plus cached SAFRA fares. Origin/destination city or airport code, departure_date YYYY-MM-DD.",inputSchema:S({origin:{type:"string"},destination:{type:"string"},origin_code:{type:"string"},destination_code:{type:"string"},departure_date:{type:"string"},passengers:{type:"integer"},...lang})},
  {name:"search_hotels",description:"Hotel search links (Klook, SAFRA affiliate) with indicative nightly AED for Tbilisi, Baku, Maldives, Bali, Cairo, Dubai.",inputSchema:S({destination:{type:"string"},checkin:{type:"string"},checkout:{type:"string"},guests:{type:"integer"},...lang})},
