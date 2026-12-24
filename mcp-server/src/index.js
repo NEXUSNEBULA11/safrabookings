@@ -6,7 +6,7 @@ const MARKER = "743296.Zze62fdd80fa6043d88efd8c6-743296"; // Aviasales affiliate
 const DISCLAIMER = "Indicative/cached prices only — final price, availability and booking on the partner site. Links are affiliate links: partner pays SAFRA a commission, traveller price unchanged. SAFRA never takes payments or account details via this connector.";
 
 const HOTELS = { // Klook hotels deep links already live on safrabookings.com/hotels.html
-  tbilisi:{en:"Tbilisi, Georgia",ar:"تبليسي",aliases:["georgia","جورجيا","batumi","باتومي"],from_aed:180,url:"https://klook.tpo.lu/ysOoZSQ3"},
+  tbilisi:{en:"Tbilisi, Georgia",ar:"تبليسي",aliases:["georgia","جورجيا"],from_aed:180,url:"https://klook.tpo.lu/ysOoZSQ3"},
   baku:{en:"Baku, Azerbaijan",ar:"باكو",aliases:["azerbaijan","أذربيجان","اذربيجان"],from_aed:160,url:"https://klook.tpo.lu/IlqVPwD8"},
   maldives:{en:"Maldives",ar:"المالديف",aliases:["male","malé","ماليه","مالديف"],from_aed:900,url:"https://klook.tpo.lu/RqWRhn4h"},
   bali:{en:"Bali, Indonesia",ar:"بالي",aliases:["indonesia","إندونيسيا","اندونيسيا","denpasar","دينباسار"],from_aed:140,url:"https://klook.tpo.lu/iQu3asKh"},
@@ -14,7 +14,7 @@ const HOTELS = { // Klook hotels deep links already live on safrabookings.com/ho
   dubai:{en:"Dubai, UAE",ar:"دبي",aliases:["uae","الإمارات","الامارات","emirates"],from_aed:250,url:"https://klook.tpo.lu/9GLfJBZZ"},
 };
 const ACTIVITIES = { // Klook activities deep links live on activities.html (EN+AR+country aliases)
-  tbilisi:{url:"https://klook.tpo.lu/uGjTlmxH",aliases:["تبليسي","georgia","جورجيا","batumi","باتومي"]},
+  tbilisi:{url:"https://klook.tpo.lu/uGjTlmxH",aliases:["تبليسي","georgia","جورجيا"]},
   baku:{url:"https://klook.tpo.lu/XbcVmLcx",aliases:["باكو","azerbaijan","أذربيجان","اذربيجان"]},
   maldives:{url:"https://klook.tpo.lu/eqnKshg5",aliases:["المالديف","مالديف","male","malé","ماليه"]},
   bali:{url:"https://klook.tpo.lu/ihBORcZO",aliases:["بالي","indonesia","إندونيسيا","اندونيسيا","denpasar","دينباسار"]},
@@ -101,11 +101,49 @@ const match = (q,...fields)=>{
     const fn=norm(f);
     if(fn.includes(qn)) return true;
     if(fn.length<3) return false;
-    // Reverse match ("Tbilisi, Georgia" -> tbilisi) with latin word boundaries.
+    // Extras can also match a partner name inside a longer search.
     const esc=fn.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
     return new RegExp(`(^|[^a-z0-9])${esc}([^a-z0-9]|$)`).test(qn);
   });
 };
+// Keep partial matching for the extras directory only. A place is an exact
+// name, a code, or a city qualified by its own country in either language.
+const placeKey=s=>norm(s).normalize("NFC").replace(/[أإآ]/g,"ا").replace(/\s+/g," ");
+const samePlace=(q,...fields)=>!!q && fields.flat().some(f=>f && placeKey(f)===q);
+const namedCodes=new Map(Object.entries(PLACE_CODES).map(([k,v])=>[placeKey(k),v]));
+const airportCodes=new Set([...namedCodes.values(),"SAW","SPX","DMK","DWC"]);
+const coreCountries={
+  dubai:["UAE","United Arab Emirates","الإمارات"],
+  "abu-dhabi":["UAE","United Arab Emirates","الإمارات"],
+  bali:["Indonesia","إندونيسيا"]
+};
+
+async function placeQuery(value){
+  const q=placeKey(value);
+  if(!/[ ,،]/.test(q)) return q;
+  const d=await data("destinations").catch(()=>null);
+  if(!d) return q;
+  const pair=q.replace(/\s*[,،]\s*/g," ");
+  for(const x of [...(d.cities||[]),...(d.core||[])]){
+    const countries=x.country_en?[x.country_en,x.country_ar]:coreCountries[x.slug];
+    if(!countries) continue;
+    for(const country of countries){
+      const suffix=" "+placeKey(country);
+      if(pair.endsWith(suffix) && samePlace(pair.slice(0,-suffix.length),x.en,x.ar,x.slug,x.code))
+        return placeKey(x.en);
+    }
+  }
+  // Never retry just the country when the supplied city was not recognized.
+  return q;
+}
+
+const noPlace=lang=>lang==="ar"
+  ?"لم نجد وجهة مطابقة. تحقّق من اسم المدينة أو رمز المطار أو خيارات البحث."
+  :"No matching destination. Check the city name, airport code or filters.";
+const otherPackages=lang=>lang==="ar"
+  ?"لم نجد باقة مطابقة. الباقات المعروضة خيارات بديلة."
+  :"No matching package. The packages shown are alternatives.";
+
 const langPrefix = lang => lang==="ar" ? "" : "en/";
 // Live guide for a destination, or the live destinations page as fallback.
 function guideUrl(x,lang){
@@ -117,23 +155,27 @@ function guideUrl(x,lang){
 async function destinations(a={}){
   const d = await data("destinations");
   const all = [...(d.core||[]), ...(d.cities||[])];
-  let out = all.filter(x=>match(a.query,x.en,x.ar,x.slug,x.country_en,x.country_ar,x.code));
+  const q=await placeQuery(a.query);
+  let out=all.filter(x=>!a.query || samePlace(q,x.en,x.ar,x.slug,x.country_en,x.country_ar,x.code));
   if(a.month) out = out.filter(x=>(x.peak||[]).includes(Number(a.month)));
   if(a.max_budget_aed) out = out.filter(x=>x.lo<=Number(a.max_budget_aed));
   out = out.slice(0, Math.min(Number(a.limit)||10,25)).map(x=>({
     name_en:x.en,name_ar:x.ar,country_en:x.country_en||null,
-    airport_code:x.code||PLACE_CODES[norm(x.en)]||PLACE_CODES[x.slug]||null,
+    airport_code:x.code||namedCodes.get(placeKey(x.en))||namedCodes.get(x.slug)||null,
     peak_months:x.peak,indicative_budget_aed:{from:x.lo,to:x.hi},
     safra_guide:guideUrl(x,a.language), safra_destinations:`${SITE}/${langPrefix(a.language)}destinations.html`}));
-  return {count:out.length,total_destinations:d.count,updated:d.updated,results:out,note:DISCLAIMER};
+  return {count:out.length,total_destinations:d.count,updated:d.updated,results:out,
+    ...(a.query&&!out.length?{fallback_note:noPlace(a.language)}:{}),note:DISCLAIMER};
 }
 async function packages(a={}){
-  // Fix #4: city names (Tbilisi/تبليسي…) match their country package via aliases.
-  let out = PACKAGES.filter(p=>match(a.query,p.en,p.ar,p.slug,p.aliases));
+  const q=await placeQuery(a.query);
+  let out=PACKAGES.filter(p=>!a.query || samePlace(q,p.en,p.ar,p.slug,p.aliases));
   if(a.max_budget_aed) out = out.filter(p=>p.from_aed<=Number(a.max_budget_aed));
   return {results:out.map(({aliases,...p})=>({...p,indicative_per_person_aed_from:p.from_aed,
     safra_packages:`${SITE}/${langPrefix(a.language)}packages.html`,
-    enquire:"mailto:hello@safrabookings.com"})),note:"Indicative per-person budgets. "+DISCLAIMER};
+    enquire:"mailto:hello@safrabookings.com"})),
+    ...(a.query&&!out.length?{fallback_note:a.language==="ar"?"لم نجد باقة مطابقة.":"No matching package."}:{}),
+    note:"Indicative per-person budgets. "+DISCLAIMER};
 }
 function aviasales(origin,dest,date,pax=1){
   const o=(origin||"DXB").toUpperCase(), d=(dest||"TBS").toUpperCase();
@@ -142,57 +184,80 @@ function aviasales(origin,dest,date,pax=1){
 }
 const validCode = v => /^[A-Za-z]{3}$/.test(String(v||"").trim()) ? String(v).trim().toUpperCase() : null;
 async function flights(a={}){
-  const p = await data("prices").catch(()=>({flights:[]}));
-  const o=norm(a.origin), d=norm(a.destination);
-  const cached=(p.flights||[]).filter(f=>(!o||[f.origin,f.origin_airport,f.origin_city_en,f.origin_city_ar].some(x=>x&&(norm(x).includes(o)||o.includes(norm(x)))))
-    &&(!d||[f.destination,f.destination_airport,f.city_en,f.city_ar].some(x=>x&&(norm(x).includes(d)||d.includes(norm(x))))))
+  const p=await data("prices").catch(()=>null);
+  const dd=await data("destinations").catch(()=>null);
+  const resolve=async (value,explicit)=>{
+    if(explicit) return validCode(explicit);
+    const q=await placeQuery(value);
+    if(!q) return null;
+    const raw=validCode(q);
+    // An airport need not have a city listing (SAW, for example).
+    if(raw && (airportCodes.has(raw) || dd?.cities?.some(x=>x.code===raw) ||
+      (Array.isArray(p?.flights) && p.flights.some(f=>f.origin_airport===raw || f.destination_airport===raw))))
+      return raw;
+    if(namedCodes.has(q)) return namedCodes.get(q);
+    const city=dd?.cities?.find(x=>samePlace(q,x.en,x.ar,x.slug));
+    return city?.code || null;
+  };
+  const code=await resolve(a.destination,a.destination_code);
+  const originDefaulted=!a.origin&&!a.origin_code;
+  const ocode=originDefaulted?"DXB":await resolve(a.origin,a.origin_code);
+  const unresolved=[...(!ocode?[a.origin||a.origin_code||"origin"]:[]),
+    ...(!code?[a.destination||a.destination_code||"destination"]:[])];
+
+  // Market codes may include nearby airports. Match the actual flight before ranking.
+  const exactRoute=ocode && code;
+  const fares=Array.isArray(p?.flights)?p.flights:null;
+  const cached=!exactRoute || !fares ? [] : fares.filter(f=>
+    f.origin_airport===ocode && f.destination_airport===code &&
+    (!a.departure_date || f.date===a.departure_date))
     .sort((x,y)=>x.price_aed-y.price_aed).slice(0,10)
     .map(f=>({from:f.origin_airport,to:f.destination_airport,city_en:f.city_en,airline:f.airline_name,
       cached_from_aed:f.price_aed,date:f.date,direct:f.direct,booking_link:f.link}));
-  // Fix #2: resolve EN/AR names to real codes; never paste a raw name into the URL.
-  const dd=await data("destinations").catch(()=>null);
-  const resolve=v=>{
-    if(!v) return null;
-    const q=norm(v);
-    if(PLACE_CODES[q]) return PLACE_CODES[q];
-    const all=dd?[...(dd.cities||[]),...(dd.core||[])]:[];
-    const exact=all.find(x=>x.code&&[x.en,x.ar,x.slug,x.code].some(f=>norm(f)===q));
-    if(exact) return exact.code;
-    const partial=all.filter(x=>x.code&&[x.en,x.ar,x.slug].some(f=>norm(f).includes(q)||q.includes(norm(f))))
-      .sort((x,y)=>x.en.length-y.en.length)[0];
-    return partial?.code || validCode(v);
-  };
-  const code=validCode(a.destination_code)||resolve(a.destination);
-  const originDefaulted=!a.origin&&!a.origin_code;
-  const ocode=validCode(a.origin_code)||resolve(a.origin)||(originDefaulted?"DXB":null);
-  const unresolved=[...(!ocode&&a.origin?[a.origin]:[]),...(!code&&a.destination?[a.destination]:[]),
-    ...(!a.destination&&!a.destination_code?["destination"]:[])];
+  const ar=a.language==="ar";
+  let cacheNote;
+  if(!exactRoute){
+    cacheNote=ar ? "أدخل رمز مطار المغادرة ورمز مطار الوصول للتحقّق من الأسعار المحفوظة المطابقة."
+      : "Specify both airport codes to check for an exact cached fare.";
+  }else if(!fares){
+    cacheNote=ar ? "تعذّر تحميل الأسعار المحفوظة. تحقّق من الرحلات لدى شريك الحجز."
+      : "Cached fares could not be loaded. Check current flights with the booking partner.";
+  }else if(!cached.length){
+    cacheNote=ar ? `لا يوجد سعر محفوظ يطابق المطارين${a.departure_date?" وتاريخ المغادرة":""}. قد تتوفر رحلات. تحقّق لدى شريك الحجز.`
+      : `No cached fare matches these airports${a.departure_date?" and departure date":""}. Flights may still be available. Check with the booking partner.`;
+  }
   const generic=`https://www.aviasales.com/?marker=${MARKER}`;
   return {search_link:(ocode&&code)?aviasales(ocode,code,a.departure_date,a.passengers):generic,
     search_link_type:(ocode&&code)?"route":"generic_fallback",
     origin_code:ocode,destination_code:code,origin_defaulted_to_dubai:originDefaulted,
     ...(unresolved.length?{unresolved_places:unresolved,
-      fallback_note:`Could not resolve ${unresolved.join(", ")} to an airport code, so search_link is the generic Aviasales earning search — set the route on the partner page.`}:{}),
-    alternative_search:"https://kiwi.tpo.lu/3pUQQVFV",cached_fares:cached,cached_updated:p.updated||null,
+      fallback_note:ar ? "تعذّر تحديد المطار. حدّد مسار الرحلة على موقع شريك الحجز."
+        : `Could not resolve ${unresolved.join(", ")} to an airport code, so search_link is the generic Aviasales earning search — set the route on the partner page.`}:{}),
+    alternative_search:"https://kiwi.tpo.lu/3pUQQVFV",cached_fares:cached,cached_updated:p?.updated||null,
+    ...(cacheNote?{cache_note:cacheNote}:{}),
     safra_flights:`${SITE}/${langPrefix(a.language)}airlines.html`,note:DISCLAIMER};
 }
 async function hotels(a={}){
-  // Fix #3: Arabic city + country aliases (جورجيا -> Tbilisi, مصر -> Cairo…).
-  const key=a.destination?Object.keys(HOTELS).find(k=>match(a.destination,k,HOTELS[k].en,HOTELS[k].ar,HOTELS[k].aliases)):null;
+  const q=await placeQuery(a.destination);
+  const key=Object.keys(HOTELS).find(k=>samePlace(q,k,HOTELS[k].en,HOTELS[k].ar,HOTELS[k].aliases));
   const results = key?[{destination:HOTELS[key].en,indicative_nightly_from_aed:HOTELS[key].from_aed,booking_link:HOTELS[key].url}]
     : Object.values(HOTELS).map(h=>({destination:h.en,indicative_nightly_from_aed:h.from_aed,booking_link:h.url}));
   return {results,matched_destination:key?HOTELS[key].en:null,
-    ...(a.destination&&!key?{fallback_note:`No SAFRA hotel deep link for ${a.destination} yet — showing all SAFRA hotel cities as alternatives.`}:{}),
+    ...(a.destination&&!key?{fallback_note:a.language==="ar"
+      ?"لا يتوفر رابط فنادق مطابق لهذه الوجهة. نعرض مدنًا أخرى كخيارات بديلة."
+      :`No SAFRA hotel deep link for ${a.destination} yet — showing all SAFRA hotel cities as alternatives.`}:{}),
     checkin:a.checkin||null,checkout:a.checkout||null,guests:a.guests||null,
     safra_hotels:`${SITE}/${langPrefix(a.language)}hotels.html`,
     note:"Set dates/guests on partner page. "+DISCLAIMER};
 }
 async function activities(a={}){
-  // Fix #3: Arabic aliases so تبليسي/باكو/القاهرة get city links, not generic.
-  const key=a.destination?Object.keys(ACTIVITIES).find(k=>k!=="generic"&&match(a.destination,k,ACTIVITIES[k].aliases)):null;
+  const q=await placeQuery(a.destination);
+  const key=Object.keys(ACTIVITIES).find(k=>k!=="generic"&&samePlace(q,k,ACTIVITIES[k].aliases));
   return {destination:a.destination||null,matched_destination:key||null,
     booking_link:key?ACTIVITIES[key].url:ACTIVITIES.generic.url,
-    ...(a.destination&&!key?{fallback_note:`No SAFRA activities deep link for ${a.destination} yet — booking_link is the generic Klook earning search; set the destination on the partner page.`}:{}),
+    ...(a.destination&&!key?{fallback_note:a.language==="ar"
+      ?"لا يتوفر رابط أنشطة مطابق لهذه الوجهة. اختر الوجهة في صفحة البحث العامة لدى شريك الحجز."
+      :`No SAFRA activities deep link for ${a.destination} yet — booking_link is the generic Klook earning search; set the destination on the partner page.`}:{}),
     also:EXTRAS.filter(e=>e.category==="tours"),
     safra_activities:`${SITE}/${langPrefix(a.language)}activities.html`,note:DISCLAIMER};
 }
@@ -214,6 +279,8 @@ async function plan(a={}){
   }
   return {destination:a.destination||null,month:a.month||null,budget_aed:budget,
     destinations:dest.results,packages:pkg.results,packages_are_alternatives:packagesAreAlternatives,
+    ...(dest.fallback_note?{destinations_fallback_note:dest.fallback_note}:{}),
+    ...(packagesAreAlternatives?{packages_fallback_note:otherPackages(a.language)}:{}),
     flights:fl,hotels:ho.results,hotels_matched_destination:ho.matched_destination,
     ...(ho.fallback_note?{hotels_fallback_note:ho.fallback_note}:{}),activities:ac,
     tailor_my_trip:`${SITE}/${langPrefix(a.language)}tailor.html`,contact:"hello@safrabookings.com",note:DISCLAIMER};

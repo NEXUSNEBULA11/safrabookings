@@ -1,14 +1,14 @@
-// v6: first-visit language entry. Homepage only; stored choice always wins;
-// deep links are never redirected.
+// Only a bare root visit can use the browser language. Keep explicit links intact.
 (function () {
   try {
-    if (localStorage.getItem('safra-lang')) return;
-    var path = location.pathname;
-    var isHome = path === '/' || /\/index\.html$/.test(path);
-    var inEn = path.indexOf('/en/') !== -1;
-    var nav = (navigator.language || '').toLowerCase();
-    if (isHome && !inEn && nav.indexOf('en') === 0) { location.replace('en/'); return; }
-    if (isHome && inEn && nav.indexOf('ar') === 0) { location.replace('../'); return; }
+    // Empty '?' and '#' suffixes are also absent from location.search and .hash.
+    var bareRoot = location.pathname === '/' && !location.search && !location.hash &&
+      !/[?#]$/.test(location.href);
+    if (bareRoot && /^en(?:-|$)/i.test(navigator.language || '') &&
+        localStorage.getItem('safra-lang') === null) {
+      location.replace('/en/');
+      return;
+    }
   } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.lang-toggle').forEach(function (a) {
