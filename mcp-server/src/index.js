@@ -6,7 +6,7 @@ const MARKER = "743296.Zze62fdd80fa6043d88efd8c6-743296"; // Aviasales affiliate
 const DISCLAIMER = "Indicative/cached prices only — final price, availability and booking on the partner site. Links are affiliate links: partner pays SAFRA a commission, traveller price unchanged. SAFRA never takes payments or account details via this connector.";
 
 const HOTELS = { // Klook hotels deep links already live on safrabookings.com/hotels.html
-  tbilisi:{en:"Tbilisi, Georgia",ar:"تبليسي",aliases:["georgia","جورجيا","batumi","باتومي"],from_aed:180,url:"https://klook.tpo.lu/ysOoZSQ3"},
+  tbilisi:{en:"Tbilisi, Georgia",ar:"تبليسي",aliases:["georgia","جورجيا"],from_aed:180,url:"https://klook.tpo.lu/ysOoZSQ3"},
   baku:{en:"Baku, Azerbaijan",ar:"باكو",aliases:["azerbaijan","أذربيجان","اذربيجان"],from_aed:160,url:"https://klook.tpo.lu/IlqVPwD8"},
   maldives:{en:"Maldives",ar:"المالديف",aliases:["male","malé","ماليه","مالديف"],from_aed:900,url:"https://klook.tpo.lu/RqWRhn4h"},
   bali:{en:"Bali, Indonesia",ar:"بالي",aliases:["indonesia","إندونيسيا","اندونيسيا","denpasar","دينباسار"],from_aed:140,url:"https://klook.tpo.lu/iQu3asKh"},
@@ -14,7 +14,7 @@ const HOTELS = { // Klook hotels deep links already live on safrabookings.com/ho
   dubai:{en:"Dubai, UAE",ar:"دبي",aliases:["uae","الإمارات","الامارات","emirates"],from_aed:250,url:"https://klook.tpo.lu/9GLfJBZZ"},
 };
 const ACTIVITIES = { // Klook activities deep links live on activities.html (EN+AR+country aliases)
-  tbilisi:{url:"https://klook.tpo.lu/uGjTlmxH",aliases:["تبليسي","georgia","جورجيا","batumi","باتومي"]},
+  tbilisi:{url:"https://klook.tpo.lu/uGjTlmxH",aliases:["تبليسي","georgia","جورجيا"]},
   baku:{url:"https://klook.tpo.lu/XbcVmLcx",aliases:["باكو","azerbaijan","أذربيجان","اذربيجان"]},
   maldives:{url:"https://klook.tpo.lu/eqnKshg5",aliases:["المالديف","مالديف","male","malé","ماليه"]},
   bali:{url:"https://klook.tpo.lu/ihBORcZO",aliases:["بالي","indonesia","إندونيسيا","اندونيسيا","denpasar","دينباسار"]},
