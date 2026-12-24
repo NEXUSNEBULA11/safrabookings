@@ -6,7 +6,7 @@ const MARKER = "743296.Zze62fdd80fa6043d88efd8c6-743296"; // Aviasales affiliate
 const DISCLAIMER = "Indicative/cached prices only — final price, availability and booking on the partner site. Links are affiliate links: partner pays SAFRA a commission, traveller price unchanged. SAFRA never takes payments or account details via this connector.";
 
 const HOTELS = { // Klook hotels deep links already live on safrabookings.com/hotels.html
-  tbilisi:{en:"Tbilisi, Georgia",ar:"تبليسي",aliases:["georgia","جورجيا","batumi","باتومي"],from_aed:180,url:"https://klook.tpo.lu/ysOoZSQ3"},
+  tbilisi:{en:"Tbilisi, Georgia",ar:"تبليسي",aliases:["georgia","جورجيا"],from_aed:180,url:"https://klook.tpo.lu/ysOoZSQ3"},
   baku:{en:"Baku, Azerbaijan",ar:"باكو",aliases:["azerbaijan","أذربيجان","اذربيجان"],from_aed:160,url:"https://klook.tpo.lu/IlqVPwD8"},
   maldives:{en:"Maldives",ar:"المالديف",aliases:["male","malé","ماليه","مالديف"],from_aed:900,url:"https://klook.tpo.lu/RqWRhn4h"},
   bali:{en:"Bali, Indonesia",ar:"بالي",aliases:["indonesia","إندونيسيا","اندونيسيا","denpasar","دينباسار"],from_aed:140,url:"https://klook.tpo.lu/iQu3asKh"},
@@ -14,7 +14,7 @@ const HOTELS = { // Klook hotels deep links already live on safrabookings.com/ho
   dubai:{en:"Dubai, UAE",ar:"دبي",aliases:["uae","الإمارات","الامارات","emirates"],from_aed:250,url:"https://klook.tpo.lu/9GLfJBZZ"},
 };
 const ACTIVITIES = { // Klook activities deep links live on activities.html (EN+AR+country aliases)
-  tbilisi:{url:"https://klook.tpo.lu/uGjTlmxH",aliases:["تبليسي","georgia","جورجيا","batumi","باتومي"]},
+  tbilisi:{url:"https://klook.tpo.lu/uGjTlmxH",aliases:["تبليسي","georgia","جورجيا"]},
   baku:{url:"https://klook.tpo.lu/XbcVmLcx",aliases:["باكو","azerbaijan","أذربيجان","اذربيجان"]},
   maldives:{url:"https://klook.tpo.lu/eqnKshg5",aliases:["المالديف","مالديف","male","malé","ماليه"]},
   bali:{url:"https://klook.tpo.lu/ihBORcZO",aliases:["بالي","indonesia","إندونيسيا","اندونيسيا","denpasar","دينباسار"]},
@@ -142,13 +142,8 @@ function aviasales(origin,dest,date,pax=1){
 }
 const validCode = v => /^[A-Za-z]{3}$/.test(String(v||"").trim()) ? String(v).trim().toUpperCase() : null;
 async function flights(a={}){
-  const p = await data("prices").catch(()=>({flights:[]}));
-  const o=norm(a.origin), d=norm(a.destination);
-  const cached=(p.flights||[]).filter(f=>(!o||[f.origin,f.origin_airport,f.origin_city_en,f.origin_city_ar].some(x=>x&&(norm(x).includes(o)||o.includes(norm(x)))))
-    &&(!d||[f.destination,f.destination_airport,f.city_en,f.city_ar].some(x=>x&&(norm(x).includes(d)||d.includes(norm(x))))))
-    .sort((x,y)=>x.price_aed-y.price_aed).slice(0,10)
-    .map(f=>({from:f.origin_airport,to:f.destination_airport,city_en:f.city_en,airline:f.airline_name,
-      cached_from_aed:f.price_aed,date:f.date,direct:f.direct,booking_link:f.link}));
+  const p=await data("prices").catch(()=>null);
+  let approximate=false;
   // Fix #2: resolve EN/AR names to real codes; never paste a raw name into the URL.
   const dd=await data("destinations").catch(()=>null);
   const resolve=v=>{
@@ -160,20 +155,46 @@ async function flights(a={}){
     if(exact) return exact.code;
     const partial=all.filter(x=>x.code&&[x.en,x.ar,x.slug].some(f=>norm(f).includes(q)||q.includes(norm(f))))
       .sort((x,y)=>x.en.length-y.en.length)[0];
+    // Keep the existing partner route, but never show a fuzzy guess as an exact cached fare.
+    if(partial) approximate=true;
     return partial?.code || validCode(v);
   };
   const code=validCode(a.destination_code)||resolve(a.destination);
   const originDefaulted=!a.origin&&!a.origin_code;
   const ocode=validCode(a.origin_code)||resolve(a.origin)||(originDefaulted?"DXB":null);
-  const unresolved=[...(!ocode&&a.origin?[a.origin]:[]),...(!code&&a.destination?[a.destination]:[]),
-    ...(!a.destination&&!a.destination_code?["destination"]:[])];
+  const unresolved=[...(!ocode?[a.origin||a.origin_code||"origin"]:[]),
+    ...(!code?[a.destination||a.destination_code||"destination"]:[])];
+
+  // Market codes may include nearby airports. Match the actual flight before ranking.
+  const exactRoute=ocode && code && !approximate;
+  const fares=Array.isArray(p?.flights)?p.flights:null;
+  const cached=!exactRoute || !fares ? [] : fares.filter(f=>
+    f.origin_airport===ocode && f.destination_airport===code &&
+    (!a.departure_date || f.date===a.departure_date))
+    .sort((x,y)=>x.price_aed-y.price_aed).slice(0,10)
+    .map(f=>({from:f.origin_airport,to:f.destination_airport,city_en:f.city_en,airline:f.airline_name,
+      cached_from_aed:f.price_aed,date:f.date,direct:f.direct,booking_link:f.link}));
+  const ar=a.language==="ar";
+  let cacheNote;
+  if(!exactRoute){
+    cacheNote=ar ? "أدخل رمز مطار المغادرة ورمز مطار الوصول للتحقّق من الأسعار المحفوظة المطابقة."
+      : "Specify both airport codes to check for an exact cached fare.";
+  }else if(!fares){
+    cacheNote=ar ? "تعذّر تحميل الأسعار المحفوظة. تحقّق من الرحلات لدى شريك الحجز."
+      : "Cached fares could not be loaded. Check current flights with the booking partner.";
+  }else if(!cached.length){
+    cacheNote=ar ? `لا يوجد سعر محفوظ يطابق المطارين${a.departure_date?" وتاريخ المغادرة":""}. قد تتوفر رحلات. تحقّق لدى شريك الحجز.`
+      : `No cached fare matches these airports${a.departure_date?" and departure date":""}. Flights may still be available. Check with the booking partner.`;
+  }
   const generic=`https://www.aviasales.com/?marker=${MARKER}`;
   return {search_link:(ocode&&code)?aviasales(ocode,code,a.departure_date,a.passengers):generic,
     search_link_type:(ocode&&code)?"route":"generic_fallback",
     origin_code:ocode,destination_code:code,origin_defaulted_to_dubai:originDefaulted,
     ...(unresolved.length?{unresolved_places:unresolved,
-      fallback_note:`Could not resolve ${unresolved.join(", ")} to an airport code, so search_link is the generic Aviasales earning search — set the route on the partner page.`}:{}),
-    alternative_search:"https://kiwi.tpo.lu/3pUQQVFV",cached_fares:cached,cached_updated:p.updated||null,
+      fallback_note:ar ? "تعذّر تحديد المطار. حدّد مسار الرحلة على موقع شريك الحجز."
+        : `Could not resolve ${unresolved.join(", ")} to an airport code, so search_link is the generic Aviasales earning search — set the route on the partner page.`}:{}),
+    alternative_search:"https://kiwi.tpo.lu/3pUQQVFV",cached_fares:cached,cached_updated:p?.updated||null,
+    ...(cacheNote?{cache_note:cacheNote}:{}),
     safra_flights:`${SITE}/${langPrefix(a.language)}airlines.html`,note:DISCLAIMER};
 }
 async function hotels(a={}){
