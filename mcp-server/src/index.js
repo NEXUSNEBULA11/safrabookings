@@ -287,15 +287,15 @@ async function plan(a={}){
 }
 
 const S=(props,required=[])=>({type:"object",properties:props,required,additionalProperties:false});
-const lang={language:{type:"string",enum:["en","ar"],description:"Reply/link language"}};
+const lang={language:{type:"string",enum:["en","ar"],description:"Reply/link language: en for English, ar for Arabic"}};
 export const TOOLS=[
- {name:"search_destinations",description:"Search SAFRA's 276 destinations by name/country, peak month (1-12) and indicative budget (AED). Returns SAFRA guide links.",inputSchema:S({query:{type:"string"},month:{type:"integer",minimum:1,maximum:12},max_budget_aed:{type:"number"},limit:{type:"integer"},...lang})},
- {name:"search_packages",description:"SAFRA ready-made package ideas with indicative per-person AED budgets.",inputSchema:S({query:{type:"string"},max_budget_aed:{type:"number"},...lang})},
- {name:"search_flights",description:"Flight search link (Aviasales, SAFRA affiliate) plus cached SAFRA fares. Origin/destination city or airport code, departure_date YYYY-MM-DD.",inputSchema:S({origin:{type:"string"},destination:{type:"string"},origin_code:{type:"string"},destination_code:{type:"string"},departure_date:{type:"string"},passengers:{type:"integer"},...lang})},
- {name:"search_hotels",description:"Hotel search links (Klook, SAFRA affiliate) with indicative nightly AED for Tbilisi, Baku, Maldives, Bali, Cairo, Dubai.",inputSchema:S({destination:{type:"string"},checkin:{type:"string"},checkout:{type:"string"},guests:{type:"integer"},...lang})},
- {name:"search_activities",description:"Tours/activities search link (Klook, SAFRA affiliate) for a destination.",inputSchema:S({destination:{type:"string"},...lang})},
- {name:"search_extras",description:"Travel extras partners: esim, transfers, cars, tours, flights, compensation, storage.",inputSchema:S({category:{type:"string",enum:["esim","transfers","cars","tours","flights","compensation","storage"]},query:{type:"string"},...lang})},
- {name:"plan_trip",description:"One-call trip plan: destination, packages, flights, hotels, activities links for a destination/month/budget.",inputSchema:S({destination:{type:"string"},origin:{type:"string"},month:{type:"integer",minimum:1,maximum:12},budget_aed:{type:"number"},departure_date:{type:"string"},passengers:{type:"integer"},...lang})},
+ {name:"search_destinations",description:"Search SAFRA's 276 destinations by name/country, peak month (1-12) and indicative budget (AED). Returns SAFRA guide links.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({query:{type:"string",description:"Free-text search, e.g. beach, honeymoon, family, or a place name"},month:{type:"integer",minimum:1,maximum:12,description:"Travel month 1-12"},max_budget_aed:{type:"number",description:"Indicative maximum budget in AED"},limit:{type:"integer",description:"Max results to return"},...lang})},
+ {name:"search_packages",description:"SAFRA ready-made package ideas with indicative per-person AED budgets.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({query:{type:"string",description:"Destination or free-text search, e.g. Georgia, honeymoon"},max_budget_aed:{type:"number",description:"Indicative maximum budget per person in AED"},...lang})},
+ {name:"search_flights",description:"Flight search link (Aviasales, SAFRA affiliate) plus cached SAFRA fares. Origin/destination city or airport code, departure_date YYYY-MM-DD.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({origin:{type:"string",description:"Departure city name, e.g. Dubai"},destination:{type:"string",description:"Arrival city or country name, e.g. Tbilisi, Bali"},origin_code:{type:"string",description:"IATA airport code for origin, e.g. DXB"},destination_code:{type:"string",description:"IATA airport code for destination, e.g. TBS"},departure_date:{type:"string",description:"Departure date YYYY-MM-DD"},passengers:{type:"integer",description:"Number of travellers"},...lang})},
+ {name:"search_hotels",description:"Hotel search links (Klook, SAFRA affiliate) with indicative nightly AED for Tbilisi, Baku, Maldives, Bali, Cairo, Dubai.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Dubai, Bali, Georgia"},checkin:{type:"string",description:"Check-in date YYYY-MM-DD"},checkout:{type:"string",description:"Check-out date YYYY-MM-DD"},guests:{type:"integer",description:"Number of guests"},...lang})},
+ {name:"search_activities",description:"Tours/activities search link (Klook, SAFRA affiliate) for a destination.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Dubai, Bali, Georgia"},...lang})},
+ {name:"search_extras",description:"Travel extras partners: esim, transfers, cars, tours, flights, compensation, storage.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({category:{type:"string",enum:["esim","transfers","cars","tours","flights","compensation","storage"],description:"Type of travel extra"},query:{type:"string",description:"Free-text search, e.g. esim, airport transfer"},...lang})},
+ {name:"plan_trip",description:"One-call trip plan: destination, packages, flights, hotels, activities links for a destination/month/budget.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Tbilisi, Bali, Maldives"},origin:{type:"string",description:"Departure city name, e.g. Dubai"},month:{type:"integer",minimum:1,maximum:12,description:"Travel month 1-12"},budget_aed:{type:"number",description:"Indicative budget in AED"},departure_date:{type:"string",description:"Departure date YYYY-MM-DD"},passengers:{type:"integer",description:"Number of travellers"},...lang})},
 ];
 const HANDLERS={search_destinations:destinations,search_packages:packages,search_flights:flights,
   search_hotels:hotels,search_activities:activities,search_extras:extras,plan_trip:plan};
@@ -310,7 +310,7 @@ const rpcErr=(id,code,message)=>json({jsonrpc:"2.0",id,error:{code,message}});
 export async function handle(req){
   const url=new URL(req.url);
   if(req.method==="OPTIONS") return json({});
-  if(req.method==="GET") return json({name:"SAFRA",by:"Team SAFRA",version:"1.0.1",site:SITE,
+  if(req.method==="GET") return json({name:"SAFRA",by:"Team SAFRA",version:"1.0.2",site:SITE,
     description:"Search destinations, packages, flights, hotels, activities and travel extras. Search-only: booking and payment happen on partner sites.",
     mcp_endpoint:"POST /mcp (streamable HTTP, stateless, no auth)",tools:TOOLS.map(t=>t.name),
     setup:`${SITE}/en/agents.html`,contact:"hello@safrabookings.com"});
@@ -318,7 +318,7 @@ export async function handle(req){
   let msg; try{msg=await req.json();}catch{return rpcErr(null,-32700,"Parse error");}
   const one=async m=>{
     if(m.method==="initialize") return {protocolVersion:m.params?.protocolVersion||"2025-03-26",
-      capabilities:{tools:{}},serverInfo:{name:"safra",title:"SAFRA by Team SAFRA",version:"1.0.1"},
+      capabilities:{tools:{}},serverInfo:{name:"safra",title:"SAFRA by Team SAFRA",version:"1.0.2"},
       instructions:"SAFRA travel search (Arabic/English). Search-only: give the traveller the returned links to book/pay on partner sites. Prices are indicative/cached, never guaranteed. Never ask for payment or account details."};
     if(m.method==="ping") return {};
     if(m.method==="tools/list") return {tools:TOOLS};
