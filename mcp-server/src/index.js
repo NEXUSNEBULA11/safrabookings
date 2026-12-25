@@ -152,29 +152,71 @@ function guideUrl(x,lang){
               : `${SITE}/${langPrefix(lang)}destinations.html`;
 }
 
+// Omission means no cap. Keep the stricter value if a caller also sends the legacy alias.
+function budgetCap(a){
+  const caps=[a.budget_aed,a.max_budget_aed].filter(v=>v!==undefined);
+  if(caps.some(v=>!Number.isFinite(v)||v<0)){
+    const message=a.language==="ar"?"أدخل ميزانية بالدرهم تساوي صفرًا أو أكثر.":"Enter a finite AED budget of zero or more.";
+    throw Object.assign(new Error(message),{code:-32602});
+  }
+  return caps.length?Math.min(...caps):undefined;
+}
+
+function noFilteredDestination(a,budget){
+  const ar=a.language==="ar";
+  const filters=[];
+  if(budget!==undefined) filters.push(ar?"الميزانية المحددة":"the budget cap");
+  if(a.month!==undefined) filters.push(ar?"شهر الذروة المطلوب":"the requested peak month");
+  return ar ? "لم نجد وجهة تطابق "+filters.join(" و")+"."
+    : "No destination matches "+filters.join(" and ")+".";
+}
+
+function referenceNote(a,budget){
+  const ar=a.language==="ar";
+  const notes=[];
+  if(budget!==undefined) notes.push(ar
+    ?"نقارن الميزانية بالتكلفة التقديرية الدنيا للوجهة والسعر الابتدائي للباقة."
+    :"The cap applies to starting estimates for destinations and packages.");
+  if(a.month!==undefined) notes.push(ar
+    ?"يُستخدم الشهر لاختيار الوجهات التي تكون في موسم الذروة فقط. تحقّق من التوافر في تواريخ السفر."
+    :"The month filters destinations by peak season only. Check availability for your travel dates.");
+  notes.push(ar
+    ?"الباقات والرحلات والفنادق والأنشطة للاسترشاد فقط. أسعار الباقات للفرد، ولم نتحقّق من إجمالي تكلفة الرحلة لجميع المسافرين."
+    :"Packages, flights, hotels and activities are for reference only. Package prices are per person. No group total has been verified.");
+  return notes.join(" ");
+}
+
 async function destinations(a={}){
+  const budget=budgetCap(a);
+  if(a.month!==undefined && (!Number.isInteger(a.month)||a.month<1||a.month>12)){
+    const message=a.language==="ar"?"أدخل رقم الشهر من 1 إلى 12.":"Enter an integer month from 1 to 12.";
+    throw Object.assign(new Error(message),{code:-32602});
+  }
   const d = await data("destinations");
   const all = [...(d.core||[]), ...(d.cities||[])];
   const q=await placeQuery(a.query);
   let out=all.filter(x=>!a.query || samePlace(q,x.en,x.ar,x.slug,x.country_en,x.country_ar,x.code));
-  if(a.month) out = out.filter(x=>(x.peak||[]).includes(Number(a.month)));
-  if(a.max_budget_aed) out = out.filter(x=>x.lo<=Number(a.max_budget_aed));
+  const unknown=a.query && !out.length;
+  if(a.month!==undefined) out=out.filter(x=>(x.peak||[]).includes(a.month));
+  if(budget!==undefined) out=out.filter(x=>Number.isFinite(x.lo) && x.lo<=budget);
+  const filteredOut=!out.length && (budget!==undefined || a.month!==undefined);
   out = out.slice(0, Math.min(Number(a.limit)||10,25)).map(x=>({
     name_en:x.en,name_ar:x.ar,country_en:x.country_en||null,
     airport_code:x.code||namedCodes.get(placeKey(x.en))||namedCodes.get(x.slug)||null,
     peak_months:x.peak,indicative_budget_aed:{from:x.lo,to:x.hi},
     safra_guide:guideUrl(x,a.language), safra_destinations:`${SITE}/${langPrefix(a.language)}destinations.html`}));
   return {count:out.length,total_destinations:d.count,updated:d.updated,results:out,
-    ...(a.query&&!out.length?{fallback_note:noPlace(a.language)}:{}),note:DISCLAIMER};
+    ...(unknown||filteredOut?{fallback_note:unknown?noPlace(a.language):noFilteredDestination(a,budget)}:{}),note:DISCLAIMER};
 }
 async function packages(a={}){
+  const budget=budgetCap(a);
   const q=await placeQuery(a.query);
   let out=PACKAGES.filter(p=>!a.query || samePlace(q,p.en,p.ar,p.slug,p.aliases));
-  if(a.max_budget_aed) out = out.filter(p=>p.from_aed<=Number(a.max_budget_aed));
+  if(budget!==undefined) out=out.filter(p=>p.from_aed<=budget);
   return {results:out.map(({aliases,...p})=>({...p,indicative_per_person_aed_from:p.from_aed,
     safra_packages:`${SITE}/${langPrefix(a.language)}packages.html`,
     enquire:"mailto:hello@safrabookings.com"})),
-    ...(a.query&&!out.length?{fallback_note:a.language==="ar"?"لم نجد باقة مطابقة.":"No matching package."}:{}),
+    ...((a.query||budget!==undefined)&&!out.length?{fallback_note:a.language==="ar"?"لم نجد باقة مطابقة.":"No matching package."}:{}),
     note:"Indicative per-person budgets. "+DISCLAIMER};
 }
 function aviasales(origin,dest,date,pax=1){
@@ -266,21 +308,28 @@ async function extras(a={}){
   return {results:out,safra_extras:`${SITE}/${langPrefix(a.language)}extras.html`,note:DISCLAIMER};
 }
 async function plan(a={}){
-  const budget=a.max_budget_aed||a.budget_aed||null;
-  let dest=await destinations({...a,query:a.destination,max_budget_aed:budget,limit:3});
-  if(!dest.results.length) dest=await destinations({query:a.destination,limit:3,language:a.language});
+  const budget=budgetCap(a);
+  const filtered=budget!==undefined || a.month!==undefined;
+  const dest=await destinations({query:a.destination,language:a.language,month:a.month,max_budget_aed:budget,limit:3});
   let [pkg,fl,ho,ac]=await Promise.all([
     packages({query:a.destination,max_budget_aed:budget,language:a.language}),flights(a),hotels(a),activities(a)]);
-  // Fix #4 fallback: no package for this destination -> labelled alternatives in budget.
+  // Only packages may broaden the place search. Keep the per-person cap.
   let packagesAreAlternatives=false;
-  if(!pkg.results.length){
+  if(a.destination && !pkg.results.length){
     pkg=await packages({max_budget_aed:budget,language:a.language});
     pkg.results=pkg.results.slice(0,3); packagesAreAlternatives=pkg.results.length>0;
   }
-  return {destination:a.destination||null,month:a.month||null,budget_aed:budget,
+  let packageNote=packagesAreAlternatives?otherPackages(a.language):pkg.fallback_note;
+  if(packagesAreAlternatives && filtered){
+    packageNote=a.language==="ar"
+      ?"لم نجد باقة مطابقة. نعرض خيارات بديلة من دون تقييد الوجهة."
+      :"No matching package. These alternatives remove only the destination filter.";
+  }
+  return {destination:a.destination||null,month:a.month??null,budget_aed:budget??null,
+    ...(filtered?{reference_note:referenceNote(a,budget)}:{}),
     destinations:dest.results,packages:pkg.results,packages_are_alternatives:packagesAreAlternatives,
     ...(dest.fallback_note?{destinations_fallback_note:dest.fallback_note}:{}),
-    ...(packagesAreAlternatives?{packages_fallback_note:otherPackages(a.language)}:{}),
+    ...(packageNote?{packages_fallback_note:packageNote}:{}),
     flights:fl,hotels:ho.results,hotels_matched_destination:ho.matched_destination,
     ...(ho.fallback_note?{hotels_fallback_note:ho.fallback_note}:{}),activities:ac,
     tailor_my_trip:`${SITE}/${langPrefix(a.language)}tailor.html`,contact:"hello@safrabookings.com",note:DISCLAIMER};
@@ -289,13 +338,13 @@ async function plan(a={}){
 const S=(props,required=[])=>({type:"object",properties:props,required,additionalProperties:false});
 const lang={language:{type:"string",enum:["en","ar"],description:"Reply/link language: en for English, ar for Arabic"}};
 export const TOOLS=[
- {name:"search_destinations",description:"Search SAFRA's 276 destinations by name/country, peak month (1-12) and indicative budget (AED). Returns SAFRA guide links.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({query:{type:"string",description:"Free-text search, e.g. beach, honeymoon, family, or a place name"},month:{type:"integer",minimum:1,maximum:12,description:"Travel month 1-12"},max_budget_aed:{type:"number",description:"Indicative maximum budget in AED"},limit:{type:"integer",description:"Max results to return"},...lang})},
- {name:"search_packages",description:"SAFRA ready-made package ideas with indicative per-person AED budgets.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({query:{type:"string",description:"Destination or free-text search, e.g. Georgia, honeymoon"},max_budget_aed:{type:"number",description:"Indicative maximum budget per person in AED"},...lang})},
+ {name:"search_destinations",description:"Search SAFRA's 276 destinations by name/country, peak month (1-12) and indicative budget (AED). Returns SAFRA guide links.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({query:{type:"string",description:"Free-text search, e.g. beach, honeymoon, family, or a place name"},month:{type:"integer",minimum:1,maximum:12,description:"Travel month 1-12"},max_budget_aed:{type:"number",minimum:0,description:"Indicative maximum budget in AED"},limit:{type:"integer",description:"Max results to return"},...lang})},
+ {name:"search_packages",description:"SAFRA ready-made package ideas with indicative per-person AED budgets.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({query:{type:"string",description:"Destination or free-text search, e.g. Georgia, honeymoon"},max_budget_aed:{type:"number",minimum:0,description:"Indicative maximum budget per person in AED"},...lang})},
  {name:"search_flights",description:"Flight search link (Aviasales, SAFRA affiliate) plus cached SAFRA fares. Origin/destination city or airport code, departure_date YYYY-MM-DD.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({origin:{type:"string",description:"Departure city name, e.g. Dubai"},destination:{type:"string",description:"Arrival city or country name, e.g. Tbilisi, Bali"},origin_code:{type:"string",description:"IATA airport code for origin, e.g. DXB"},destination_code:{type:"string",description:"IATA airport code for destination, e.g. TBS"},departure_date:{type:"string",description:"Departure date YYYY-MM-DD"},passengers:{type:"integer",description:"Number of travellers"},...lang})},
  {name:"search_hotels",description:"Hotel search links (Klook, SAFRA affiliate) with indicative nightly AED for Tbilisi, Baku, Maldives, Bali, Cairo, Dubai.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Dubai, Bali, Georgia"},checkin:{type:"string",description:"Check-in date YYYY-MM-DD"},checkout:{type:"string",description:"Check-out date YYYY-MM-DD"},guests:{type:"integer",description:"Number of guests"},...lang})},
  {name:"search_activities",description:"Tours/activities search link (Klook, SAFRA affiliate) for a destination.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Dubai, Bali, Georgia"},...lang})},
  {name:"search_extras",description:"Travel extras partners: esim, transfers, cars, tours, flights, compensation, storage.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({category:{type:"string",enum:["esim","transfers","cars","tours","flights","compensation","storage"],description:"Type of travel extra"},query:{type:"string",description:"Free-text search, e.g. esim, airport transfer"},...lang})},
- {name:"plan_trip",description:"One-call trip plan: destination, packages, flights, hotels, activities links for a destination/month/budget.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Tbilisi, Bali, Maldives"},origin:{type:"string",description:"Departure city name, e.g. Dubai"},month:{type:"integer",minimum:1,maximum:12,description:"Travel month 1-12"},budget_aed:{type:"number",description:"Indicative budget in AED"},departure_date:{type:"string",description:"Departure date YYYY-MM-DD"},passengers:{type:"integer",description:"Number of travellers"},...lang})},
+ {name:"plan_trip",description:"One-call trip plan: destination, packages, flights, hotels, activities links for a destination/month/budget.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Tbilisi, Bali, Maldives"},origin:{type:"string",description:"Departure city name, e.g. Dubai"},month:{type:"integer",minimum:1,maximum:12,description:"Travel month 1-12"},budget_aed:{type:"number",minimum:0,description:"Indicative budget in AED"},departure_date:{type:"string",description:"Departure date YYYY-MM-DD"},passengers:{type:"integer",description:"Number of travellers"},...lang})},
 ];
 const HANDLERS={search_destinations:destinations,search_packages:packages,search_flights:flights,
   search_hotels:hotels,search_activities:activities,search_extras:extras,plan_trip:plan};
