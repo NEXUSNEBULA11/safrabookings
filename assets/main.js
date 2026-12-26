@@ -104,8 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
  var hk = Object.keys(window.SAFRA_KLOOK_HOTELS||{}).find(function(k){return dest.toLowerCase().indexOf(k)!==-1;});
  go(hk ? window.SAFRA_KLOOK_HOTELS[hk] : (window.SAFRA_KLOOK_GENERIC||'https://klook.tpo.lu/uxYAWJmm'));
  } else {
- var ak = Object.keys(window.SAFRA_KLOOK_ACT||{}).find(function(k){return dest.toLowerCase().indexOf(k)!==-1;});
- go(ak ? window.SAFRA_KLOOK_ACT[ak] : (window.SAFRA_KLOOK_GENERIC||'https://klook.tpo.lu/uxYAWJmm'));
+ go(window.SAFRA_RESOLVE_ACTIVITY_URL ? window.SAFRA_RESOLVE_ACTIVITY_URL(dest) : (window.SAFRA_KLOOK_GENERIC||'https://klook.tpo.lu/uxYAWJmm'));
  }
  });
  }

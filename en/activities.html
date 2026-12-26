@@ -134,8 +134,8 @@
 (function(){
 document.getElementById('act-search').addEventListener('submit',function(e){e.preventDefault();
  var q=document.getElementById('as-q').value.trim();
- var key=Object.keys(window.SAFRA_KLOOK_ACT||{}).find(function(k){return q.toLowerCase().indexOf(k)!==-1;});
- window.open(key?window.SAFRA_KLOOK_ACT[key]:window.SAFRA_KLOOK_GENERIC,'_blank','noopener');});
+ var url=window.SAFRA_RESOLVE_ACTIVITY_URL?window.SAFRA_RESOLVE_ACTIVITY_URL(q):window.SAFRA_KLOOK_GENERIC;
+ window.open(url,'_blank','noopener');});
 var grid=document.getElementById('act-grid'),cards=[].slice.call(grid.children),cat='';
 function apply(){var s=document.getElementById('act-sort').value,n=0;
  cards.sort(function(x,y){return s==='category'?x.dataset.category.localeCompare(y.dataset.category):x.dataset.name.localeCompare(y.dataset.name);});
