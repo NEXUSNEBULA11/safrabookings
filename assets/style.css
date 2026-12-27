@@ -693,6 +693,9 @@ label{line-height:1.45}
 .summary-box{line-height:1.75;padding:24px;overflow-wrap:anywhere}
 .converter{border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);border:0;padding:24px}
 .searchbox{min-width:0}
+/* Keep the selected year beside the flight handoff reminder. */
+.departure-check:not(:empty){display:flex;flex-wrap:wrap;align-items:center;margin:12px 0 8px;color:#42495a;font-size:14px;line-height:1.5;text-align:start}
+.departure-check time{margin:4px 0;margin-inline-end:12px;padding:5px 10px;border-radius:8px;background:#f0edff;color:#3a2879;font-weight:800;font-variant-numeric:tabular-nums}
 .tabs,.booking-tabs{scrollbar-width:none}
 .tabs::-webkit-scrollbar,.booking-tabs::-webkit-scrollbar{display:none}
 .filters{top:84px}

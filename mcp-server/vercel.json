@@ -1,2 +1,2 @@
-{"git":{"deploymentEnabled":{"safra-search-release-candidate":false,"safra-mcp-plan-constraints":false,"safra-activity-routing":false,"safra-setup-guide-navigation":false}},
+{"git":{"deploymentEnabled":{"safra-search-release-candidate":false,"safra-mcp-plan-constraints":false,"safra-activity-routing":false,"safra-setup-guide-navigation":false,"safra-flight-departure-date":false}},
  "rewrites":[{"source":"/mcp","destination":"/api/mcp"},{"source":"/","destination":"/api/mcp"}]}
