@@ -219,13 +219,37 @@ async function packages(a={}){
     ...((a.query||budget!==undefined)&&!out.length?{fallback_note:a.language==="ar"?"لم نجد باقة مطابقة.":"No matching package."}:{}),
     note:"Indicative per-person budgets. "+DISCLAIMER};
 }
+// Only an omitted departure_date means a search across dates. Round-trip in UTC
+// because Date accepts some impossible days by rolling into the next month.
+function flightDate({departure_date:iso,language}){
+  if(iso===undefined) return null;
+  if(typeof iso==="string" && /^(?!0000)\d{4}-\d{2}-\d{2}$/.test(iso)){
+    const day=new Date(iso+"T00:00:00Z");
+    if(Number.isFinite(day.getTime()) && day.toISOString().slice(0,10)===iso)
+      return {iso,ddmm:iso.slice(8)+iso.slice(5,7)};
+  }
+  const message=language==="ar"
+    ? "أدخل تاريخ مغادرة صحيحًا بصيغة YYYY-MM-DD أو احذف الحقل للبحث من دون تاريخ."
+    : "Enter a valid departure date in YYYY-MM-DD format or omit the field to search without a date.";
+  throw Object.assign(new Error(message),{code:-32602});
+}
+
+function flightDateNote(date,routed,ar){
+  if(!date) return ar ? "لم تُحدّد تاريخ المغادرة. اختره على موقع شريك الحجز."
+    : "No departure date selected. Choose one on the partner site.";
+  if(!routed) return ar ? `أدخل تاريخ المغادرة كاملًا (${date.iso}) على موقع شريك الحجز.`
+    : `Enter the full departure date (${date.iso}) on the partner site.`;
+  return ar ? `ينقل الرابط اليوم والشهر فقط. راجع تاريخ المغادرة كاملًا (${date.iso})، بما في ذلك السنة، على Aviasales.`
+    : `The link carries only the day and month. Check the full departure date (${date.iso}), including the year, on Aviasales.`;
+}
+
 function aviasales(origin,dest,date,pax=1){
   const o=(origin||"DXB").toUpperCase(), d=(dest||"TBS").toUpperCase();
-  let ddmm=""; if(date){const m=String(date).match(/(\d{4})-(\d{2})-(\d{2})/); if(m) ddmm=m[3]+m[2];}
+  const ddmm=date?.ddmm ?? "";
   return `https://www.aviasales.com/search/${o}${ddmm}${d}${Math.min(Math.max(Number(pax)||1,1),9)}?marker=${MARKER}`;
 }
 const validCode = v => /^[A-Za-z]{3}$/.test(String(v||"").trim()) ? String(v).trim().toUpperCase() : null;
-async function flights(a={}){
+async function flights(a={},date=flightDate(a)){
   const p=await data("prices").catch(()=>null);
   const dd=await data("destinations").catch(()=>null);
   const resolve=async (value,explicit)=>{
@@ -252,7 +276,7 @@ async function flights(a={}){
   const fares=Array.isArray(p?.flights)?p.flights:null;
   const cached=!exactRoute || !fares ? [] : fares.filter(f=>
     f.origin_airport===ocode && f.destination_airport===code &&
-    (!a.departure_date || f.date===a.departure_date))
+    (!date || f.date===date.iso))
     .sort((x,y)=>x.price_aed-y.price_aed).slice(0,10)
     .map(f=>({from:f.origin_airport,to:f.destination_airport,city_en:f.city_en,airline:f.airline_name,
       cached_from_aed:f.price_aed,date:f.date,direct:f.direct,booking_link:f.link}));
@@ -265,11 +289,12 @@ async function flights(a={}){
     cacheNote=ar ? "تعذّر تحميل الأسعار المحفوظة. تحقّق من الرحلات لدى شريك الحجز."
       : "Cached fares could not be loaded. Check current flights with the booking partner.";
   }else if(!cached.length){
-    cacheNote=ar ? `لا يوجد سعر محفوظ يطابق المطارين${a.departure_date?" وتاريخ المغادرة":""}. قد تتوفر رحلات. تحقّق لدى شريك الحجز.`
-      : `No cached fare matches these airports${a.departure_date?" and departure date":""}. Flights may still be available. Check with the booking partner.`;
+    cacheNote=ar ? `لا يوجد سعر محفوظ يطابق المطارين${date?" وتاريخ المغادرة":""}. قد تتوفر رحلات. تحقّق لدى شريك الحجز.`
+      : `No cached fare matches these airports${date?" and departure date":""}. Flights may still be available. Check with the booking partner.`;
   }
   const generic=`https://www.aviasales.com/?marker=${MARKER}`;
-  return {search_link:(ocode&&code)?aviasales(ocode,code,a.departure_date,a.passengers):generic,
+  return {search_link:(ocode&&code)?aviasales(ocode,code,date,a.passengers):generic,
+    requested_departure_date:date?.iso ?? null, date_note:flightDateNote(date,exactRoute,ar),
     search_link_type:(ocode&&code)?"route":"generic_fallback",
     origin_code:ocode,destination_code:code,origin_defaulted_to_dubai:originDefaulted,
     ...(unresolved.length?{unresolved_places:unresolved,
@@ -309,10 +334,11 @@ async function extras(a={}){
 }
 async function plan(a={}){
   const budget=budgetCap(a);
+  const date=flightDate(a);
   const filtered=budget!==undefined || a.month!==undefined;
   const dest=await destinations({query:a.destination,language:a.language,month:a.month,max_budget_aed:budget,limit:3});
   let [pkg,fl,ho,ac]=await Promise.all([
-    packages({query:a.destination,max_budget_aed:budget,language:a.language}),flights(a),hotels(a),activities(a)]);
+    packages({query:a.destination,max_budget_aed:budget,language:a.language}),flights(a,date),hotels(a),activities(a)]);
   // Only packages may broaden the place search. Keep the per-person cap.
   let packagesAreAlternatives=false;
   if(a.destination && !pkg.results.length){
@@ -337,14 +363,15 @@ async function plan(a={}){
 
 const S=(props,required=[])=>({type:"object",properties:props,required,additionalProperties:false});
 const lang={language:{type:"string",enum:["en","ar"],description:"Reply/link language: en for English, ar for Arabic"}};
+const departureDateField={type:"string",format:"date",description:"Optional Gregorian departure date YYYY-MM-DD. Omit if unknown. Show date_note with the flight link because it does not encode a year."};
 export const TOOLS=[
  {name:"search_destinations",description:"Search SAFRA's 276 destinations by name/country, peak month (1-12) and indicative budget (AED). Returns SAFRA guide links.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({query:{type:"string",description:"Free-text search, e.g. beach, honeymoon, family, or a place name"},month:{type:"integer",minimum:1,maximum:12,description:"Travel month 1-12"},max_budget_aed:{type:"number",minimum:0,description:"Indicative maximum budget in AED"},limit:{type:"integer",description:"Max results to return"},...lang})},
  {name:"search_packages",description:"SAFRA ready-made package ideas with indicative per-person AED budgets.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({query:{type:"string",description:"Destination or free-text search, e.g. Georgia, honeymoon"},max_budget_aed:{type:"number",minimum:0,description:"Indicative maximum budget per person in AED"},...lang})},
- {name:"search_flights",description:"Flight search link (Aviasales, SAFRA affiliate) plus cached SAFRA fares. Origin/destination city or airport code, departure_date YYYY-MM-DD.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({origin:{type:"string",description:"Departure city name, e.g. Dubai"},destination:{type:"string",description:"Arrival city or country name, e.g. Tbilisi, Bali"},origin_code:{type:"string",description:"IATA airport code for origin, e.g. DXB"},destination_code:{type:"string",description:"IATA airport code for destination, e.g. TBS"},departure_date:{type:"string",description:"Departure date YYYY-MM-DD"},passengers:{type:"integer",description:"Number of travellers"},...lang})},
+ {name:"search_flights",description:"Flight search link (Aviasales, SAFRA affiliate) plus cached SAFRA fares. Origin/destination city or airport code, departure_date YYYY-MM-DD.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({origin:{type:"string",description:"Departure city name, e.g. Dubai"},destination:{type:"string",description:"Arrival city or country name, e.g. Tbilisi, Bali"},origin_code:{type:"string",description:"IATA airport code for origin, e.g. DXB"},destination_code:{type:"string",description:"IATA airport code for destination, e.g. TBS"},departure_date:departureDateField,passengers:{type:"integer",description:"Number of travellers"},...lang})},
  {name:"search_hotels",description:"Hotel search links (Klook, SAFRA affiliate) with indicative nightly AED for Tbilisi, Baku, Maldives, Bali, Cairo, Dubai.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Dubai, Bali, Georgia"},checkin:{type:"string",description:"Check-in date YYYY-MM-DD"},checkout:{type:"string",description:"Check-out date YYYY-MM-DD"},guests:{type:"integer",description:"Number of guests"},...lang})},
  {name:"search_activities",description:"Tours/activities search link (Klook, SAFRA affiliate) for a destination.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Dubai, Bali, Georgia"},...lang})},
  {name:"search_extras",description:"Travel extras partners: esim, transfers, cars, tours, flights, compensation, storage.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({category:{type:"string",enum:["esim","transfers","cars","tours","flights","compensation","storage"],description:"Type of travel extra"},query:{type:"string",description:"Free-text search, e.g. esim, airport transfer"},...lang})},
- {name:"plan_trip",description:"One-call trip plan: destination, packages, flights, hotels, activities links for a destination/month/budget.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Tbilisi, Bali, Maldives"},origin:{type:"string",description:"Departure city name, e.g. Dubai"},month:{type:"integer",minimum:1,maximum:12,description:"Travel month 1-12"},budget_aed:{type:"number",minimum:0,description:"Indicative budget in AED"},departure_date:{type:"string",description:"Departure date YYYY-MM-DD"},passengers:{type:"integer",description:"Number of travellers"},...lang})},
+ {name:"plan_trip",description:"One-call trip plan: destination, packages, flights, hotels, activities links for a destination/month/budget.",annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true},inputSchema:S({destination:{type:"string",description:"City or country name, e.g. Tbilisi, Bali, Maldives"},origin:{type:"string",description:"Departure city name, e.g. Dubai"},month:{type:"integer",minimum:1,maximum:12,description:"Travel month 1-12"},budget_aed:{type:"number",minimum:0,description:"Indicative budget in AED"},departure_date:departureDateField,passengers:{type:"integer",description:"Number of travellers"},...lang})},
 ];
 const HANDLERS={search_destinations:destinations,search_packages:packages,search_flights:flights,
   search_hotels:hotels,search_activities:activities,search_extras:extras,plan_trip:plan};

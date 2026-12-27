@@ -144,6 +144,55 @@ document.addEventListener('DOMContentLoaded', function () {
  });
 });
 
+// Aviasales links carry DDMM. Keep the full departure visible on Safra.
+document.addEventListener('DOMContentLoaded', function () {
+  var field = document.querySelector('#search-form #search-date, #flight-search #fs-date');
+  if (!field) return;
+  var flights = field.id === 'search-date' && document.querySelector('.tab[data-tab="flights"]');
+  var ar = location.pathname.indexOf('/en/') === -1;
+  var note = document.createElement('div');
+  note.className = 'departure-check';
+  note.id = field.id + '-check';
+  note.lang = ar ? 'ar' : 'en';
+  note.dir = ar ? 'rtl' : 'ltr';
+  note.setAttribute('role', 'status');
+  field.form.insertAdjacentElement('afterend', note);
+  field.setAttribute('aria-describedby', note.id);
+
+  function update() {
+    var active = !flights || flights.classList.contains('active');
+    var iso = active && field.value;
+    var day = iso && new Date(iso + 'T00:00:00Z');
+    // Cover extended years and browsers that render date fields as plain text.
+    var invalid = iso && (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(iso) ||
+      !Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== iso);
+    field.setCustomValidity(invalid ? (ar ? 'أدخل تاريخ مغادرة صحيحًا بصيغة YYYY-MM-DD.' :
+      'Enter a valid departure date in YYYY-MM-DD format.') : '');
+    if (!iso || !field.validity.valid) {
+      note.textContent = '';
+      return;
+    }
+    if (note.firstChild && note.firstChild.dateTime === iso) return;
+    var time = document.createElement('time');
+    time.dateTime = iso;
+    time.textContent = (ar ? 'المغادرة · ' : 'Departure · ') + day.toLocaleDateString(ar ? 'ar-EG' : 'en-GB', {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+    });
+    note.textContent = '';
+    note.append(time, ar
+      ? ' ينقل الرابط اليوم والشهر فقط. تحقّق من السنة على\u00a0Aviasales.'
+      : ' The link includes only the day and month. Check the year on\u00a0Aviasales.');
+  }
+  field.addEventListener('input', update);
+  field.addEventListener('change', update);
+  field.form.addEventListener('reset', function () { setTimeout(update, 0); });
+  if (flights) document.querySelectorAll('.tab[data-tab]').forEach(function (tab) {
+    tab.addEventListener('click', update);
+  });
+  window.addEventListener('pageshow', update);
+  update();
+});
+
 // --- v3: destination directory search/filter ---
 document.addEventListener('DOMContentLoaded', function () {
  var input = document.getElementById('dest-search');
