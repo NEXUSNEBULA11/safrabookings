@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // --- v2: search tabs, currency converter, mailto forms ---
 document.addEventListener('DOMContentLoaded', function () {
- // Search tabs -> provider public search (no affiliate parameters yet).
+ // Search tabs and partner handoffs.
  var tabs = document.querySelectorAll('.tab[data-tab]');
  var form = document.getElementById('search-form');
  var btn = document.getElementById('search-btn');
@@ -90,16 +90,44 @@ document.addEventListener('DOMContentLoaded', function () {
  var destEl = document.getElementById('search-dest');
  var dest = destEl.value.trim();
  var fromEl = document.getElementById('search-from');
- var date = document.getElementById('search-date').value;
- var ret = document.getElementById('search-return').value;
- var win = window.open('about:blank', '_blank');
+ var win;
+ function routeError() {
+   if (win) win.close();
+   if (mode === 'flights') note.textContent = ar
+     ? 'اختر مطارين مختلفين من الاقتراحات أو أدخل رمز كل مطار من ثلاثة أحرف.'
+     : 'Choose two different airports from the suggestions or enter their three-letter codes.';
+ }
+ if (mode === 'flights') {
+   var from = fromEl.value.trim(), date = field.value, ret = back.value;
+   if (!updateDates()) { form.reportValidity(); return; }
+   if (!from || !dest || typeof window.SAFRA_RESOLVE_CODE !== 'function') {
+     routeError();
+     return;
+   }
+ }
+ win = window.open('about:blank', '_blank');
  function go(url){ if(win) win.location=url; else window.open(url,'_blank','noopener'); }
- if (mode === 'flights' && window.SAFRA_RESOLVE_CODE) {
- Promise.all([window.SAFRA_RESOLVE_CODE(fromEl), window.SAFRA_RESOLVE_CODE(destEl)]).then(function(codes){
- var ddmm = date ? date.slice(8,10)+date.slice(5,7) : '';
- var path = (codes[0]||'DXB') + ddmm + (codes[1]||'TBS') + '1';
- go('https://www.aviasales.com/search/' + path + '?marker=743296.Zze62fdd80fa6043d88efd8c6-743296');
- });
+ if (mode === 'flights') {
+   function ddmm(iso) { return iso ? iso.slice(8) + iso.slice(5,7) : ''; }
+   Promise.resolve().then(function () {
+     return Promise.all([window.SAFRA_RESOLVE_CODE(fromEl), window.SAFRA_RESOLVE_CODE(destEl)]);
+   }).then(function (codes) {
+     if (mode !== 'flights' || from !== fromEl.value.trim() || dest !== destEl.value.trim() ||
+         date !== field.value || ret !== back.value) {
+       if (win) win.close();
+       return;
+     }
+     if (!codes.every(function (code) { return typeof code === 'string' && /^[A-Z]{3}$/.test(code); }) ||
+         codes[0] === codes[1]) {
+       routeError();
+       return;
+     }
+     // Aviasales uses FROM + DDMM + TO + optional DDMM + one adult.
+     var path = codes[0] + ddmm(date) + codes[1] + ddmm(ret) + '1';
+     var url = date ? 'https://www.aviasales.com/search/' + path + '?'
+                    : 'https://www.aviasales.com/?params=' + path + '&';
+     go(url + 'marker=743296.Zze62fdd80fa6043d88efd8c6-743296');
+   }, routeError);
  } else if (mode === 'hotels') {
  var hk = Object.keys(window.SAFRA_KLOOK_HOTELS||{}).find(function(k){return dest.toLowerCase().indexOf(k)!==-1;});
  go(hk ? window.SAFRA_KLOOK_HOTELS[hk] : (window.SAFRA_KLOOK_GENERIC||'https://klook.tpo.lu/uxYAWJmm'));
@@ -142,13 +170,11 @@ document.addEventListener('DOMContentLoaded', function () {
  encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
  });
  });
-});
 
-// Aviasales links carry DDMM. Keep the full departure visible on Safra.
-document.addEventListener('DOMContentLoaded', function () {
+  // Keep full flight dates visible before handoff. Airlines has departure only.
   var field = document.querySelector('#search-form #search-date, #flight-search #fs-date');
   if (!field) return;
-  var flights = field.id === 'search-date' && document.querySelector('.tab[data-tab="flights"]');
+  var back = form && document.getElementById('search-return');
   var ar = location.pathname.indexOf('/en/') === -1;
   var note = document.createElement('div');
   note.className = 'departure-check';
@@ -157,40 +183,92 @@ document.addEventListener('DOMContentLoaded', function () {
   note.dir = ar ? 'rtl' : 'ltr';
   note.setAttribute('role', 'status');
   field.form.insertAdjacentElement('afterend', note);
-  field.setAttribute('aria-describedby', note.id);
 
-  function update() {
-    var active = !flights || flights.classList.contains('active');
-    var iso = active && field.value;
-    var day = iso && new Date(iso + 'T00:00:00Z');
-    // Cover extended years and browsers that render date fields as plain text.
-    var invalid = iso && (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(iso) ||
-      !Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== iso);
-    field.setCustomValidity(invalid ? (ar ? 'أدخل تاريخ مغادرة صحيحًا بصيغة YYYY-MM-DD.' :
-      'Enter a valid departure date in YYYY-MM-DD format.') : '');
-    if (!iso || !field.validity.valid) {
-      note.textContent = '';
-      return;
-    }
-    if (note.firstChild && note.firstChild.dateTime === iso) return;
+  function validDate(iso) {
+    if (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+    var day = new Date(iso + 'T00:00:00Z');
+    return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === iso;
+  }
+
+  function formatDate(day, month) {
+    return day.toLocaleDateString(ar ? 'ar-EG' : 'en-GB', {
+      day: 'numeric', month: month, year: 'numeric', timeZone: 'UTC'
+    });
+  }
+
+  function dateLabel(iso, label, month) {
     var time = document.createElement('time');
     time.dateTime = iso;
-    time.textContent = (ar ? 'المغادرة · ' : 'Departure · ') + day.toLocaleDateString(ar ? 'ar-EG' : 'en-GB', {
-      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
-    });
-    note.textContent = '';
-    note.append(time, ar
-      ? ' ينقل الرابط اليوم والشهر فقط. تحقّق من السنة على\u00a0Aviasales.'
-      : ' The link includes only the day and month. Check the year on\u00a0Aviasales.');
+    time.textContent = label + ' · ' + formatDate(new Date(iso + 'T00:00:00Z'), month);
+    return time;
   }
-  field.addEventListener('input', update);
-  field.addEventListener('change', update);
-  field.form.addEventListener('reset', function () { setTimeout(update, 0); });
-  if (flights) document.querySelectorAll('.tab[data-tab]').forEach(function (tab) {
-    tab.addEventListener('click', update);
+
+  function rangeError(last) {
+    return (ar ? 'اختر تاريخًا من اليوم حتى ' : 'Choose a date from today through ') + formatDate(last, 'long') + '.';
+  }
+
+  var displayedReturn;
+  function updateDates() {
+    var out = mode === 'flights' ? field.value : '';
+    var ret = mode === 'flights' && back ? back.value : '';
+    var outError = out && !validDate(out) ? (ar ? 'أدخل تاريخ مغادرة صحيحًا بصيغة YYYY-MM-DD.' :
+      'Enter a valid departure date in YYYY-MM-DD format.') : '';
+    var retError = ret && !validDate(ret) ? (ar ? 'أدخل تاريخ عودة صحيحًا بصيغة YYYY-MM-DD.' :
+      'Enter a valid return date in YYYY-MM-DD format.') : '';
+
+    // The homepage link has no year. Allow only one occurrence of each DDMM
+    // from the traveller's local today up to (but excluding) its anniversary.
+    if (back && (out || ret)) {
+      var now = new Date();
+      var today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10);
+      var last = new Date(Date.UTC(now.getFullYear() + 1, now.getMonth(), now.getDate() - 1));
+      var limit = last.toISOString().slice(0, 10);
+      if (!out) outError = ar ? 'اختر تاريخ المغادرة أولًا.' : 'Choose a departure date first.';
+      else if (!outError && (out < today || out > limit)) outError = rangeError(last);
+      if (ret && !retError) {
+        if (out && !outError && ret < out) retError = ar ? 'لا يمكن أن تسبق العودة تاريخ المغادرة.' :
+          'Return must be on or after departure.';
+        else if (ret < today || ret > limit) retError = rangeError(last);
+      }
+    }
+
+    field.setCustomValidity(outError);
+    if (back) back.setCustomValidity(retError);
+    if (!field.validity.valid || (back && !back.validity.valid)) {
+      note.textContent = outError || retError;
+      return false;
+    }
+    if (note.firstChild && note.firstChild.dateTime === out && displayedReturn === ret) return true;
+    displayedReturn = ret;
+    note.textContent = '';
+    if (!out) return true;
+    var month = ret && !ar ? 'short' : 'long';
+    note.append(dateLabel(out, ar ? 'المغادرة' : (ret ? 'Depart' : 'Departure'), month));
+    if (ret) note.append(' ', dateLabel(ret, ar ? 'العودة' : 'Return', month));
+    note.append(ar
+      ? (ret ? ' لا يتضمّن الرابط السنة. تحقّق من تاريخَي الذهاب والعودة كاملَين على\u00a0Aviasales.'
+             : ' ينقل الرابط اليوم والشهر فقط. تحقّق من السنة على\u00a0Aviasales.')
+      : (ret ? ' The link omits the year. Confirm both full dates on\u00a0Aviasales.'
+             : ' The link includes only the day and month. Check the year on\u00a0Aviasales.'));
+    return true;
+  }
+  [field, back].forEach(function (input) {
+    if (!input) return;
+    input.setAttribute('aria-describedby', note.id);
+    input.addEventListener('input', updateDates);
+    input.addEventListener('change', updateDates);
   });
-  window.addEventListener('pageshow', update);
-  update();
+  field.form.addEventListener('reset', function () { setTimeout(updateDates, 0); });
+  if (back) {
+    tabs.forEach(function (tab) { tab.addEventListener('click', updateDates); });
+    ['search-from', 'search-dest'].forEach(function (id) {
+      var airport = document.getElementById(id);
+      airport.addEventListener('input', updateDates);
+      airport.addEventListener('change', updateDates);
+    });
+  }
+  window.addEventListener('pageshow', updateDates);
+  updateDates();
 });
 
 // --- v3: destination directory search/filter ---
