@@ -553,7 +553,8 @@ nav.main .nav-link[aria-current="page"]::after{content:"";position:absolute;inse
 @media(max-width:1080px){
   .nav{gap:9px;min-height:64px}
   .burger{display:grid}
-  nav.main{position:absolute;top:calc(100% + 8px);inset-inline:12px;margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 26px 60px rgba(18,38,52,.24);padding:12px;max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:95}
+  /* Hide the drawer immediately on close so its links cannot take focus or intercept taps. */
+  nav.main{position:absolute;top:calc(100% + 8px);inset-inline:12px;margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 26px 60px rgba(18,38,52,.24);padding:12px;max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s;z-index:95}
   nav.main.open{opacity:1;visibility:visible;transform:none}
   .nav-primary{flex-direction:column;align-items:stretch;gap:2px}
   .nav-primary>li{position:static}
@@ -561,9 +562,9 @@ nav.main .nav-link[aria-current="page"]::after{content:"";position:absolute;inse
   nav.main .nav-link[aria-current="page"]{background:var(--signal-soft)}
   nav.main .nav-link[aria-current="page"]::after{display:none}
   .nav-more-btn{display:none!important}
-  .nav-dropdown{position:static;min-width:0;opacity:1;visibility:visible;transform:none;border:0;box-shadow:none;padding:0;background:transparent}
+  nav.main .nav-more .nav-dropdown{position:static;min-width:0;opacity:1;visibility:inherit;transform:none;transition:none;border:0;box-shadow:none;padding:0;background:transparent}
   .nav-dropdown::before{content:attr(data-label);position:static;display:block;height:auto;margin:14px 14px 5px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-  .nav-scrim{display:block;position:fixed;inset:64px 0 0;background:rgba(10,28,36,.42);border:0;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:-1;cursor:pointer}
+  .nav-scrim{display:block;position:fixed;inset:64px 0 0;background:rgba(10,28,36,.42);border:0;opacity:0;visibility:hidden;transition:opacity .2s;z-index:-1;cursor:pointer}
   body.nav-open .nav-scrim{opacity:1;visibility:visible}
   body.nav-open{overflow:hidden}
 }
