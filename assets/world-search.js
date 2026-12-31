@@ -4,6 +4,44 @@ window.SAFRA_WORLD_DEST=[{"slug":"riyadh","en":"Riyadh","ar":"الرياض","cou
 window.SAFRA_KLOOK_GENERIC='https://klook.tpo.lu/uxYAWJmm';
 window.SAFRA_KLOOK_HOTELS={tbilisi:'https://klook.tpo.lu/ysOoZSQ3',dubai:'https://klook.tpo.lu/9GLfJBZZ',baku:'https://klook.tpo.lu/IlqVPwD8',maldives:'https://klook.tpo.lu/RqWRhn4h',male:'https://klook.tpo.lu/RqWRhn4h',bali:'https://klook.tpo.lu/iQu3asKh',bangkok:'https://klook.tpo.lu/y3cgpyWC',istanbul:'https://klook.tpo.lu/T8AoyzYs',cairo:'https://klook.tpo.lu/dyOgVaXl'};
 window.SAFRA_KLOOK_ACT={tbilisi:'https://klook.tpo.lu/uGjTlmxH',georgia:'https://klook.tpo.lu/uGjTlmxH',baku:'https://klook.tpo.lu/XbcVmLcx',azerbaijan:'https://klook.tpo.lu/XbcVmLcx',maldives:'https://klook.tpo.lu/eqnKshg5',bali:'https://klook.tpo.lu/ihBORcZO',bangkok:'https://klook.tpo.lu/P7mnzdT8',thailand:'https://klook.tpo.lu/P7mnzdT8',istanbul:'https://klook.tpo.lu/SbBqlWdd',turkey:'https://klook.tpo.lu/SbBqlWdd',cairo:'https://klook.tpo.lu/iKaDGx3s',egypt:'https://klook.tpo.lu/iKaDGx3s'};
+// Shared activity destination lookup for both languages and both search surfaces.
+// Match whole tokens, including the Arabic conjunction و when attached to an alias.
+window.SAFRA_RESOLVE_ACTIVITY_URL=function(query){
+  var links=window.SAFRA_KLOOK_ACT||{}, matches=[];
+  var arabic={
+    tbilisi:['تبليسي','تبيليسي'],georgia:['جورجيا'],baku:['باكو'],azerbaijan:['أذربيجان'],
+    maldives:['المالديف','مالديف'],bali:['بالي'],bangkok:['بانكوك'],thailand:['تايلاند'],
+    istanbul:['إسطنبول','اسطنبول'],turkey:['تركيا'],cairo:['القاهرة','قاهره','القاهره'],egypt:['مصر']
+  };
+  function normalize(value){
+    return String(value||'').normalize('NFKC').toLowerCase()
+      .replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  }
+  // An explicitly selected/catalogued city is more specific than its country.
+  // Do not redirect an unsupported city via a country alias (e.g. Batumi → Tbilisi).
+  var parts=String(query||'').split(/[,،]/);
+  if(parts.length>1){
+    var city=normalize(parts[0]);
+    var place=(window.SAFRA_WORLD_DEST||[]).find(function(item){
+      return normalize(item.en)===city||normalize(item.ar)===city;
+    });
+    var supported=Object.keys(links).some(function(key){
+      return normalize(key)===city||(arabic[key]||[]).some(function(alias){return normalize(alias)===city;});
+    });
+    // Maldives is an existing country-wide collection, including Malé.
+    if(place&&!supported&&place.country_en!=='Maldives')return window.SAFRA_KLOOK_GENERIC;
+  }
+  var tokens=normalize(query).split(/\s+/);
+  Object.keys(links).forEach(function(key){
+    var hit=tokens.indexOf(normalize(key))!==-1||(arabic[key]||[]).some(function(alias){
+      var name=normalize(alias);
+      return tokens.indexOf(name)!==-1||tokens.indexOf('و'+name)!==-1;
+    });
+    if(hit&&matches.indexOf(links[key])===-1)matches.push(links[key]);
+  });
+  return matches.length===1?matches[0]:window.SAFRA_KLOOK_GENERIC;
+};
 (function(){
   var timer=null;
   function places(term){
