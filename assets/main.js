@@ -272,32 +272,97 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 // --- v3: destination directory search/filter ---
-document.addEventListener('DOMContentLoaded', function () {
- var input = document.getElementById('dest-search');
- if (!input) return;
- var cards = Array.prototype.slice.call(document.querySelectorAll('.dir-card'));
- var regions = Array.prototype.slice.call(document.querySelectorAll('[data-region]'));
- var count = document.getElementById('dest-count');
- function apply() {
- var q = input.value.trim().toLowerCase();
- var visible = 0;
- cards.forEach(function (c) {
- var show = !q || c.getAttribute('data-search').indexOf(q) !== -1;
- c.style.display = show ? '' : 'none';
- if (show) visible++;
- });
- regions.forEach(function (r) {
- var any = Array.prototype.some.call(r.querySelectorAll('.dir-card'),
- function (c) { return c.style.display !== 'none'; });
- r.style.display = any ? '' : 'none';
- });
- if (count) count.textContent = q
- ? (document.documentElement.lang==='en' ? ('Found ' + visible + ' matching destinations') : ('لقينا ' + visible + ' وجهة مطابقة لبحثك'))
- : (document.documentElement.lang==='en' ? ('All destinations: ' + cards.length) : ('كل الوجهات: ' + cards.length + ' وجهة'));
- }
- input.addEventListener('input', apply);
- apply();
-});
+// Search, season and smart controls all update the same cards and counts.
+function bindSafraDirectory(cards, season, ui, favs, labels) {
+  var search = document.getElementById('dest-search');
+  var count = document.getElementById('dest-count');
+  var summary = ui.querySelector('[data-f-count]');
+  var regions = document.querySelectorAll('[data-region]');
+  var buttons = season.querySelectorAll('button');
+  var all = season.querySelector('[data-month="0"]');
+  var best = season.parentNode.querySelector('[data-best-now]');
+  var bestMonth = season.parentNode.querySelector('h3 [data-current-month]');
+  var bySlug = new Map();
+  SAFRA_DEST.forEach(function (d) { bySlug.set(d.slug, d); });
+
+  function control(name) { return ui.querySelector('[data-f="' + name + '"]'); }
+  var favourites = control('fav');
+  var months = [];
+  function selectPeriod(button) {
+    months = button === all ? [] : (button.dataset.season || button.dataset.month).split(',');
+    buttons.forEach(function (b) {
+      b.classList.toggle('active', b === button);
+      b.setAttribute('aria-pressed', String(b === button));
+    });
+  }
+
+  function apply() {
+    var query = search.value.trim().toLowerCase();
+    var budget = Number(control('budget').value);
+    var flight = Number(control('flight').value);
+    var visa = control('visa').value;
+    var style = control('style').value;
+    var filtered = query || months.length || budget || flight !== 99 || visa || style || favourites.checked;
+    var visible = 0;
+    cards.forEach(function (card) {
+      var slug = card.dataset.slug;
+      var d = bySlug.get(slug);
+      var meta = SAFRA_META[slug] || [];
+      // Dubai has a known zero-hour flight. Missing data cannot satisfy an active limit.
+      var hours = SAFRA_FLIGHT[slug];
+      if (hours == null && d) hours = d.flight;
+      var peak = (card.dataset.peak || '').split(',');
+      var show = (!query || (card.dataset.search || '').toLowerCase().indexOf(query) !== -1)
+        && (!months.length || months.some(function (m) { return peak.indexOf(m) !== -1; }))
+        && (!budget || (d && Number.isFinite(d.lo) && d.lo >= 0 && d.lo <= budget))
+        && (flight === 99 || (Number.isFinite(hours) && hours >= 0 && hours <= flight))
+        && (!visa || meta[0] === visa)
+        && (!style || (meta[1] || []).indexOf(style) !== -1)
+        && (!favourites.checked || favs.indexOf(slug) !== -1);
+      card.style.display = show ? '' : 'none';
+      card.dataset.smartShow = show ? '1' : '0';
+      if (show) visible++;
+    });
+    regions.forEach(function (region) {
+      region.style.display = region.querySelector('[data-smart-show="1"]') ? '' : 'none';
+    });
+
+    // Keep unfiltered recommendations separate from search results.
+    if (best) best.style.display = filtered ? 'none' : '';
+    if (bestMonth) bestMonth.parentNode.style.display = filtered ? 'none' : '';
+    var en = document.documentElement.lang === 'en';
+    var result = en ? visible + (visible === 1 ? ' matching destination' : ' ' + labels.results)
+                    : 'الوجهات المطابقة (' + visible + ')';
+    if (!visible) result += en ? '. Change or clear the filters.' : '. غيّر خيارات البحث أو امسحها.';
+    count.textContent = filtered ? result : (en ? 'All destinations: ' + visible : 'كل الوجهات: ' + visible + ' وجهة');
+    summary.textContent = result;
+  }
+
+  search.addEventListener('input', apply);
+  season.addEventListener('click', function (event) {
+    var button = event.target.closest('button[data-month], button[data-season]');
+    if (!button) return;
+    selectPeriod(button);
+    apply();
+  });
+  ui.addEventListener('change', apply);
+  ui.querySelector('[data-f-clear]').addEventListener('click', function () {
+    ui.querySelectorAll('select').forEach(function (s) { s.selectedIndex = 0; });
+    favourites.checked = false;
+    selectPeriod(all);
+    search.value = '';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  all.classList.add('light');
+  selectPeriod(all);
+  apply();
+  return function onFavouriteChange() {
+    if (favourites.checked) {
+      apply();
+      favourites.focus();
+    }
+  };
+}
 
 // --- v4: reveal animations, counters, sticky mobile CTA, nav polish ---
 document.documentElement.classList.add('js');
@@ -461,7 +526,7 @@ window.__safraLangHook = function (l) {
 };
 if (window.__safraApplyLang) window.__safraApplyLang(window.__safraLang());
 
-// v6 seasonality: month filter, best-right-now, where-this-month.
+// v6 seasonality: best-right-now, where-this-month.
 var SAFRA_DEST=[{"slug": "dubai", "en": "Dubai", "ar": "دبي", "peak": [11, 12, 1, 2, 3], "lo": 900, "hi": 2200}, {"slug": "abu-dhabi", "en": "Abu Dhabi", "ar": "أبوظبي", "peak": [11, 12, 1, 2, 3], "lo": 800, "hi": 2000}, {"slug": "saudi", "en": "Saudi Arabia", "ar": "السعودية", "peak": [11, 12, 1, 2, 3], "lo": 1800, "hi": 4000}, {"slug": "qatar", "en": "Qatar", "ar": "قطر", "peak": [11, 12, 1, 2, 3], "lo": 1500, "hi": 3500}, {"slug": "oman", "en": "Oman", "ar": "عُمان", "peak": [10, 11, 12, 1, 2, 3], "lo": 1500, "hi": 3500}, {"slug": "kuwait", "en": "Kuwait", "ar": "الكويت", "peak": [11, 12, 1, 2, 3], "lo": 1200, "hi": 3000}, {"slug": "bahrain", "en": "Bahrain", "ar": "البحرين", "peak": [11, 12, 1, 2, 3], "lo": 1200, "hi": 3000}, {"slug": "jordan", "en": "Jordan", "ar": "الأردن", "peak": [3, 4, 5, 9, 10, 11], "lo": 2000, "hi": 4000}, {"slug": "lebanon", "en": "Lebanon", "ar": "لبنان", "peak": [4, 5, 6, 9, 10], "lo": 2000, "hi": 4000}, {"slug": "turkey", "en": "Turkey", "ar": "تركيا", "peak": [4, 5, 6, 9, 10], "lo": 2500, "hi": 4500}, {"slug": "egypt", "en": "Egypt", "ar": "مصر", "peak": [10, 11, 12, 1, 2, 3, 4], "lo": 2000, "hi": 4000}, {"slug": "georgia", "en": "Georgia", "ar": "جورجيا", "peak": [5, 6, 7, 8, 9, 10], "lo": 2800, "hi": 4500}, {"slug": "azerbaijan", "en": "Azerbaijan", "ar": "أذربيجان", "peak": [4, 5, 6, 9, 10], "lo": 2200, "hi": 3800}, {"slug": "thailand", "en": "Thailand", "ar": "تايلاند", "peak": [11, 12, 1, 2], "lo": 3000, "hi": 5500}, {"slug": "malaysia", "en": "Malaysia", "ar": "ماليزيا", "peak": [12, 1, 2, 6, 7, 8], "lo": 2800, "hi": 5000}, {"slug": "singapore", "en": "Singapore", "ar": "سنغافورة", "peak": [2, 3, 4, 7, 8], "lo": 3500, "hi": 6500}, {"slug": "bali", "en": "Bali", "ar": "بالي", "peak": [4, 5, 6, 7, 8, 9, 10], "lo": 3500, "hi": 6000}, {"slug": "vietnam", "en": "Vietnam", "ar": "فيتنام", "peak": [11, 12, 1, 2, 3, 4], "lo": 2800, "hi": 5000}, {"slug": "philippines", "en": "Philippines", "ar": "الفلبين", "peak": [12, 1, 2, 3, 4], "lo": 3000, "hi": 5500}, {"slug": "india", "en": "India", "ar": "الهند", "peak": [11, 12, 1, 2, 3], "lo": 2000, "hi": 4500}, {"slug": "sri-lanka", "en": "Sri Lanka", "ar": "سريلانكا", "peak": [12, 1, 2, 3], "lo": 2500, "hi": 5000}, {"slug": "japan", "en": "Japan", "ar": "اليابان", "peak": [3, 4, 10, 11], "lo": 6000, "hi": 11000}, {"slug": "south-korea", "en": "South Korea", "ar": "كوريا الجنوبية", "peak": [4, 5, 9, 10], "lo": 4500, "hi": 8000}, {"slug": "spain", "en": "Spain", "ar": "إسبانيا", "peak": [5, 6, 9, 10], "lo": 4500, "hi": 8000}, {"slug": "italy", "en": "Italy", "ar": "إيطاليا", "peak": [5, 6, 9, 10], "lo": 4500, "hi": 8500}, {"slug": "greece", "en": "Greece", "ar": "اليونان", "peak": [5, 6, 9, 10], "lo": 4000, "hi": 7500}, {"slug": "uk", "en": "United Kingdom", "ar": "بريطانيا", "peak": [5, 6, 7, 8, 9], "lo": 5500, "hi": 10000}, {"slug": "france", "en": "France", "ar": "فرنسا", "peak": [5, 6, 9, 10], "lo": 5500, "hi": 10000}, {"slug": "germany", "en": "Germany", "ar": "ألمانيا", "peak": [5, 6, 9, 10, 12], "lo": 4500, "hi": 8500}, {"slug": "netherlands", "en": "Netherlands", "ar": "هولندا", "peak": [4, 5, 6, 9], "lo": 5000, "hi": 9000}, {"slug": "switzerland", "en": "Switzerland", "ar": "سويسرا", "peak": [6, 7, 8, 9, 12, 1, 2], "lo": 7000, "hi": 13000}, {"slug": "austria", "en": "Austria", "ar": "النمسا", "peak": [5, 6, 9, 12], "lo": 4500, "hi": 8500}, {"slug": "portugal", "en": "Portugal", "ar": "البرتغال", "peak": [5, 6, 9, 10], "lo": 4000, "hi": 7500}, {"slug": "morocco", "en": "Morocco", "ar": "المغرب", "peak": [3, 4, 5, 10, 11], "lo": 3500, "hi": 6500}, {"slug": "kenya", "en": "Kenya", "ar": "كينيا", "peak": [7, 8, 9, 10, 1, 2], "lo": 6000, "hi": 12000}, {"slug": "south-africa", "en": "South Africa", "ar": "جنوب أفريقيا", "peak": [11, 12, 1, 2, 3], "lo": 5500, "hi": 11000}, {"slug": "tunisia", "en": "Tunisia", "ar": "تونس", "peak": [5, 6, 9, 10], "lo": 3000, "hi": 5500}, {"slug": "zanzibar", "en": "Zanzibar", "ar": "زنجبار", "peak": [6, 7, 8, 9, 10, 12, 1, 2], "lo": 4500, "hi": 9000}, {"slug": "maldives", "en": "Maldives", "ar": "المالديف", "peak": [11, 12, 1, 2, 3, 4], "lo": 6000, "hi": 12500}, {"slug": "mauritius", "en": "Mauritius", "ar": "موريشيوس", "peak": [5, 6, 7, 8, 9, 10, 11], "lo": 5500, "hi": 11000}, {"slug": "seychelles", "en": "Seychelles", "ar": "سيشل", "peak": [4, 5, 10, 11], "lo": 6500, "hi": 13000}, {"slug": "cyprus", "en": "Cyprus", "ar": "قبرص", "peak": [5, 6, 9, 10], "lo": 3000, "hi": 6000}, {"slug": "malta", "en": "Malta", "ar": "مالطا", "peak": [5, 6, 9, 10], "lo": 3500, "hi": 6500}];
 if(window.SAFRA_WORLD_DEST){var __seen={};SAFRA_DEST.forEach(function(d){__seen[d.slug]=1;});window.SAFRA_WORLD_DEST.forEach(function(d){if(!__seen[d.slug])SAFRA_DEST.push(d);});}
 document.addEventListener('DOMContentLoaded',function(){
@@ -478,26 +543,6 @@ document.addEventListener('DOMContentLoaded',function(){
   var peakNow=SAFRA_DEST.filter(function(d){return d.peak.indexOf(now)!==-1;});
   document.querySelectorAll('[data-best-now]').forEach(function(el){el.innerHTML=peakNow.slice(0,6).map(cardHTML).join('');});
   document.querySelectorAll('[data-where-month]').forEach(function(el){el.innerHTML=peakNow.slice(0,6).map(cardHTML).join('');});
-  var filter=document.querySelector('.season-filter');
-  if(filter){
-    var cards=Array.prototype.slice.call(document.querySelectorAll('.dir-card[data-peak]'));
-    var regions=Array.prototype.slice.call(document.querySelectorAll('[data-region]'));
-    filter.addEventListener('click',function(e){
-      var btn=e.target.closest('button'); if(!btn) return;
-      filter.querySelectorAll('button').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active');
-      var months=btn.getAttribute('data-season')?btn.getAttribute('data-season').split(',').map(Number):[Number(btn.getAttribute('data-month'))];
-      cards.forEach(function(c){
-        var peak=c.getAttribute('data-peak').split(',').map(Number);
-        var show=months[0]===0||months.some(function(m){return peak.indexOf(m)!==-1;});
-        c.style.display=show?'':'none';
-      });
-      regions.forEach(function(r){
-        var any=Array.prototype.some.call(r.querySelectorAll('.dir-card'),function(c){return c.style.display!=='none';});
-        r.style.display=any?'':'none';
-      });
-    });
-  }
 });
 
 // v6 smart layer + tailor wizard. Pure JS, localStorage only, no backend.
@@ -554,6 +599,7 @@ document.addEventListener('DOMContentLoaded',function(){
   // destinations: hearts, compare, smart filters
   var cards=Array.prototype.slice.call(document.querySelectorAll('.dir-card[data-slug]'));
   var compare=[];
+  var onFavouriteChange;
   function renderCompare(){
     var host=document.querySelector('[data-compare]');
     if(!host)return;
@@ -574,6 +620,7 @@ document.addEventListener('DOMContentLoaded',function(){
         if(i===-1)favs.push(slug);else favs.splice(i,1);
         store('safra-favs',favs);
         this.classList.toggle('on',i===-1);this.setAttribute('aria-pressed',i===-1);
+        if (onFavouriteChange) onFavouriteChange();
       });
       bar.querySelector('[data-compare-slug]').addEventListener('change',function(){
         if(this.checked){if(compare.length>=3){this.checked=false;return;}compare.push(slug);}
@@ -591,35 +638,9 @@ document.addEventListener('DOMContentLoaded',function(){
       '<label>'+L.vibe+' <select data-f="style"><option value="">'+L.any+'</option>'+Object.keys(L.styles).map(function(s){return '<option value="'+s+'">'+L.styles[s]+'</option>';}).join('')+'</select></label>'+
       '<label class="compare-check"><input type="checkbox" data-f="fav"> '+L.favOnly+'</label>'+
       '<button type="button" class="btn light" data-f-clear>'+L.clear+'</button>'+
-      '<span class="small" data-f-count aria-live="polite"></span><div data-compare></div>';
+      '<span class="small" data-f-count></span><div data-compare style="max-width:100%"></div>';
       season.parentNode.insertBefore(ui,season.nextSibling);
-      function applyFilters(){
-        var budget=Number(ui.querySelector('[data-f="budget"]').value);
-        var flight=Number(ui.querySelector('[data-f="flight"]').value);
-        var visa=ui.querySelector('[data-f="visa"]').value;
-        var style=ui.querySelector('[data-f="style"]').value;
-        var favOnly=ui.querySelector('[data-f="fav"]').checked;
-        var visible=0;
-        cards.forEach(function(c){
-          var slug=c.getAttribute('data-slug');
-          var d=SAFRA_DEST.find(function(x){return x.slug===slug;});
-          var show=(!budget||d.lo<=budget)&&(SAFRA_FLIGHT[slug]||(d&&d.flight)||99)<=flight&&(!visa||(SAFRA_META[slug]||['check'])[0]===visa)&&(!style||(SAFRA_META[slug]||['check',[]])[1].indexOf(style)!==-1)&&(!favOnly||favs.indexOf(slug)!==-1);
-          c.dataset.smartShow=show?'1':'0';
-          if(show)visible++;
-          c.style.display=show?'':'none';
-        });
-        document.querySelectorAll('[data-region]').forEach(function(r){
-          var any=Array.prototype.some.call(r.querySelectorAll('.dir-card'),function(c){return c.style.display!=='none';});
-          r.style.display=any?'':'none';
-        });
-        ui.querySelector('[data-f-count]').textContent=visible+' '+L.results;
-      }
-      ui.addEventListener('change',applyFilters);
-      ui.querySelector('[data-f-clear]').addEventListener('click',function(){
-        ui.querySelectorAll('select').forEach(function(s){s.selectedIndex=0;});
-        ui.querySelector('[data-f="fav"]').checked=false;applyFilters();
-      });
-      applyFilters();
+      onFavouriteChange = bindSafraDirectory(cards, season, ui, favs, L);
     }
   }
   // recently viewed strip (home + destinations)
