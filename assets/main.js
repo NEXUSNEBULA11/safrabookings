@@ -554,8 +554,8 @@ var SAFRA_KLOOK={georgia:'https://klook.tpo.lu/uGjTlmxH',azerbaijan:'https://klo
 document.addEventListener('DOMContentLoaded',function(){
   var lang=document.documentElement.lang==='en'?'en':'ar';
   var L={
-    ar:{fav:'المفضلة',compare:'قارن',recent:'شاهدت مؤخرًا',quiz:'مش عارف تروح فين؟',quizSub:'ثلاثة أسئلة. ثلاث وجهات تناسبك، مع السبب.',month:'شهر السفر',budget:'الميزانية للشخص',vibe:'المزاج',go:'رشّح لي',peak:'في ذروة موسمها',fits:'ضمن ميزانيتك',styleFit:'يناسب أسلوبك',clear:'امسح الكل',results:'وجهة مطابقة',maxFlight:'أقصى وقت طيران',visa:'التأشيرة',any:'الكل',easy:'سهلة',evisa:'إلكترونية',hard:'مسبقة',favOnly:'المفضلة فقط',compareTitle:'المقارنة',flight:'الطيران من دبي',best:'أفضل الشهور',budgetPP:'ميزانية استرشادية للشخص',styles:{honeymoon:'شهر عسل',family:'عائلة',adventure:'مغامرة',culture:'ثقافة',relaxation:'استرخاء',shopping:'تسوق'}},
-    en:{fav:'Favourite',compare:'Compare',recent:'Recently viewed',quiz:'Not sure where?',quizSub:'Three questions. Three destinations that fit, with reasons.',month:'Travel month',budget:'Budget per person',vibe:'Vibe',go:'Recommend',peak:'At seasonal peak',fits:'Within your budget',styleFit:'Matches your style',clear:'Clear all',results:'matching destinations',maxFlight:'Max flight time',visa:'Visa',any:'Any',easy:'Easy',evisa:'eVisa',hard:'In advance',favOnly:'Favourites only',compareTitle:'Compare',flight:'Flight from Dubai',best:'Best months',budgetPP:'Indicative budget pp',styles:{honeymoon:'Honeymoon',family:'Family',adventure:'Adventure',culture:'Culture',relaxation:'Relaxation',shopping:'Shopping'}}
+    ar:{fav:'المفضلة',compare:'قارن',recent:'شاهدت مؤخرًا',quiz:'مش عارف تروح فين؟',quizSub:'ثلاثة أسئلة. ثلاث وجهات تناسبك، مع السبب.',month:'شهر السفر',budget:'الميزانية للشخص',vibe:'المزاج',go:'رشّح لي',peak:'في ذروة موسمها',fits:'ضمن ميزانيتك',styleFit:'يناسب أسلوبك',clear:'امسح الكل',results:'وجهة مطابقة',maxFlight:'أقصى وقت طيران',visa:'التأشيرة',any:'الكل',easy:'سهلة',evisa:'إلكترونية',hard:'مسبقة',favOnly:'المفضلة فقط',compareTitle:'المقارنة',flight:'مدة الطيران من دبي',best:'أفضل الشهور',budgetPP:'ميزانية استرشادية للشخص',styles:{honeymoon:'شهر عسل',family:'عائلة',adventure:'مغامرة',culture:'ثقافة',relaxation:'استرخاء',shopping:'تسوق'}},
+    en:{fav:'Favourite',compare:'Compare',recent:'Recently viewed',quiz:'Not sure where?',quizSub:'Three questions. Three destinations that fit, with reasons.',month:'Travel month',budget:'Budget per person',vibe:'Vibe',go:'Recommend',peak:'At seasonal peak',fits:'Within your budget',styleFit:'Matches your style',clear:'Clear all',results:'matching destinations',maxFlight:'Max flight time',visa:'Visa',any:'Any',easy:'Easy',evisa:'eVisa',hard:'In advance',favOnly:'Favourites only',compareTitle:'Compare',flight:'Flight time from Dubai',best:'Best months',budgetPP:'Indicative budget pp',styles:{honeymoon:'Honeymoon',family:'Family',adventure:'Adventure',culture:'Culture',relaxation:'Relaxation',shopping:'Shopping'}}
   }[lang];
   var monthNames=lang==='en'?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -598,15 +598,117 @@ document.addEventListener('DOMContentLoaded',function(){
   autocomplete(document.getElementById('dest-search'));
   // destinations: hearts, compare, smart filters
   var cards=Array.prototype.slice.call(document.querySelectorAll('.dir-card[data-slug]'));
-  var compare=[];
   var onFavouriteChange;
-  function renderCompare(){
-    var host=document.querySelector('[data-compare]');
-    if(!host)return;
-    if(compare.length<2){host.innerHTML='';return;}
-    var rows=[[L.flight,function(d){return '≈'+(SAFRA_FLIGHT[d.slug]||d.flight||'—')+'h';}],[L.visa,function(d){return (L[(SAFRA_META[d.slug]||['check'])[0]]||(document.documentElement.lang==='en'?'Check':'تحقق'));}],[L.best,function(d){return d.peak.map(function(m){return monthNames[m-1];}).join(', ');}],[L.budgetPP,function(d){return 'AED '+d.lo.toLocaleString()+' – '+d.hi.toLocaleString();}]];
-    host.innerHTML='<h3>'+L.compareTitle+'</h3><div class="table-scroll"><table><thead><tr><th></th>'+compare.map(function(s){var d=SAFRA_DEST.find(function(x){return x.slug===s;});return '<th>'+(lang==='en'?d.en:d.ar)+'</th>';}).join('')+'</tr></thead><tbody>'+
-      rows.map(function(r){return '<tr><th>'+r[0]+'</th>'+compare.map(function(s){var d=SAFRA_DEST.find(function(x){return x.slug===s;});return '<td>'+r[1](d)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';
+  // The shortlist is independent of the cards currently shown by the filters.
+  function bindComparison(host) {
+    var selected = new Map();
+    var limit = 3;
+    var en = lang === 'en';
+    var places = new Map();
+    SAFRA_DEST.forEach(function (d) { places.set(d.slug, d); });
+
+    function add(parent, tag, text) {
+      var node = document.createElement(tag);
+      if (text != null) node.textContent = text;
+      parent.appendChild(node);
+      return node;
+    }
+
+    var heading = add(host, 'div');
+    heading.className = 'compare-heading';
+    add(heading, 'h3', L.compareTitle);
+    var status = add(heading, 'span');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.setAttribute('aria-atomic', 'true');
+    var list = add(host, 'div');
+    var details = add(host, 'div');
+    var help = document.createElement('button');
+    help.type = 'button';
+    help.className = 'compare-limit';
+    help.textContent = en ? 'Limit of ' + limit + ' reached. Review selection'
+                          : 'الحد الأقصى ' + limit + ' وجهات. راجع اختياراتك';
+    help.addEventListener('click', function () { list.firstElementChild.focus(); });
+
+    function announce(full) {
+      var count = en ? selected.size + ' of ' + limit + ' selected' : 'تم اختيار ' + selected.size + ' من ' + limit;
+      status.textContent = count + (full ? (en ? '. Remove one to add another.' : '. أزل وجهة لإضافة أخرى.') : '');
+    }
+
+    function render() {
+      help.remove();
+      announce(false);
+      list.textContent = '';
+      details.textContent = '';
+      var destinations = Array.from(selected.keys()).map(function (slug) { return places.get(slug); });
+      destinations.forEach(function (d) {
+        var button = add(list, 'button', d[lang]);
+        button.type = 'button';
+        button.dataset.removeCompare = d.slug;
+        button.setAttribute('aria-label', en ? 'Remove ' + d.en + ' from comparison' : 'إزالة ' + d.ar + ' من المقارنة');
+        add(button, 'span', '×').setAttribute('aria-hidden', 'true');
+      });
+      if (destinations.length < 2) return;
+
+      var scroll = add(details, 'div');
+      scroll.className = 'table-scroll';
+      var table = add(scroll, 'table');
+      table.setAttribute('aria-label', L.compareTitle);
+      var header = add(add(table, 'thead'), 'tr');
+      add(header, 'td');
+      destinations.forEach(function (d) { add(header, 'th', d[lang]).scope = 'col'; });
+      var body = add(table, 'tbody');
+      function row(label, value, numeric) {
+        var tr = add(body, 'tr');
+        add(tr, 'th', label).scope = 'row';
+        destinations.forEach(function (d) {
+          var cell = add(tr, 'td', value(d));
+          if (numeric) cell.dir = 'ltr';
+        });
+      }
+      row(L.flight, function (d) {
+        var hours = SAFRA_FLIGHT[d.slug];
+        if (hours == null) hours = d.flight;
+        return Number.isFinite(hours) && hours >= 0 ? '≈' + hours + 'h' : '—';
+      }, true);
+      row(L.visa, function (d) { return L[(SAFRA_META[d.slug] || ['check'])[0]] || (en ? 'Check' : 'تحقق'); });
+      row(L.best, function (d) { return d.peak.map(function (m) { return monthNames[m - 1]; }).join(', '); });
+      row(L.budgetPP, function (d) { return 'AED ' + d.lo.toLocaleString() + ' – ' + d.hi.toLocaleString(); }, true);
+    }
+
+    list.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-remove-compare]');
+      if (!button) return;
+      var slug = button.dataset.removeCompare;
+      var index = Array.from(selected.keys()).indexOf(slug);
+      var input = selected.get(slug);
+      input.checked = false;
+      selected.delete(slug);
+      render();
+      var next = list.children[index] || list.lastElementChild;
+      if (!next) next = input.getClientRects().length ? input : document.getElementById('dest-search');
+      next.focus();
+    });
+
+    cards.forEach(function (card) {
+      var slug = card.dataset.slug;
+      var input = card.querySelector('[data-compare-slug]');
+      var d = places.get(slug);
+      if (!d) { input.disabled = true; return; }
+      input.setAttribute('aria-label', L.compare + ' ' + d[lang]);
+      input.addEventListener('change', function () {
+        if (input.checked && !selected.has(slug) && selected.size >= limit) {
+          input.checked = false;
+          announce(true);
+          card.appendChild(help);
+          return;
+        }
+        if (input.checked) selected.set(slug, input);
+        else selected.delete(slug);
+        render();
+      });
+    });
+    announce(false);
   }
   if(cards.length){
     cards.forEach(function(c){
@@ -622,11 +724,6 @@ document.addEventListener('DOMContentLoaded',function(){
         this.classList.toggle('on',i===-1);this.setAttribute('aria-pressed',i===-1);
         if (onFavouriteChange) onFavouriteChange();
       });
-      bar.querySelector('[data-compare-slug]').addEventListener('change',function(){
-        if(this.checked){if(compare.length>=3){this.checked=false;return;}compare.push(slug);}
-        else compare=compare.filter(function(s){return s!==slug;});
-        renderCompare();
-      });
     });
     var season=document.querySelector('.season-filter');
     if(season){
@@ -640,6 +737,7 @@ document.addEventListener('DOMContentLoaded',function(){
       '<button type="button" class="btn light" data-f-clear>'+L.clear+'</button>'+
       '<span class="small" data-f-count></span><div data-compare style="max-width:100%"></div>';
       season.parentNode.insertBefore(ui,season.nextSibling);
+      bindComparison(ui.querySelector('[data-compare]'));
       onFavouriteChange = bindSafraDirectory(cards, season, ui, favs, L);
     }
   }

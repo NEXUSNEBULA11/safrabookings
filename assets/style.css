@@ -237,6 +237,33 @@ footer p{font-size:14.5px;color:#a7a7ab;max-width:360px;margin-top:14px}
 .fav-btn.on{color:var(--signal)}
 .compare-check{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;text-transform:none;letter-spacing:0}
 .compare-check input{width:20px;height:20px;min-height:0}
+/* Directory comparison stays available when the selected cards are filtered out. */
+.smart-filters [data-compare]{width:100%;min-width:0;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.compare-heading{display:flex;align-items:baseline;flex-wrap:wrap;color:var(--grey);font-size:14px}
+.compare-heading h3{color:var(--ink);margin:0;margin-inline-end:12px;font-size:18px}
+[data-remove-compare],.compare-limit{min-height:44px;max-width:100%;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+[data-remove-compare]{display:inline-flex;align-items:center;margin-top:10px;margin-inline-end:8px;padding:8px 14px;border:1px solid var(--line);border-radius:32px;background:var(--off)}
+[data-remove-compare] span{margin-inline-start:10px;font-size:19px;line-height:1}
+[data-remove-compare]:hover{color:var(--paper);background:var(--ink)}
+.card-tools .compare-check{min-height:44px;gap:0}
+.card-tools .compare-check input{margin-inline-end:9px}
+.compare-limit{display:block;background:none;border:0;text-decoration:underline;text-underline-offset:3px;text-align:start}
+[data-remove-compare]:focus,.compare-limit:focus,.card-tools .compare-check input:focus{outline:2px solid var(--ink);outline-offset:3px}
+[data-remove-compare],.compare-limit,.card-tools .compare-check input{scroll-margin-block:86px}
+[data-compare] .table-scroll{margin:14px 0 0;padding:0;box-shadow:none;border-radius:0}
+[data-compare] .table-scroll table{min-width:0;table-layout:fixed;overflow-wrap:anywhere}
+[data-compare] td,[data-compare] th[scope="col"]{text-align:center;font-variant-numeric:tabular-nums}
+[data-compare] thead{border-top:2px solid var(--ink)}
+[data-compare] thead th{font-size:14px;hyphens:auto;letter-spacing:0;text-transform:none;color:var(--ink)}
+@media(max-width:600px){
+  [data-compare] th,[data-compare] td{padding:10px 4px;font-size:14px}
+  [data-compare] th:first-child,[data-compare] td:first-child{width:28%}
+}
+@media(max-width:360px){
+  [data-compare] th,[data-compare] td{font-size:13px;padding:10px 2px}
+  [data-compare] th:first-child,[data-compare] td:first-child{width:26%}
+  [data-compare] thead th{font-size:13px;padding:10px 1px}
+}
 .tailor fieldset{border:1px solid var(--line);padding:26px;margin-bottom:22px}
 .tailor legend{font-weight:900;padding:0 10px}
 .check-grid{display:flex;gap:10px;flex-wrap:wrap}
